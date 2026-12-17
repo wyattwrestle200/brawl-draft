@@ -390,7 +390,7 @@ h1{animation:dropin .7s cubic-bezier(.3,1.4,.5,1) both}
 </style>
 <header class="band"><div class="in hgrid"><div class="htxt">
 <h1>Brawl Stars Draft Helper</h1>
-<p>Picks, bans and counters from 64,648 top-player Ranked games and 204,000 ladder games, tuned against real results. Runs in your browser with no AI calls.</p></div>
+<p>Picks, bans and counters from <span id="hrn">77,844</span> top-player Ranked games and <span id="trn">325,929</span> ladder games, tuned against real results. Updates itself every 30 minutes.</p></div>
 <div class="troph" id="troph" aria-label="Trophy progress"><div class="tstage" id="tstage"></div><div class="tcount"><b id="tnum">0</b><span id="tnext"></span><div class="tbar"><i id="tfill" style="width:0"></i></div></div></div>
 </div></header>
 <nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="mock">Mock draft</button><button data-t="iq">Brawl IQ</button><button data-t="rk">Ranked</button><button data-t="push">Push</button><button data-t="brw">Brawlers</button></div></nav>
@@ -1351,6 +1351,7 @@ if(D.tr&&D.tr.maps&&(!S.tr||String(D.tr.at||"")>String(S.tr.at||""))){S.tr=D.tr;
 if(D.pool&&["GG","BB","HE","BO","HZ","KO"].every(k=>Array.isArray(D.pool[k])&&D.pool[k].length===4)&&Object.keys(POOL).some(k=>D.pool[k].join()!==POOL[k].slice().sort().join()&&D.pool[k].slice().sort().join()!==POOL[k].slice().sort().join())){for(const k in D.pool)POOL[k]=D.pool[k].map(String);S.maps={};for(const k in POOL)S.maps[k]=POOL[k].slice();VPH=null;ch=true}
 if(D.pool_live===false&&Object.values(POOL).some(a=>a.length)){for(const k in POOL)POOL[k]=[];S.offseason=true;S.maps={};for(const k in POOL)S.maps[k]=[];VPH=null;ch=true}else if(D.pool_live)S.offseason=false;
 if(D.me&&D.me.exportedAt&&(!S.imp||!S.imp.at||S.imp.at<D.me.exportedAt)){try{onImp(JSON.stringify(D.me))}catch(e){}ch=news=true}
+try{if(S.hr&&S.hr.n)$("hrn").textContent=S.hr.n.toLocaleString();if(S.tr&&S.tr.games)$("trn").textContent=S.tr.games.toLocaleString()}catch(e){}
 if(ch){for(const k in QC)delete QC[k];for(const k in LQR)delete LQR[k];save();all();if(news&&D.at)tst(`Updated with data from ${new Date(D.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`)}}
 if(typeof fetch==="function")fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(applyData).catch(()=>{});
 const tEl=document.createElement("div");tEl.id="toast";tEl.hidden=true;tEl.setAttribute("role","status");document.body.appendChild(tEl);

@@ -1,0 +1,176 @@
+#!/usr/bin/env python3
+"""Rebuild the Brawl Stars Draft Helper page from your latest data.
+
+Run from your brawl folder:  python3 tool/build.py            (rebuild the whole page)
+                         or  python3 tool/build.py --data tool/data.json   (only the data file the page loads)
+Reads  tool/index.html, brawl_meta.json, brawl_export.json, collected.json
+Writes tool/index.html (previous version kept as tool/index.prev.html)
+Also switches the Ranked map pool when a new season's maps show up in recent games.
+"""
+import json, os, re, shutil, sys
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
+PAGE = os.path.join(HERE, "index.html")
+MC = {"gemGrab": "GG", "brawlBall": "BB", "heist": "HE", "bounty": "BO", "hotZone": "HZ", "knockout": "KO"}
+
+
+def js(o):
+    return json.dumps(o, separators=(",", ":"), ensure_ascii=True).replace("</", "<\\/")
+
+
+def replace_const(h, name, value, end=";\n"):
+    i = h.index(f"const {name}=") if f"const {name}=" in h else h.index(f"var {name}=")
+    kw = "const " if h[i:i + 6] == "const " else "var "
+    j = h.index(end, i)
+    return h[:i] + f"{kw}{name}={value}" + h[j:]
+
+
+def main():
+    data_out = sys.argv[sys.argv.index("--data") + 1] if "--data" in sys.argv else None
+    D = {}
+    h = open(PAGE, encoding="utf-8").read()
+    raw = re.search(r'const RAW="([^"]*)"', h).group(1)
+    low = {x.split("|")[0].lower(): x.split("|")[0] for x in raw.split(";")}
+    miss = set()
+
+    def m(n):
+        r = low.get(n.lower())
+        if not r:
+            miss.add(n)
+            r = n.title()
+        return r
+
+    out = {"changed": []}
+    meta = json.load(open(os.path.join(ROOT, "brawl_meta.json"), encoding="utf-8"))
+    # Ranked aggregate -> HR0
+    hr = {"at": meta["exportedAt"], "n": meta["battles"], "all": {m(k): v for k, v in meta["all"].items()},
+          "maps": {k: {"md": MC.get(v["mode"], "GG"), "n": v["n"], "b": {m(b): x for b, x in v["b"].items()}}
+                   for k, v in meta["maps"].items() if v["mode"] in MC}, "h2h": {}, "syn": {}}
+    for k, v in meta.get("h2h", {}).items():
+        if v[0] < 5:
+            continue
+        a, b = [m(x) for x in k.split("|")]
+        if a < b:
+            hr["h2h"][a + "|" + b] = v
+        else:
+            hr["h2h"][b + "|" + a] = [v[0], v[0] - v[1]]
+    for k, v in meta.get("syn", {}).items():
+        if v[0] < 5:
+            continue
+        a, b = sorted(m(x) for x in k.split("|"))
+        hr["syn"][a + "|" + b] = v
+    D["hr"] = hr
+    if not data_out:
+        h = replace_const(h, "HR0", js(hr))
+    out["changed"].append(f"ranked games {hr['n']}")
+    # Trophy ladder -> TR0
+    tr = meta.get("trophy")
+    if tr and tr.get("maps"):
+        tm = {}
+        for k, X in tr["maps"].items():
+            if X["n"] < 5:
+                continue
+            tm[k] = {"mode": X["mode"], "map": k.split("|", 1)[1], "sd": 1 if X.get("sd") else 0, "n": X["n"],
+                     "b": {m(n): v for n, v in X["b"].items() if v[0] >= 2}}
+        D["tr"] = {"at": meta["exportedAt"], "games": tr["games"], "maps": tm}
+        if not data_out:
+            h = replace_const(h, "TR0", js(D["tr"]))
+        out["changed"].append(f"ladder games {tr['games']}")
+    # Your account -> ME0
+    ex = os.path.join(ROOT, "brawl_export.json")
+    if os.path.exists(ex):
+        e = json.load(open(ex, encoding="utf-8"))
+        me = {k: e.get(k) for k in ("source", "exportedAt", "player", "trophies", "brawlers", "events", "battles", "ranked")}
+        for b in me["brawlers"] or []:
+            b.pop("extra", None)
+        D["me"] = me
+        if not data_out:
+            i = h.index("const ME0=")
+            j = h.index("\n", i)
+            h = h[:i] + "const ME0=" + js(me) + ";" + h[j:]
+        out["changed"].append(f"account synced {e.get('exportedAt')}, {e.get('trophies')} trophies")
+    # Ranked map pool: detect it from top players' recent Ranked games, and notice when Ranked is between seasons
+    col = os.path.join(ROOT, "collected.json")
+    if os.path.exists(col):
+        games = [g for g in json.load(open(col, encoding="utf-8")).values() if g.get("m") in MC and g.get("t")]
+        now = datetime.now(timezone.utc)
+
+        def ts(g):
+            try:
+                return datetime.strptime(g["t"][:15], "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
+            except Exception:
+                return None
+        recent = sorted(x for x in (ts(g) for g in games) if x and x > now - timedelta(hours=72))
+        newest = recent[-1] if recent else None
+        gap_start = None
+        for a, b in zip(recent, recent[1:]):
+            if b - a >= timedelta(hours=6):
+                gap_start = b
+        since = max(now - timedelta(hours=20), gap_start or now - timedelta(hours=20))
+        per = {k: {} for k in MC.values()}
+        for g in games:
+            t = ts(g)
+            if t and t >= since:
+                d = per[MC[g["m"]]]
+                d[g["map"]] = d.get(g["map"], 0) + 1
+        ok, pool = True, {}
+        for md, d in per.items():
+            tot = sum(d.values())
+            top = sorted(d.items(), key=lambda x: -x[1])[:4]
+            if tot < 60 or len(top) < 4 or min(c for _, c in top) < 8 or sum(c for _, c in top) < 0.85 * tot:
+                ok = False
+                break
+            pool[md] = [n for n, _ in top]
+        cur = json.loads(re.sub(r'(\w+):', r'"\1":', re.search(r"const POOL=(\{[^}]*\})", h).group(1)))
+        fresh = os.environ.get("COLLECTED_FRESH") == "1" if "COLLECTED_FRESH" in os.environ else (datetime.now().timestamp() - os.path.getmtime(col)) < 6 * 3600
+        if not fresh:
+            live = True                      # stale data: keep the current list rather than guess
+        elif newest is None or now - newest > timedelta(hours=3):
+            live = False                     # collector just ran and nobody is playing Ranked: between seasons
+        elif gap_start and gap_start > now - timedelta(hours=20):
+            live = ok                        # a new season just started: show maps once its pool is clear
+        else:
+            live = True
+        use = pool if (ok and live) else cur
+        if ok and live and any(set(pool[k]) != set(cur.get(k, [])) for k in pool):
+            new = "{" + ",".join(f'{k}:{json.dumps(pool[k])}' for k in ["GG", "BB", "HE", "BO", "HZ", "KO"]) + "}"
+            if not data_out:
+                h = re.sub(r"const POOL=\{[^}]*\}", "const POOL=" + new, h, count=1)
+            out["changed"].append("NEW RANKED MAP POOL " + json.dumps(pool))
+            out["pool_changed"] = True
+        out["pool"] = D["pool"] = use
+        D["pool_live"] = out["pool_live"] = live
+        out["newest_ranked_game"] = newest.isoformat() if newest else None
+        out["season_gap_start"] = gap_start.isoformat() if gap_start else None
+    if miss:
+        out["unmatched_names"] = sorted(miss)
+    if data_out:
+        try:
+            with open(os.path.join(ROOT, "ranked_history.json"), encoding="utf-8") as f:
+                RK = json.load(f)
+            D["rk"] = {"snaps": RK.get("snaps", [])[-400:], "games": RK.get("games", [])[-400:]}
+            if isinstance(D.get("me"), dict) and D["me"].get("ranked"):
+                D["rk"]["acct"] = D["me"]["ranked"]
+        except (OSError, ValueError):
+            pass
+        D["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        if not (D.get("hr", {}).get("n", 0) > 5000 and len(D["hr"].get("maps", {})) >= 20):
+            sys.exit("data looks wrong; data.json not written")
+        with open(data_out, "w", encoding="utf-8") as f:
+            f.write(js(D))
+        out["data_file"] = data_out
+        out["data_bytes"] = os.path.getsize(data_out)
+        print(json.dumps(out))
+        return
+    if len(h) < 300000 or "</script>" not in h[-2000:]:
+        sys.exit("build looks wrong; page not written")
+    shutil.copyfile(PAGE, os.path.join(HERE, "index.prev.html"))
+    open(PAGE, "w", encoding="utf-8").write(h)
+    out["bytes"] = len(h)
+    print(json.dumps(out))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,10 @@
+# Data lives on the "state" branch, not here
+collected.json
+collected_trophy.json
+brawl_meta.json
+brawl_export.json
+ranked_history.json
+data.json
+data.json.new
+bs_key.txt
+_site/

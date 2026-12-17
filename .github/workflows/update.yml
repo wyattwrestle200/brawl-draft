@@ -1,0 +1,105 @@
+# Keeps the Draft Helper fresh with no computer involved.
+# Every 30 minutes: your account + current map rotation, plus a quick top-player pull.
+# Four times a day: the full top-player collection across regions.
+# Data between runs lives on the "state" branch (one commit, replaced each run, so history never piles up).
+name: Update data
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Run the full collection now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    env:
+      BS_API_KEY: ${{ secrets.BS_KEY }}
+      BS_API_BASE: https://bsproxy.royaleapi.dev/v1
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Restore saved data
+        run: |
+          if git fetch --depth 1 origin state 2>/dev/null; then
+            mkdir -p /tmp/state && git archive FETCH_HEAD | tar -x -C /tmp/state
+            for f in /tmp/state/*.gz; do [ -e "$f" ] && gunzip -c "$f" > "$(basename "${f%.gz}")"; done
+            for f in /tmp/state/*.json; do [ -e "$f" ] && cp "$f" .; done
+          fi
+          ls -la *.json || true
+
+      - name: Check the key
+        id: key
+        run: |
+          if [ -z "$BS_API_KEY" ]; then
+            echo "::warning::No BS_KEY secret yet. Add it under Settings > Secrets and variables > Actions. Deploying the last saved data."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Sync account and rotation
+        if: steps.key.outputs.ok == 'true'
+        run: timeout 120 python3 brawl_sync.py
+
+      - name: Collect top-player games
+        id: collect
+        if: steps.key.outputs.ok == 'true'
+        run: |
+          H=$(date -u +%H); M=$(date -u +%M)
+          if [ "${{ inputs.full }}" = "true" ] || { [ $((10#$H % 6)) -eq 2 ] && [ $((10#$M)) -lt 30 ]; }; then
+            timeout 600 python3 brawl_collect.py --countries US,KR,BR,MX,CA,AR,CL,CO,PE,GB,FR,DE,ES,IT,PL,TR,RU,JP,ID --workers 6 || true
+          else
+            timeout 240 python3 brawl_collect.py --quick --workers 6 || true
+          fi
+          echo "fresh=1" >> "$GITHUB_OUTPUT"
+
+      - name: Build the data file
+        id: build
+        run: |
+          if [ ! -f brawl_meta.json ]; then echo "No data yet"; exit 0; fi
+          COLLECTED_FRESH=${{ steps.collect.outputs.fresh || '0' }} python3 tool/build.py --data data.json.new && mv data.json.new data.json
+
+      - name: Save data for the next run
+        if: always()
+        run: |
+          if [ ! -s collected.json ] || [ ! -s brawl_meta.json ]; then echo "Nothing to save"; exit 0; fi
+          mkdir -p /tmp/out
+          for f in collected.json collected_trophy.json; do [ -f "$f" ] && gzip -c "$f" > "/tmp/out/$f.gz"; done
+          for f in brawl_meta.json brawl_export.json ranked_history.json data.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
+          cd /tmp/out
+          git init -q -b state && git add -A
+          git -c user.name="brawl-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Data $(date -u +%FT%TZ)"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" state
+
+      - name: Put the site together
+        run: |
+          mkdir -p _site
+          cp tool/index.html _site/index.html
+          [ -f data.json ] && cp data.json _site/data.json
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

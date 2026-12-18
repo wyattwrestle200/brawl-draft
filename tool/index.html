@@ -310,6 +310,15 @@ i.spark{display:none}
 .mu{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
 .bufs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 
+.meta{border:1px solid var(--line);border-radius:var(--R);padding:14px 16px;margin:6px 0 14px;background:var(--paper)}
+.metah{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.metah b{font:700 16px/1.2 var(--disp)}
+.metag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:6px}
+.metag h4{margin:6px 0 6px;font:600 12px/1.2 Inter,sans-serif;color:var(--mut)}
+.metag ol{margin:0;padding-left:20px;display:grid;gap:4px;font-size:13px}
+.metag .s{color:var(--mut);font-size:12px;display:block}
+.trsvg{width:100%;max-width:320px;height:64px;display:block;margin-top:6px}
+@media(max-width:760px){.metag{grid-template-columns:minmax(0,1fr)}}
 /* ranked */
 .rkhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:stretch}
 .rkcard{padding:16px;min-width:0}
@@ -412,6 +421,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <section class="band view-brw" id="vBrw"><div class="in">
 <h2>Your brawlers</h2>
 <p class="note" id="brwnote"></p>
+<div id="brwmeta"></div>
 <div class="brwtools"><input id="brwq" type="search" placeholder="Search brawlers" autocomplete="off"><div class="seg" id="brwf"><button data-v="own">Owned</button><button data-v="p11">Power 11</button><button data-v="all">All</button></div><select id="brws" aria-label="Sort by"><option value="tr">Sort: trophies</option><option value="pw">Sort: power</option><option value="wr">Sort: Ranked win rate</option><option value="nm">Sort: name</option></select></div>
 <div class="brwgrid"><div id="brwlist" class="brwlist"></div><div id="brwdet" class="brwdet" aria-live="polite"></div></div>
 </div></section>
@@ -664,6 +674,7 @@ else add(-.05,"No ranked data yet (too new)");
 const MS=big?2.5:1,mt=mapTop(n);if(mt)add(MS*(.12+.01*(12-mt.rank)),`Top ${mt.rank<=3?"3":mt.rank<=6?"6":"11"} win rate on ${S.map} right now (${mt.wr}%)`);
 const mbn=mapBan(n);if(mbn)add(MS*.3*mbn/50,`Banned in ${mbn}% of ranked games on ${S.map}`);
 const mf=mapFit(n);if(mf&&!big)add(1.3*mf.v,mf.t);if(mapBest(n))add(MS*.06,`In Brawlify's top 10 for ${S.map}`);
+if(big&&LW){const z=lwz(n,cx&&cx.al,cx&&cx.en);add(LW.k*z,`Results model: ${z>=0?"wins more":"loses more"} than average with this map${cx&&(cx.al||[]).length?", team":""}${cx&&(cx.en||[]).length?" and matchups":""}`)}
 if(big){const E=est(n);add(10.8*(E.p-.5),`Top players: ${(E.p*100).toFixed(1)}% expected on ${S.map} (${E.gm?`${E.wm}–${E.gm-E.wm} here, `:"not played here, "}${E.gmd?Math.round(E.wmd/E.gmd*100)+"% in "+MODES[md]:"no "+MODES[md]+" games"})`);
 {const v=.5*(Math.sqrt(E.share)-.245);add(2.5*Math.max(-.12,v),E.share<.02?`Top players almost never pick it on ${S.map}`:`Top players pick it in ${Math.round(E.share*100)}% of ${S.map} games${E.share<.06?" (below average)":""}`)}}else{
 const ha=hrA(n);if(ha)add(2.5*(shr(ha.w,ha.g,20)-.5),`Top players in Ranked: ${ha.w}–${ha.g-ha.w} (${Math.round(ha.w/ha.g*100)}%)`);
@@ -830,13 +841,27 @@ function brwRows(){const f=S.brwf||"own",q=(S.brwq||"").toLowerCase().trim(),srt
 let L=names().filter(n=>{const e=ent(n);if(f==="own"&&!e.o)return false;if(f==="p11"&&!(e.o&&e.l>=11))return false;return!q||n.toLowerCase().includes(q)});
 const wr=n=>{const v=S.hr&&S.hr.all[n];return v&&v[0]>=30?v[1]/v[0]:-1};
 L.sort((a,b)=>{const A=ent(a),B=ent(b);if(srt==="nm")return a.localeCompare(b);if(srt==="pw")return(B.o?B.l:0)-(A.o?A.l:0)||(B.tr||0)-(A.tr||0);if(srt==="wr")return wr(b)-wr(a);return(B.tr||0)-(A.tr||0)||a.localeCompare(b)});return L}
+/* ---------- Meta movers: last 3 days vs the 18 before, from top-player Ranked games ---------- */
+function trStat(n){if(!TR||!TR.b[n])return null;const v=TR.b[n],L=v.length,rec=v[L-1],old=v.slice(0,L-1).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]),tR=TR.tot[L-1],tO=TR.tot.slice(0,L-1).reduce((a,x)=>a+x,0);
+if(!tR||!tO)return null;const K=60,base=old[0]?old[1]/old[0]:.5,wr=(rec[1]+K*base)/(rec[0]+K),wo=(old[1]+K*.5)/(old[0]+K);
+return{g:rec[0],wr,dw:wr-wo,pr:rec[0]/tR/2,dp:rec[0]/tR/2-old[0]/tO/2,ser:v.map(x=>x[0]>=20?x[1]/x[0]:null),pser:v.map((x,i)=>TR.tot[i]?x[0]/TR.tot[i]/2:null)}}
+function renderMeta(){const box=$("brwmeta");if(!box)return;if(!TR){box.innerHTML="";return}
+const A=Object.keys(TR.b).map(n=>({n,s:trStat(n)})).filter(x=>x.s&&x.s.g>=120);if(A.length<10){box.innerHTML="";return}
+const pc=v=>(v>0?"+":"")+(v*100).toFixed(1);
+const col=(t,arr,f)=>`<div><h4>${t}</h4><ol>${arr.slice(0,5).map(x=>`<li><b>${esc(x.n)}</b> <span class="${f(x)>0?"pos":"neg"}">${pc(f(x))}</span> <span class="s">${(x.s.wr*100).toFixed(1)}% win, ${(x.s.pr*100).toFixed(1)}% picked</span></li>`).join("")}</ol></div>`;
+const up=[...A].sort((a,b)=>b.s.dw-a.s.dw),dn=[...A].sort((a,b)=>a.s.dw-b.s.dw),pk=[...A].sort((a,b)=>b.s.dp-a.s.dp);
+box.innerHTML=`<div class="meta"><div class="metah"><b>Meta movers</b><span class="note">Last 3 days of top-player Ranked games against the 18 days before. Win-rate change in points.</span></div><div class="metag">${col("Winning more",up,x=>x.s.dw)}${col("Winning less",dn,x=>x.s.dw)}${col("Picked more",pk,x=>x.s.dp)}</div></div>`}
+function trendSvg(n){const s=trStat(n);if(!s)return"";const W=260,H=64,pts=s.ser,ok=pts.filter(v=>v!=null);if(ok.length<2)return"";
+const lo=Math.min(.42,...ok),hi=Math.max(.58,...ok),X=i=>6+(W-12)*i/(pts.length-1),Y=v=>H-8-(H-16)*(v-lo)/(hi-lo);
+const d=pts.map((v,i)=>v==null?"":`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(" ");
+return`<h4>Trend, last 21 days</h4><div class="kv"><span>Win rate <b>${(s.wr*100).toFixed(1)}%</b> <span class="${s.dw>=0?"pos":"neg"}">${s.dw>=0?"+":""}${(s.dw*100).toFixed(1)}</span></span><span>Pick rate <b>${(s.pr*100).toFixed(1)}%</b> <span class="${s.dp>=0?"pos":"neg"}">${s.dp>=0?"+":""}${(s.dp*100).toFixed(1)}</span></span></div><svg class="trsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Win rate in 3-day steps"><line x1="6" x2="${W-6}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="var(--line2)" stroke-dasharray="3 3"/><polyline points="${d}" fill="none" stroke="var(--blu)" stroke-width="2"/></svg><p class="note" style="margin:2px 0 0">Win rate in 3-day steps; the dashed line is 50%.</p>`}
 function renderBrw(){if(S.view!=="brw")return;const own=names().filter(n=>ent(n).o),p11=own.filter(n=>ent(n).l>=11),tt=own.reduce((s,n)=>s+(ent(n).tr||0),0);
 $("brwnote").textContent=own.length?`${own.length} owned · ${p11.length} at Power 11 · ${tt.toLocaleString()} trophies across them${S.imp&&S.imp.at?` · synced ${new Date(S.imp.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`:""}. Tap a brawler for maps, matchups and notes.`:"Import your sync file to fill this in.";
 document.querySelectorAll("#brwf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(S.brwf||"own")));$("brws").value=S.brws||"tr";if(document.activeElement!==$("brwq"))$("brwq").value=S.brwq||"";
 const L=brwRows();if(!S.brwSel||!names().includes(S.brwSel))S.brwSel=L[0]||"";
-$("brwlist").innerHTML=L.length?L.map(n=>{const e=ent(n),b=BB[n]||{},bu=(S.buf||{})[n]||{},nb=["g","s","h"].filter(k=>bu[k]).length;
+renderMeta();$("brwlist").innerHTML=L.length?L.map(n=>{const e=ent(n),b=BB[n]||{},bu=(S.buf||{})[n]||{},nb=["g","s","h"].filter(k=>bu[k]).length;
 const kit=e.o?[`P${e.l}`,`${e.gc!=null?e.gc:e.g?1:0}/2 gadgets`,`${e.sc!=null?e.sc:e.s?1:0}/2 star powers`,(e.hc!=null?e.hc:e.h?1:0)?"hypercharge":"",nb?`${nb}/3 buffies`:""].filter(Boolean).join(" · "):"Not owned";
-return`<button class="brow${e.o?"":" no"}" data-n="${esc(n)}" aria-pressed="${n===S.brwSel}"><span class="bn">${esc(n)}</span><span class="bt">${e.o&&e.tr!=null?e.tr.toLocaleString()+" 🏆":""}</span><span class="bs">${esc(CN[b.c]||"")}${CN[b.c]?" · ":""}${kit}</span></button>`}).join(""):'<p class="note">No brawlers match.</p>';
+return`<button class="brow${e.o?"":" no"}" data-n="${esc(n)}" aria-pressed="${n===S.brwSel}"><span class="bn">${esc(n)}</span><span class="bt">${e.o&&e.tr!=null?e.tr.toLocaleString():""}</span><span class="bs">${esc(CN[b.c]||"")}${CN[b.c]?" · ":""}${kit}</span></button>`}).join(""):'<p class="note">No brawlers match.</p>';
 renderBrwDet()}
 function renderBrwDet(){const n=S.brwSel,box=$("brwdet");if(!n){box.innerHTML='<p class="note">Pick a brawler.</p>';return}
 const e=ent(n),b=BB[n]||{},pc=x=>Math.round(x*100)+"%",now=Date.now(),av=S.hr&&S.hr.all[n],bu=(S.buf||{})[n]||{};
@@ -856,7 +881,7 @@ const mu=H.length?`<div class="mu"><div><h4>Beats</h4><ul>${H.filter(r=>r.h.x>0&
 const yr=(S.games||[]).filter(g=>g.me===n),yt=(S.tg||[]).filter(g=>g.me===n),rec=a=>{const w=a.filter(g=>g.r==="W").length,l=a.filter(g=>g.r==="L").length;return`${w}–${l}`};
 const you=yr.length||yt.length?`<div class="kv">${yr.length?`<span>Ranked <b>${rec(yr)}</b></span>`:""}${yt.length?`<span>Ladder <b>${rec(yt)}</b> <span class="s">${[...new Set(yt.map(g=>g.map))].slice(0,3).map(esc).join(", ")}</span></span>`:""}</div>`:'<p class="note">No games with them in your synced battles yet.</p>';
 box.innerHTML=`<h3>${esc(n)}</h3><p class="note" style="margin:2px 0 0">${esc(CN[b.c]||"")}</p><div class="kv">${kv.join("")}</div>${load}
-<h4>Best in the current rotation</h4>${rot}${rk?`<h4>Best Ranked maps</h4>${rk}`:""}${mu}<h4>Your record</h4>${you}
+${trendSvg(n)}<h4>Best in the current rotation</h4>${rot}${rk?`<h4>Best Ranked maps</h4>${rk}`:""}${mu}<h4>Your record</h4>${you}
 <h4>Your notes</h4><textarea id="brwnotes" placeholder="Builds, combos, what worked…">${esc((S.notes||{})[n]||"")}</textarea>`}
 /* ---------- Push tab ---------- */
 const MODEL={gemGrab:"Gem Grab",brawlBall:"Brawl Ball",heist:"Heist",bounty:"Bounty",hotZone:"Hot Zone",knockout:"Knockout",soloShowdown:"Solo Showdown",duoShowdown:"Duo Showdown",trioShowdown:"Trio Showdown",brawlBall5V5:"5v5 Brawl Ball",knockout5V5:"5v5 Knockout",gemGrab5V5:"5v5 Gem Grab",wipeout:"Wipeout",wipeout5V5:"5v5 Wipeout",duels:"Duels",basketBrawl:"Basket Brawl",volleyBrawl:"Volley Brawl",payload:"Payload",hunters:"Hunters"};
@@ -1077,7 +1102,7 @@ const one=(c,rng)=>{const picks=st.picks.slice();picks[st.my]=c.n;const used=new
 if(!st.bansKnown){const B=pool.filter(n=>!used.has(n)).map(n=>{const E=est(n);return{n,s:1.3*Math.log(sh[n]+.002)+6*((E?E.p:.5)-.5)}});for(let i=0;i<6&&B.length;i++){const b=softPick(B,1,rng);used.add(b);B.splice(B.findIndex(x=>x.n===b),1)}}
 for(let i=0;i<6;i++){if(picks[i])continue;const sd=ORDER[i],mine=[],opp=[];picks.forEach((v,k)=>{if(v)(ORDER[k]===sd?mine:opp).push(v)});
 const L=[];pool.forEach(n=>{if(!used.has(n))L.push({n,s:Math.log(sh[n]+.0005)+.45*lav(n,mine,opp)})});const p=L.length?softPick(L,.8,rng):null;if(!p)break;picks[i]=p;used.add(p)}
-const A=[],B=[];picks.forEach((v,k)=>{if(v)(ORDER[k]===side?A:B).push(v)});const w=sg(.12*(laTeam(A,B)-laTeam(B,A)));c.s+=w;c.k++;
+const A=[],B=[];picks.forEach((v,k)=>{if(v)(ORDER[k]===side?A:B).push(v)});const w=sg(TEC()*(laTeam(A,B)-laTeam(B,A)));c.s+=w;c.k++;
 B.forEach(x=>{if(st.picks.includes(x))return;const t=c.en[x]||(c.en[x]=[0,0]);t[0]++;t[1]+=w})};
 return{get aborted(){return ab},step(ms){if(S.map!==mp0||S.md!==md0){ab=true;return true}const t0=performance.now();while(r<N*R.length&&performance.now()-t0<ms){one(R[r%R.length],mb(seed0+Math.floor(r/R.length)*7919));r++}return r>=N*R.length},
 result(){const al0=[],en0=[];st.picks.forEach((v,k)=>{if(v&&k!==st.my)(ORDER[k]===side?al0:en0).push(v)});const enAfter=ORDER.slice(st.my+1).some((s,i)=>s!==side&&!st.picks[st.my+1+i]);
@@ -1088,7 +1113,7 @@ return out.sort((a,b)=>b.safe-a.safe)}}}
 /* Counter-proofing (BobbyBS: draft so you can't be countered, not just to counter). For a candidate, try every
    brawler top players actually pick here as the enemy's reply; drop = how much their single best answer hurts
    compared with a typical reply. Brawlers with no hard answer keep their value through the rest of the draft. */
-function ctrExpose(c,al,en,used,pool,sh){const A=[...al,c];let best=null,z=0,avg=0;pool.forEach(x=>{if(used.has(x)||x===c||(sh[x]||0)<.02)return;const B=[...en,x],v=sg(.12*(laTeam(A,B)-laTeam(B,A))),w=sh[x];z+=w;avg+=w*v;if(!best||v<best.v)best={n:x,v}});
+function ctrExpose(c,al,en,used,pool,sh){const A=[...al,c];let best=null,z=0,avg=0;pool.forEach(x=>{if(used.has(x)||x===c||(sh[x]||0)<.02)return;const B=[...en,x],v=sg(TEC()*(laTeam(A,B)-laTeam(B,A))),w=sh[x];z+=w;avg+=w*v;if(!best||v<best.v)best={n:x,v}});
 if(!best||!z)return null;avg/=z;return{drop:Math.max(0,avg-best.v),best:best.n,bv:best.v}}
 
 let LQJ=null,LQK="";const LQR={};
@@ -1117,7 +1142,7 @@ function mcChips(n,en){return en.length?`<span class="mcs">${en.map(x=>{const m=
 function ctrScore(n,en){let s=0;en.forEach(x=>{const m=mcRec(n,x);if(m&&m.g>=40)s+=m.x30});return s}
 function sneaky(n,en){const E=est(n);return E&&E.share<.06&&ctrScore(n,en)>=.05}
 function laFinal(cx){const box=$("lahead"),own=names().filter(n=>{const e=ent(n);return e.o&&e.l>=11&&!cx.used.has(n)});if(!own.length){box.innerHTML="";return}
-const R=own.map(n=>{const A=[...cx.al,n],B=cx.en.slice();return{n,ev:sg(.12*(laTeam(A,B)-laTeam(B,A))),sn:sneaky(n,B),cs:ctrScore(n,B)}}).sort((a,b)=>b.ev-a.ev);
+const R=own.map(n=>{const A=[...cx.al,n],B=cx.en.slice();return{n,ev:sg(TEC()*(laTeam(A,B)-laTeam(B,A))),sn:sneaky(n,B),cs:ctrScore(n,B)}}).sort((a,b)=>b.ev-a.ev);
 const pc=x=>Math.round(x*100)+"%",top=R.slice(0,5),snk=R.filter(r=>r.sn&&!top.includes(r)).slice(0,2);
 box.innerHTML=`<div class="la"><div class="lah"><b>Best into their team</b><span class="note">Last pick: nobody can answer you, so this is each brawler's win chance against their exact three</span></div><ol>${top.map(x=>`<li><b>${esc(x.n)}</b> <span class="lp" data-cu="${Math.round(x.ev*100)}" data-suf="%">${pc(x.ev)}</span>${x.sn?' <span class="snk">Sneaky counter</span>':""}${mcChips(x.n,cx.en)}</li>`).join("")}</ol>${snk.length?`<p class="note" style="margin:8px 0 2px">Sneaky counters further down: rarely picked here, but they beat these brawlers.</p><ul class="snkl">${snk.map(x=>`<li><b>${esc(x.n)}</b> ${pc(x.ev)}${mcChips(x.n,cx.en)}</li>`).join("")}</ul>`:""}</div>`;
 const k="F"+top.map(x=>x.n).join();if(laShow.k!==k){laShow.k=k;countUp(box);popIn(box.firstChild)}}
@@ -1148,7 +1173,7 @@ let cg=55+(front?15:0)+(back?15:0)-12*dup;if(!front)nt.push("no frontline");if(!
 if(BPAIR(S.md)){const hA=U.some(x=>BOB.at.includes(x)),hC=U.some(x=>BOB.ct.includes(x));if(hA&&hC){cg+=15;nt.push("control plus anti-tank, the pairing BobbyBS wants")}else nt.push(hA?"an anti-tank but no control brawler":hC?"control but no anti-tank":"no control and anti-tank pairing")}else cg+=10;
 cg=Math.max(30,Math.min(100,cg));P.push(["Team fit",cg,cap(nt.join(", ")||"Balanced team")+"."]);
 const W={Pick:.45,Ban:.15,"Lane matchup":.2,"Team fit":.2};let sw=0,sv=0;P.forEach(p=>{sw+=W[p[0]];sv+=W[p[0]]*p[1]});const ov=sv/sw;
-let diff;if(S.hr&&S.hr.n>=5000){const tm=(A,B)=>A.reduce((s,n,j)=>{try{return s+pickParts(n,{my:5,al:A.filter((_,k)=>k!==j),en:B,used:new Set()}).P.filter(p=>!/^(Power |You: |Your experience)/.test(p.t)).reduce((t,p)=>t+p.v,0)}catch(e){return s}},0);diff=.12*(tm(U,E)-tm(E,U))}
+let diff;if(S.hr&&S.hr.n>=5000){const tm=(A,B)=>A.reduce((s,n,j)=>{try{return s+pickParts(n,{my:5,al:A.filter((_,k)=>k!==j),en:B,used:new Set()}).P.filter(p=>!/^(Power |You: |Your experience)/.test(p.t)).reduce((t,p)=>t+p.v,0)}catch(e){return s}},0);diff=TEC()*(tm(U,E)-tm(E,U))}
 else{diff=1.3*(U.reduce((a,x)=>a+botScore(x,[],[]),0)-E.reduce((a,x)=>a+botScore(x,[],[]),0));if(L)diff+=1.3*L.rows.reduce((a,r)=>a+r.m.v,0)}
 const wp=Math.max(20,Math.min(80,Math.round(100/(1+Math.exp(-diff)))));
 return{P,ov,iq:Math.round(60+ov*.9),letter:LET(ov),wp}}
@@ -1295,7 +1320,12 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var RK=null;
+var RK=null,LW=null,TR=null;
+const TEC=()=>LW&&LW.tec?LW.tec:.12;
+/* Results model: logistic fit on recent top-player Ranked games (retrained nightly, shipped only if it passes a held-out check).
+   H and S are halved because a team's total adds each pair from both sides. */
+function lwz(n,al,en){if(!LW)return 0;const k=(a,b)=>a<b?a+"|"+b:b+"|"+a;let z=(LW.b[n]||0)+(LW.m[n+"|"+S.map]||0)+(LW.d[n+"|"+S.md]||0);
+(al||[]).forEach(a=>{if(a&&a!==n)z+=(LW.s[k(n,a)]||0)/2});(en||[]).forEach(e=>{if(!e||e===n)return;const w=LW.h[k(n,e)]||0;z+=(n<e?w:-w)/2});return z}
 const RKN=["","Bronze I","Bronze II","Bronze III","Silver I","Silver II","Silver III","Gold I","Gold II","Gold III","Diamond I","Diamond II","Diamond III","Mythic I","Mythic II","Mythic III","Legendary I","Legendary II","Legendary III","Masters I","Masters II","Masters III","Pro"];
 const RKT={10:3000,11:3500,12:4000,13:4500,14:5000,15:5500,16:6000,17:6750,18:7500,19:8250,20:9250,21:10250,22:11250};
 function rkSeries(){const sn=(RK&&RK.snaps)||[];if(!sn.length)return null;const cur=sn[sn.length-1];return{cur,ss:sn.filter(x=>x.s===cur.s)}}
@@ -1332,6 +1362,8 @@ if(typeof ResizeObserver==="function"){const rkRO=new ResizeObserver(()=>{if(S.v
 
 function applyData(D){let ch=false,news=false;if(!D||typeof D!=="object")return;
 if(D.rk&&Array.isArray(D.rk.snaps)){RK=D.rk;renderRk()}
+if(D.lw&&D.lw.b&&(!LW||LW.at!==D.lw.at)){LW=D.lw;LAC={};ch=true}
+if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
 if(D.hr&&D.hr.n&&D.hr.maps&&(!S.hr||String(D.hr.at||"")>String(S.hr.at||""))){S.hr=D.hr;ch=news=true}
 if(D.tr&&D.tr.maps&&(!S.tr||String(D.tr.at||"")>String(S.tr.at||""))){S.tr=D.tr;ch=news=true}
 if(D.pool&&["GG","BB","HE","BO","HZ","KO"].every(k=>Array.isArray(D.pool[k])&&D.pool[k].length===4)&&Object.keys(POOL).some(k=>D.pool[k].join()!==POOL[k].slice().sort().join()&&D.pool[k].slice().sort().join()!==POOL[k].slice().sort().join())){for(const k in D.pool)POOL[k]=D.pool[k].map(String);S.maps={};for(const k in POOL)S.maps[k]=POOL[k].slice();VPH=null;ch=true}

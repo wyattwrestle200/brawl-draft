@@ -155,6 +155,39 @@ def main():
                 D["rk"]["acct"] = D["me"]["ranked"]
         except (OSError, ValueError):
             pass
+        # Meta trend: Ranked win and pick rates per brawler in 3-day buckets over the last 21 days
+        try:
+            now = datetime.now(timezone.utc)
+            B = 7
+            tot = [0] * B
+            tb = {}
+            for g in json.load(open(os.path.join(ROOT, "collected.json"), encoding="utf-8")).values():
+                if g.get("m") not in MC or len(g.get("w", [])) != 3 or len(g.get("l", [])) != 3:
+                    continue
+                try:
+                    t = datetime.strptime(g["t"][:15], "%Y%m%dT%H%M%S").replace(tzinfo=timezone.utc)
+                except ValueError:
+                    continue
+                k = B - 1 - int((now - t).total_seconds() // (3 * 86400))
+                if not 0 <= k < B:
+                    continue
+                tot[k] += 1
+                for side, won in ((g["w"], 1), (g["l"], 0)):
+                    for x in side:
+                        v = tb.setdefault(m(x), [[0, 0] for _ in range(B)])[k]
+                        v[0] += 1
+                        v[1] += won
+            D["trend"] = {"at": now.isoformat(timespec="seconds"), "days": 3, "tot": tot, "b": tb}
+        except (OSError, ValueError, KeyError):
+            pass
+        try:
+            with open(os.path.join(ROOT, "lw.json"), encoding="utf-8") as f:
+                LWd = json.load(f)
+            if (datetime.now(timezone.utc) - datetime.fromisoformat(LWd["at"])).days <= 3:
+                D["lw"] = LWd
+                out["lw"] = LWd.get("check")
+        except (OSError, ValueError, KeyError):
+            pass
         D["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if not (D.get("hr", {}).get("n", 0) > 5000 and len(D["hr"].get("maps", {})) >= 20):
             sys.exit("data looks wrong; data.json not written")

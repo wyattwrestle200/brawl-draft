@@ -118,6 +118,7 @@ jobs:
         run: |
           mkdir -p _site
           cp tool/index.html _site/index.html
+          cp tool/pwa/* _site/
           [ -f data.json ] && cp data.json _site/data.json
           touch _site/.nojekyll
 

@@ -3,6 +3,8 @@
 <title>Brawl Stars Draft Helper</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A free Brawl Stars ranked draft helper that suggests counter picks and bans from your own maxed roster, using top-player Ranked games, ranked win rates, a terrain profile of each of the 24 ranked maps, World Finals data and a creator's meta tiers. You enter bans and picks turn by turn and it explains each pick, then assigns lanes. Includes a mock draft against bots and a Brawl IQ grade history. Also called a draft tool, counter picker or ban advisor.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0b0c0f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Draft">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87,600;87,700;87,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work tool, a pro analyst's draft desk used mid-match
@@ -25,6 +27,23 @@ b,strong{font-weight:650}
 .disp{font-family:var(--disp);font-weight:700}
 :focus-visible{outline:2px solid var(--blu);outline-offset:2px}
 
+/* boot screen */
+#boot{position:fixed;inset:0;z-index:200;background:#0b0c0f;display:grid;place-items:center;transition:opacity .35s ease,visibility .35s}
+#boot.out{opacity:0;visibility:hidden}
+#boot .bx{position:relative;width:132px;height:132px}
+#boot svg{position:absolute;inset:0;width:100%;height:100%}
+#boot .bl{animation:bootL .55s cubic-bezier(.2,.9,.2,1) both}
+#boot .rd{animation:bootR .55s cubic-bezier(.2,.9,.2,1) .08s both}
+#boot .dot{transform-origin:256px 150px;animation:bootD .45s cubic-bezier(.3,1.6,.5,1) .45s both}
+#boot .ring{position:absolute;inset:-26px;border-radius:50%;border:3px solid rgba(255,255,255,.08);border-top-color:#ffcc1a;animation:bootS .9s linear infinite,bootF .4s ease .5s both}
+#boot p{position:absolute;left:0;right:0;bottom:calc(14vh + env(safe-area-inset-bottom,0px));margin:0;text-align:center;font:500 13px/1.4 Inter,system-ui,sans-serif;color:#98a0ad;letter-spacing:.01em;animation:bootF .4s ease .6s both}
+#boot b{display:block;font:700 22px/1.2 "Archivo",Inter,sans-serif;color:#eceef2;margin-bottom:4px;letter-spacing:-.01em}
+@keyframes bootL{from{transform:translateX(-70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bootR{from{transform:translateX(70px);opacity:0}to{transform:none;opacity:1}}
+@keyframes bootD{from{transform:translateY(-120px) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes bootS{to{transform:rotate(360deg)}}
+@keyframes bootF{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#boot *{animation:none!important}#boot .ring{border-color:rgba(255,255,255,.08)}}
 /* top bar */
 header.band{background:var(--bg);border-bottom:1px solid var(--line);padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
 .hgrid{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
@@ -395,6 +414,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 .mrow{grid-template-columns:minmax(0,1fr)}.tcount{min-width:0}.troph{width:100%}}
 @media(max-width:600px){.qmaps{grid-template-columns:repeat(3,minmax(0,1fr))}.qmaps .qm{grid-column:1/-1;padding-top:6px}.qs{grid-template-columns:minmax(0,1fr)}.qs .mapsvg{grid-row:auto;width:100px}}
 </style>
+<div id="boot" role="status" aria-label="Loading"><div class="bx"><div class="ring"></div><svg viewBox="80 100 352 320" aria-hidden="true"><defs><linearGradient id="bgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#2459e6"/></linearGradient><linearGradient id="bgR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6f73"/><stop offset="1" stop-color="#d9363c"/></linearGradient></defs><path class="bl" d="M120 150 H200 L268 384 H222 Z" fill="url(#bgB)"/><path class="rd" d="M392 150 H312 L244 384 H290 Z" fill="url(#bgR)"/><circle class="dot" cx="256" cy="150" r="38" fill="#ffcc1a"/></svg></div><p><b>Draft Helper</b>Loading the latest top-player games</p></div>
 <header class="band"><div class="in hgrid"><div class="htxt">
 <h1>Brawl Stars Draft Helper</h1>
 <p>Picks, bans and counters from <span id="hrn">77,844</span> top-player Ranked games and <span id="trn">325,929</span> ladder games, tuned against real results. Updates itself every 30 minutes.</p></div>
@@ -1413,7 +1433,10 @@ if(D.pool_live===false&&Object.values(POOL).some(a=>a.length)){for(const k in PO
 if(D.me&&D.me.exportedAt&&(!S.imp||!S.imp.at||S.imp.at<D.me.exportedAt)){try{onImp(JSON.stringify(D.me))}catch(e){}ch=news=true}
 try{if(S.hr&&S.hr.n)$("hrn").textContent=S.hr.n.toLocaleString();if(S.tr&&S.tr.games)$("trn").textContent=S.tr.games.toLocaleString()}catch(e){}
 if(ch){for(const k in QC)delete QC[k];for(const k in LQR)delete LQR[k];save();all();if(news&&D.at)tst(`Updated with data from ${new Date(D.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`)}}
-if(typeof fetch==="function")fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(applyData).catch(()=>{});
+const BOOT0=Date.now();function bootDone(){const b=document.getElementById("boot");if(!b||b.classList.contains("out"))return;setTimeout(()=>{b.classList.add("out");setTimeout(()=>b.remove(),450)},Math.max(0,1100-(Date.now()-BOOT0)))}
+setTimeout(bootDone,5000);
+if(typeof fetch==="function")fetch("data.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(applyData).catch(()=>{}).finally(bootDone);else bootDone();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
 const tEl=document.createElement("div");tEl.id="toast";tEl.hidden=true;tEl.setAttribute("role","status");document.body.appendChild(tEl);
 function tst(m){tEl.textContent=m;tEl.hidden=false;clearTimeout(tst.t);tst.t=setTimeout(()=>{tEl.hidden=true},7000)}
 document.addEventListener("paste",e=>{const el=e.target;if(el&&/^(INPUT|TEXTAREA)$/.test(el.tagName))return;const t=(e.clipboardData&&e.clipboardData.getData("text"))||"";if(!/^\s*\{/.test(t))return;e.preventDefault();onImp(t);tst($("impn").textContent)});

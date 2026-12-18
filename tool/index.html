@@ -106,6 +106,18 @@ select:focus,input:focus,textarea:focus{outline:2px solid var(--blu);outline-off
 .hcq{display:block;font:500 10px/1.3 Inter,sans-serif;color:var(--good);margin-top:2px}
 .qbig .q1 .hcq{color:color-mix(in srgb,var(--bg) 80%,var(--good))}
 
+.pn{grid-column:1/-1;margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.pn summary{font:600 13px/1.3 Inter,sans-serif;cursor:pointer;min-height:28px;display:flex;gap:6px;align-items:center}
+.pn ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px}
+.pn li{font-size:14px;line-height:1.4}
+.pnv{font:600 11px/1 Inter,sans-serif;padding:3px 6px;border-radius:4px;margin-right:6px;white-space:nowrap;vertical-align:1px}
+.pny{background:color-mix(in srgb,var(--good) 15%,var(--paper));color:var(--good)}
+.pnn{background:color-mix(in srgb,var(--bad) 13%,var(--paper));color:var(--bad)}
+.pnq{background:var(--panel);color:var(--mut)}
+.png{background:color-mix(in srgb,var(--blu) 12%,var(--paper));color:var(--blu)}
+.pnd{display:block;font-size:13px;color:var(--ink);margin-top:3px;font-variant-numeric:tabular-nums}
+.pns{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+#dpn .pn{margin:0 0 10px;border:0;padding:0}
 /* draft board */
 .board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);grid-template-areas:"us bans them";gap:14px;margin-top:18px}
 .col h3{font:700 13px/1 Inter,sans-serif;margin:0 0 8px;text-transform:none}
@@ -447,6 +459,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <section class="band view-draft" id="vDraft"><div class="in">
 <div class="dbar"><button class="btn" id="back">Setup</button><span id="dsum"></span><button class="btn" id="undo">Undo</button><button class="btn" id="reset">New draft</button></div>
 <div class="dmap" id="dmap"><div id="dmsv" title="Tap to enlarge"></div><p id="dmapl"></p></div>
+<div id="dpn"></div>
 <ol class="steps" id="steps"></ol>
 <div class="board" id="board"></div>
 <div class="turn" id="turn"></div>
@@ -746,6 +759,35 @@ document.querySelectorAll("#slot button").forEach(b=>b.setAttribute("aria-presse
 document.querySelectorAll("#ownf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.ownf))}
 
 const QC={};
+/* ---------- Pro notes: claims from pro videos, each checked against ~84k top-player Ranked games (Nov 26 to Dec 17, 2026) ----------
+   v: "y" data agrees, "n" data disagrees, "?" not enough games or no clear effect, "g" game plan (not testable with results) */
+const PRO={S:"SpenLC, Ranked cheat sheet (Dec 4)",B:"BobbyBS, What To Do in Pro Ranked (Nov 26)"};
+const PN={
+"Dry Season":[["S","Going Najia or Mandy? Ban Edgar or keep an answer to him.","y","Najia/Mandy teams win 39–44% when the enemy has Edgar, 53% when they don't."]],
+"Hideout":[["S","Mina is busted here: she pushes them into spawn without needing to hit shots.","?","Mina wins 51.6% here vs 49.7% across Bounty. Slightly better, not busted."],["S","Snipers alone aren't the answer; add a brawler that can hold the top left.","g",""]],
+"Layer Cake":[["S","Avoid snipers on this map.","n","Teams with one marksman win 51.4% here, teams with none 48.6%."],["S","Bring something that hits over or around walls (Mr. P, Berry, Surge, Rico).","g",""]],
+"Shooting Star":[["S","Mina is a cheat code; Angelo is a good first pick.","n","Mina wins 47.8% here and Angelo 50.3%: about average or below."]],
+"Pinball Dreams":[["S","Willow is a safe first pick because she's hard to counter in draft.","y","Willow wins 57.2% here (474 games), above her 53.5% across Brawl Ball."],["S","Hank is a great last pick.","y","Hank wins 59.5% here (158 games)."]],
+"Triple Dribble":[["S","Run one thrower; it holds the walls against tanks.","y","One thrower: 52.3%. No thrower: 49.2%."],["S","Amber is strong here.","n","Amber wins 47.0% here."]],
+"Center Stage":[["S","Vision gear; one brawler per lane plus one pressure brawler. Not three damage dealers.","g",""]],
+"Sneaky Fields":[["S","Vision gear; pick brawlers that are threats in bushes (Gale, Emz) over squishy ones like Spike.","g",""]],
+"Bridge Too Far":[["S","Don't stack snipers; Brock only as a last pick.","y","No marksman: 54.1%. One: 49.7%. Two: 44.9%. Three: 39.7%."],["S","Vince doesn't work here.","y","Vince wins 37.7% here."]],
+"Hot Potato":[["S","Vince is bad early; Melodie's constant pressure is key.","y","Vince 34.8%, Melodie 57.8% here."],["S","Amber and Otis are strong picks.","n","Amber 41.9% and Otis 41.3% here."]],
+"Kaboom Canyon":[["S","Lola is one of the best brawlers here.","?","Only 75 games with Lola; 49.3%."]],
+"Safe Zone":[["S","8-Bit and Colt are too good here.","?","8-Bit 52.7% (good), Colt 48.3% (not)."]],
+"Dueling Beetles":[["S","Last pick is very strong; throwers and control dominate; Mina is the one aggro that works.","?","Throwers are neutral here (50.8% vs 49.7%). Mina 58.4%, but only 137 games."]],
+"Open Business":[["S","Griff is fantastic in Hot Zone; pros first-pick Ruffs here.","n","Griff wins 47.9% here, Ruffs 36.7% (60 games)."]],
+"Ring of Fire":[["S","Keep one brawler in the middle: Griff, 8-Bit, Cosmo; Juju is strong.","?","Griff 54.0% and Juju 57.6% agree; Cosmo 42.1% doesn't."]],
+"Belle's Rock":[["S","Going Najia or Mandy? Get Edgar and Darryl banned.","y","Najia/Mandy win 46.7% against Edgar or Darryl, 50.5% otherwise."],["S","Tick is dominant here.","n","Tick wins 45.5% here."],["S","Don't pair Piper with another sniper.","n","Piper with a second marksman: 52.7%. As the only one: 47.2%."],["B","Against Rico and Gus, take wall break (Colt). Piper there opens you up to aggro.","?","Colt wins 51.8% here; too few Rico+Gus games to check the matchup."]],
+"Flaring Phoenix":[["S","Darryl and Edgar are scary last picks.","y","Darryl wins 59.2% here (213 games), Edgar 54.0%."]],
+"New Horizons":[["S","Ollie and Mina win just by existing.","n","Ollie 45.6%, Mina 49.7% here."],["S","Bring something that shoots through or around walls.","g",""]],
+"Out in the Open":[["S","Snipers are dominant here; Pearl is very good.","y","Three marksmen: 55.9%. None: 46.8%. Pearl 54.5%."]],
+"*GG":[["S","Janet is the best gem carrier.","y","Janet wins 52.2% in Gem Grab; Gus (46.7%) and Stu (46.8%) don't hold up."],["S","Always have one pressure brawler.","?","Teams with a tank or assassin win 50.4%, without 49.4%. A small edge."]],
+"*BB":[["B","Comp beats matchups: with a ranged team, add one close-range aggro to take space.","y","One tank or assassin: 51.1%. None: 49.0%. Two or more: 48.8%. El Primo wins 54.7% in Brawl Ball."]],
+"*":[["B","Look at what counters you first. If nothing does, then counter them.","g","Built into the picks as \u201chard to counter\u201d."],["S","If unsure, ban Thunder Frogs and Vince.","?","Thunder Frogs wins 51.9%, Vince 49.0% (39.6% in Heist). Vince isn't worth a ban by results."]]};
+const PNV={y:["Data agrees","pny"],n:["Data disagrees","pnn"],"?":["Data unclear","pnq"],g:["Game plan","png"]};
+function pnHtml(map,md,open){const L=[...(PN[map]||[]),...(PN["*"+md]||[])];if(!L.length)return"";
+return`<details class="pn"${open?" open":""}><summary>Pro notes <span class="note">${L.length}</span></summary><ul>${L.map(([w,t,v,d])=>`<li><span class="pnv ${PNV[v][1]}">${PNV[v][0]}</span> ${esc(t)}${d?`<span class="pnd">${esc(d)}</span>`:""}<span class="pns">${esc(PRO[w])}</span></li>`).join("")}</ul></details>`}
 function renderQuick(){if(S.mock)return;$("qoff").hidden=!S.offseason;$("qmaps").innerHTML=Object.entries(POOL).map(([md,ms])=>`<span class="qm">${MODES[md]}</span>`+ms.map(m=>`<button data-md="${md}" data-m="${esc(m)}" aria-pressed="${S.map===m&&S.md===md}">${esc(m)}</button>`).join("")+`<button class="qoth" data-md="${md}" data-m="Other ${MODES[md]} map" aria-pressed="${S.map==="Other "+MODES[md]+" map"}">Other map</button>`).join("");
 if(!S.map||!((POOL[S.md]||[]).includes(S.map)||S.map==="Other "+MODES[S.md]+" map")){$("qsheet").innerHTML="";return}
 const own=names().filter(n=>ent(n).o&&ent(n).l>=11),key=S.map+"|"+own.join(",")+"|"+(S.hr?S.hr.n:0);let Q=QC[key];
@@ -763,7 +805,7 @@ $("qsheet").innerHTML=`<div class="qs">${mapSvg(S.map,S.md)}<h3>${esc(S.map)} <s
 <div class="qrow"><div class="qlab">${LQ?"First pick: safest after their counter picks. Take the first one not banned":"First pick: take the first one not banned"}</div><div class="qbig">${LQ?LQ.slice(0,5).map((x,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(x.n)}${x.ex&&x.ex.tag==="hard"?'<em class="hcq">hard to counter</em>':""} <small data-cu="${Math.round(x.ev*100)}" data-suf="%">${Math.round(x.ev*100)}%</small></span>`).join(""):Q.first.map((n,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(n)}</span>`).join("")}</div>${LQ?(LQ[0].ex?`<p class="note" style="margin:4px 0 0">${LQ[0].ex.tag==="hard"?"Hard to counter. ":""}With ${esc(LQ[0].n)}, their best answer is ${esc(LQ[0].ex.best)}.${Q.bans.includes(LQ[0].ex.best)?" Banning it covers that.":""}</p>`:LQ[0].worst?`<p class="note" style="margin:4px 0 0">With ${esc(LQ[0].n)}, watch for ${esc(LQ[0].worst.n)}: they take it in ${Math.round(LQ[0].worst.f*100)}% of drafts, and it drops you to ${Math.round(LQ[0].worst.wp*100)}%.${Q.bans.includes(LQ[0].worst.n)?" Banning it covers that.":""}</p>`:""):`<p class="note" style="margin:4px 0 0">Playing out drafts for the safest first pick…</p>`}</div>
 <div class="qrow"><div class="qlab">Picking later: take the first one still open</div><div class="qbig">${Q.later.map((n,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(n)}</span>`).join("")}</div>
 <div class="qlab">Switch if they already took</div>${Q.ct.length?`<div class="qct">${Q.ct.map(([x,sh,a,d,bx,ax])=>`<span class="e">${esc(x)}</span><span class="s">${Math.round(sh*100)}% of games</span><span class="a">→ take <b>${esc(a)}</b>${a!==d?` over ${esc(d)}`:""}${bx?` <span class="s">(${esc(d)} does ${Math.abs(bx*100).toFixed(0)} pts worse vs them)</span>`:ax!==null&&ax>.01?` <span class="s">(+${(ax*100).toFixed(0)} pts vs them)</span>`:""}</span>`).join("")}</div>`:'<p class="note">None of their likely picks changes it. Stick to the list above.</p>'}</div>
-<div class="qgo"><button class="btn" id="qgo">Full draft on ${esc(S.map)}</button> <span class="note">For the third enemy pick onward, the full draft weighs all of them together.</span></div></div>`;{const qk=S.map+"|"+S.md+"|"+(LQ?1:0);if(renderQuick.qk!==qk){renderQuick.qk=qk;const qs=document.querySelector("#qsheet .qs");if(qs){popIn(qs);countUp(qs)}}}}
+${pnHtml(S.map,S.md,true)}<div class="qgo"><button class="btn" id="qgo">Full draft on ${esc(S.map)}</button> <span class="note">For the third enemy pick onward, the full draft weighs all of them together.</span></div></div>`;{const qk=S.map+"|"+S.md+"|"+(LQ?1:0);if(renderQuick.qk!==qk){renderQuick.qk=qk;const qs=document.querySelector("#qsheet .qs");if(qs){popIn(qs);countUp(qs)}}}}
 
 
 
@@ -1209,7 +1251,7 @@ S.tap=ph==="ban"?"ban":"pick";
 $("flow").className="flow "+ph+(mine?" mine":"");
 $("recwrap").hidden=!!S.mock;$("logbar").hidden=!!S.mock;$("mkdone").hidden=!S.mock;$("undo").hidden=!!S.mock;$("pickcol").hidden=ph!=="pick";$("bancol").hidden=ph!=="ban";$("done").hidden=ph!=="done";$("picker").hidden=ph==="done";
 $("start").textContent=busy?"Resume draft":"Start draft";$("fresh").hidden=!busy;$("undo").disabled=!(S.hist&&S.hist.length);
-autoStyle();{const I=MAPINFO[S.map];$("dmapl").innerHTML=I?esc(I.ly)+(MAPGRID[S.map]?" "+mapLink(S.map):""):"";$("dmsv").innerHTML=mapSvg(S.map,S.md)}
+autoStyle();{const I=MAPINFO[S.map];$("dmapl").innerHTML=I?esc(I.ly)+(MAPGRID[S.map]?" "+mapLink(S.map):""):"";$("dmsv").innerHTML=mapSvg(S.map,S.md);$("dpn").innerHTML=pnHtml(S.map,S.md,false)}
 $("dsum").textContent=`${S.mock?"Mock · ":""}${MODES[S.md]} · ${S.map||"no map"} · your team picks ${S.side==="A"?"first":"second"} · you pick ${["1st","2nd","3rd"][S.slot]}`;
 $("steps").innerHTML=`<li class="${ph==="ban"?"cur":"ok"}">Bans ${S.bans.length}/6</li>`+ORDER.map((s,i)=>{const who=s===S.side?(i===cx.my?"You":"Ally"):"Enemy";return`<li class="${s===S.side?"us":"them"} ${ph==="pick"&&i===nx?"cur":S.picks[i]?"ok":""}">${i+1} ${who}</li>`}).join("");
 let msg;$("grid").classList.toggle("wait",!!S.mock&&!((ph==="ban"&&!(S.dec&&S.dec.ban))||mine));

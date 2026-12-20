@@ -1033,7 +1033,10 @@ let gm=0,wm=0,gp=0,wp=0,ga=0,wa=0,gmb=0,wmb=0,gpb=0,wpb=0;
 if(T)for(const k in T){const X=T[k];if(!!X.sd!==sd)continue;const v=X.b[n];if(v){ga+=v[0];wa+=v[1]}if(fam(X.mode)!==fam(md))continue;
 if(v){if(X.map===mp){gp+=v[0];wp+=v[1]}else{gm+=v[0];wm+=v[1]}}const b=X.bb&&X.bb[n]&&X.bb[n][bd];if(b){if(X.map===mp){gpb+=b[0];wpb+=b[1]}else{gmb+=b[0];wmb+=b[1]}}}
 const rmf=MC[String(md).replace(/5V5$/i,"")];if(!sd&&!rmf)return{p:.5,raw:.5,pen:0,fit:0,gp,wp,gm,sd,yw:0,yg:0,banded:false,bd,none:true,src:"no reliable data for this mode"};
-let pr=.5,src="";if(!sd){const rm=rmf;if(rm&&S.hr&&S.hr.maps[mp]){pr=est(n,mp).p;src="Ranked games on this map"}else if(rm&&S.hr){const c=hrMode(n,rm),a=pAll(n);pr=c&&c.g?(c.w+150*a)/(c.g+150):a;src="Ranked "+MODES[rm]+" games"}else if(S.hr){pr=pAll(n);src="overall Ranked strength"}}
+let pr=.5,src="";if(!sd){const rm=rmf;if(rm&&S.hr&&S.hr.maps[mp]){pr=est(n,mp).p;src="Ranked games on this map"}else if(rm&&S.hr){/* Rare picks are played mostly by specialists and in spots that suit them, which flatters small samples
+   (Jacky: 57-28 in Gem Grab from only 85 games). So with few games, lean hard on "average": 300 games toward the
+   brawler's overall rate, which itself leans 300 games toward 50%. */
+const c=hrMode(n,rm),A=S.hr.all[n]||[0,0],a=(A[1]+300*.5)/(A[0]+300);pr=c&&c.g?(c.w+300*a)/(c.g+300):a;src=`Ranked ${MODES[rm]} games (${c&&c.g?c.g.toLocaleString():0})`}else if(S.hr){const A=S.hr.all[n]||[0,0];pr=(A[1]+300*.5)/(A[0]+300);src="overall Ranked strength"}}
 /* Ladder games are found through top players, and on ladder their side wins about 9 games in 10, so raw ladder
    rates mostly say which brawlers top players use. Map fit therefore comes from the nightly ladder model, which
    fits that bias out (LMD). Until it exists, raw ladder data only nudges the Ranked number slightly. */

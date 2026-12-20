@@ -31,7 +31,9 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 6. **Test before shipping model changes** on held-out games split by time (newest games as the test set). Team
    comp features were tested and failed, so they're off. Old Worlds data hurt Season 52 predictions, so it's off.
 7. **Modes without a Ranked version** (Search & Destroy, Air Hockey, etc.) have no reliable numbers. Say so.
-8. Check numbers that look too good (a 65% or 72% win rate is a red flag) against raw counts before trusting them.
+8. **Rare picks look better than they are**: few games, mostly played by specialists in spots that suit them
+   (Jacky 57-28 in Ranked Gem Grab from 85 games). Shrink small samples hard toward average.
+9. Check numbers that look too good (a 65% or 72% win rate is a red flag) against raw counts before trusting them.
 
 ## Backtest harness (not in the repo)
 Rebuild the page model from games before a date and score games after it: per-game features from `pickParts`

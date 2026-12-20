@@ -49,6 +49,10 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    mode names for newer modes (Air Hockey comes back as brawlBall, Present Plunder as trophyThieves, Brawl Arena as
    siege, deathmatch as wipeout), so mode-level ladder counts carry some of those games. Map-level numbers don't.
 
+13. **Meta tab** tiers come from the results model (`lw.json` b + d), shrunk by sample size (800 games overall, 400
+   per mode) and cut by each mode's spread. Checked Dec 20 against raw counts (Chuck in Hot Zone: model 59.7%, raw
+   60.9% over 2,833 games). Solo Showdown is rough (lesson 2). Other modes: no tiers (lesson 7).
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

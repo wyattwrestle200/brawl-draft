@@ -335,6 +335,14 @@ i.spark{display:none}
 .grrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .grrow b{display:block;font:700 26px/1.1 var(--disp);font-variant-numeric:tabular-nums}.grrow span{font-size:12px;color:var(--mut)}
 /* brawlers */
+.tier{display:grid;grid-template-columns:52px minmax(0,1fr);border:1px solid var(--line);border-radius:var(--R);overflow:hidden;margin-bottom:8px;background:var(--paper)}
+.tier>b{display:grid;place-items:center;font:900 26px/1 var(--disp);color:#111}
+.tier[data-t=S]>b{background:#ff5a5f}.tier[data-t=A]>b{background:#ff9f43}.tier[data-t=B]>b{background:#ffd93d}.tier[data-t=C]>b{background:#a8e063}.tier[data-t=D]>b{background:#6cc3ff}.tier[data-t=F]>b{background:#b9a7ff}
+.tier>div{display:flex;flex-wrap:wrap;gap:6px;padding:8px}
+.tch{display:inline-flex;align-items:baseline;gap:6px;padding:6px 9px;border:1px solid var(--line2);border-radius:999px;font-size:14px;background:var(--bg);cursor:pointer;color:var(--ink)}
+.tch.mine{border-color:var(--blu);box-shadow:inset 0 0 0 1px var(--blu)}
+.tch .s{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.tch.dim{opacity:.45}
 .brwtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
 .brwtools input{flex:1 1 200px;width:auto}
 .brwtools select{width:auto;font-size:14px;min-height:38px;padding:6px 8px}
@@ -413,12 +421,12 @@ i.spark{display:none}
 .vmic svg{width:22px;height:22px}
 .vmic[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
 .vtxt{min-width:0;font-size:13px;line-height:1.35}.vtxt b{font-size:12px}#vlog{color:var(--mut)}#vlog.ok{color:var(--ink)}
-body.hasv{padding-bottom:100px}body[data-view=iq] .vbar,body[data-view=push] .vbar,body[data-view=rk] .vbar,body[data-view=brw] .vbar{display:none}
+body.hasv{padding-bottom:100px}body[data-view=iq] .vbar,body[data-view=push] .vbar,body[data-view=rk] .vbar,body[data-view=brw] .vbar,body[data-view=meta] .vbar{display:none}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(520px,92vw);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 
 /* views */
-.view-setup,.view-draft,.view-mock,.view-iq,.view-push,.view-brw,.view-rk,.home{display:none}
-body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=draft] .view-draft,body[data-view=mocksetup] .view-mock,body[data-view=iq] .view-iq,body[data-view=push] .view-push,body[data-view=brw] .view-brw,body[data-view=rk] .view-rk{display:block}
+.view-setup,.view-draft,.view-mock,.view-iq,.view-push,.view-brw,.view-rk,.view-meta,.home{display:none}
+body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=draft] .view-draft,body[data-view=mocksetup] .view-mock,body[data-view=iq] .view-iq,body[data-view=push] .view-push,body[data-view=brw] .view-brw,body[data-view=rk] .view-rk,body[data-view=meta] .view-meta{display:block}
 .view-setup+.view-setup{padding-top:0}
 
 /* motion: answers an action only */
@@ -447,7 +455,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <p>Picks, bans and counters from <span id="hrn">77,844</span> top-player Ranked games and <span id="trn">325,929</span> ladder games, tuned against real results. Updates itself every 30 minutes. <span id="dage"></span></p></div>
 <div class="troph" id="troph" aria-label="Trophy progress"><div class="tstage" id="tstage"></div><div class="tcount"><b id="tnum">0</b><span id="tnext"></span><div class="tbar"><i id="tfill" style="width:0"></i></div></div></div>
 </div></header>
-<nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="mock">Mock draft</button><button data-t="iq">Brawl IQ</button><button data-t="rk">Ranked</button><button data-t="push">Push</button><button data-t="brw">Brawlers</button></div></nav>
+<nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="mock">Mock draft</button><button data-t="iq">Brawl IQ</button><button data-t="rk">Ranked</button><button data-t="push">Push</button><button data-t="brw">Brawlers</button><button data-t="meta">Meta</button></div></nav>
 
 <section class="band view-setup" id="vQuick"><div class="in"><div class="qcard">
 <h2>Match found? Tap the map</h2>
@@ -484,6 +492,12 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <div id="brwmeta"></div>
 <div class="brwtools"><input id="brwq" type="search" placeholder="Search brawlers" autocomplete="off"><div class="seg" id="brwf"><button data-v="own">Owned</button><button data-v="p11">Power 11</button><button data-v="all">All</button></div><select id="brws" aria-label="Sort by"><option value="tr">Sort: trophies</option><option value="pw">Sort: power</option><option value="wr">Sort: Ranked win rate</option><option value="nm">Sort: name</option></select></div>
 <div class="brwgrid"><div id="brwlist" class="brwlist"></div><div id="brwdet" class="brwdet" aria-live="polite"></div></div>
+</div></section>
+<section class="band view-meta" id="vMeta"><div class="in">
+<h2>Meta tier list</h2>
+<p class="note" id="metanote"></p>
+<div class="brwtools"><div class="seg" id="metam"></div><div class="seg" id="metaf"><button data-v="all">All brawlers</button><button data-v="own">Mine</button></div></div>
+<div id="metabox"></div>
 </div></section>
 <section class="band view-rk" id="vRk"><div class="in">
 <h2>Ranked progress</h2>
@@ -1436,7 +1450,7 @@ if(ph==="pick"){const nx=nextSlot(),my=ctx().my;if(nx>=0&&nx!==my)BT=setTimeout(
 const snap=()=>{S.hist=(S.hist||[]).slice(-29);S.hist.push(JSON.stringify({p:S.picks,b:S.bans,t:S.tgt,ph:S.phase}))};
 let TOPP="",TOPB="",LASTK="";
 function renderFlow(){document.body.dataset.view=S.view;document.body.classList.toggle("mock",!!S.mock);if(!S.mock&&(S.view==="setup"||S.view==="draft"))S.lvView=S.view;
-document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===(S.view==="iq"||S.view==="push"||S.view==="brw"||S.view==="rk"?S.view:S.mock?"mock":"live")));const ph=phase(),cx=ctx(),nx=nextSlot(),mine=ph==="pick"&&nx===cx.my,busy=S.picks.some(Boolean)||S.bans.length>0;
+document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===(S.view==="iq"||S.view==="push"||S.view==="brw"||S.view==="rk"||S.view==="meta"?S.view:S.mock?"mock":"live")));const ph=phase(),cx=ctx(),nx=nextSlot(),mine=ph==="pick"&&nx===cx.my,busy=S.picks.some(Boolean)||S.bans.length>0;
 S.tap=ph==="ban"?"ban":"pick";
 $("flow").className="flow "+ph+(mine?" mine":"");
 $("recwrap").hidden=!!S.mock;$("logbar").hidden=!!S.mock;$("mkdone").hidden=!S.mock;$("undo").hidden=!!S.mock;$("pickcol").hidden=ph!=="pick";$("bancol").hidden=ph!=="ban";$("done").hidden=ph!=="done";$("picker").hidden=ph==="done";
@@ -1454,7 +1468,7 @@ else msg=`<span class="msg"><b>${ORDER[nx]===S.side?"Your teammate":"The enemy"}
 $("turn").className="turn"+(mine?" mine":"");$("turn").innerHTML=msg;
 renderLanes();if(ph==="done")renderIQcard();
 const k=S.view+ph+(mine?"m":"");if(k!==LASTK){const was=LASTK;LASTK=k;if(was&&S.view==="draft"&&(mine||ph==="done")){try{$("turn").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}}}
-function all(){S.tap=phase()==="ban"?"ban":"pick";renderSetup();renderQuick();renderPush();renderBoard();renderRecs();renderComps();renderBob();renderPro();renderHr();renderGames();renderGrid();renderFlow();renderMock();renderIQ();renderBrw();renderRk();renderTroph();schedBots()}
+function all(){S.tap=phase()==="ban"?"ban":"pick";renderSetup();renderQuick();renderPush();renderBoard();renderRecs();renderComps();renderBob();renderPro();renderHr();renderGames();renderGrid();renderFlow();renderMock();renderIQ();renderBrw();renderMeta();renderRk();renderTroph();schedBots()}
 
 $("vmic").addEventListener("click",vtoggle);
 document.addEventListener("keydown",e=>{if((e.key==="m"||e.key==="M")&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test((e.target||{}).tagName||"")){e.preventDefault();vtoggle()}});
@@ -1533,6 +1547,39 @@ const rdT=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.re
 for(const f of fs){try{onImp(await rdT(f));msgs.push($("impn").textContent)}catch(x){msgs.push(`Couldn't read ${f.name}.`)}}
 $("impn").textContent=msgs.join(" ");tst(msgs.join(" "))};
 $("imp").addEventListener("change",e=>{const fs=[...e.target.files];e.target.value="";impFiles(fs)});
+
+/* ---------- Meta tab: tier lists ----------
+   Ranked modes and General use the nightly results model (LW), which fits out the top-player bias (lesson 1) and
+   shrinks rare picks (lesson 8). Score = how much a brawler moves its team's win chance against an average pick,
+   everything else equal. Solo Showdown is rough: top-half rates against the sampled-player average, at half
+   strength (lesson 2). Other modes have no reliable numbers (lesson 7). */
+const TIERS=[["S"],["A"],["B"],["C"],["D"],["F"]];
+const METAM=[["ALL","General"],...Object.entries(MODES),["SD","Solo Showdown"]];
+function metaRows(md){const out=[];const sg=z=>100*(1/(1+Math.exp(-z))-.5);
+if(md==="SD"){const T=S.tr&&S.tr.maps;if(!T)return null;const B={};for(const k in T){const X=T[k];if(!X.sd||!/^soloShowdown$/i.test(X.mode))continue;for(const n in X.b){const v=B[n]||(B[n]=[0,0]);v[0]+=X.b[n][0];v[1]+=X.b[n][1]}}
+const m=sdMean(),tot=Object.values(B).reduce((s,v)=>s+v[0],0);for(const n in B){const [g,w]=B[n];const r=(w+200*m)/(g+200);out.push({n,pts:50*(r-m),g,pick:tot?g/tot:0,few:g<150})}return out}
+if(!LW||!LW.b)return null;for(const n in LW.b){const z=LW.b[n]+(md==="ALL"?0:(LW.d[n+"|"+md]||0));let g=0,pick=0;
+if(md==="ALL"){const A=S.hr&&S.hr.all[n];g=A?A[0]:0;pick=S.hr&&S.hr.n?g/S.hr.n:0}else{const c=hrMode(n,md);g=c?c.g:0;pick=c&&c.n?g/c.n:0}
+/* Rare picks look better than they are (lesson 8): pull each score toward average by its sample size */
+const K=md==="ALL"?800:400;out.push({n,pts:sg(z)*g/(g+K),g,pick,few:g<(md==="ALL"?300:100)})}return out}
+function renderMeta(){if(S.view!=="meta")return;const md=S.metaM||"ALL",f=S.metaF||"all";
+$("metam").innerHTML=METAM.map(([k,v])=>`<button data-v="${k}" aria-pressed="${md===k}">${v}</button>`).join("");
+document.querySelectorAll("#metaf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===f));
+const R=metaRows(md);if(!R){$("metabox").innerHTML='<p class="note">No data loaded yet.</p>';$("metanote").textContent="";return}
+const known=new Set(names());const rows=R.filter(r=>known.has(r.n)||!names().length).filter(r=>f==="all"||ent(r.n).o).sort((a,b)=>b.pts-a.pts);
+const ok=rows.filter(r=>!r.few),few=rows.filter(r=>r.few);
+$("metanote").innerHTML=md==="SD"?`Rough: Solo Showdown has no Ranked version, so this compares top-half finishes with the average sampled top player, at half strength. Treat neighbouring tiers as about equal.`:
+`From ${LW&&LW.n?LW.n.toLocaleString():"recent"} Ranked games by top players, with their edge over opponents fitted out. The number is how many points a brawler adds to its team's win chance against an average pick${md==="ALL"?"":" in "+MODES[md]}, pulled toward zero for brawlers with fewer games. Updated nightly. Pick rate is the share of Ranked games they're in. Other modes (Duels, Wipeout, Knockout 5v5 and so on) have no reliable numbers yet.`;
+const chip=r=>`<button class="tch${ent(r.n).o?" mine":""}${r.few?" dim":""}" data-n="${esc(r.n)}"><b>${esc(r.n)}</b><span class="s">${r.pts>=0?"+":""}${r.pts.toFixed(1)}${r.pick?` · ${(r.pick*100).toFixed(r.pick<.1?1:0)}%`:""}</span></button>`;
+/* Tier lines scale with how spread out this mode is, so every mode gets a similar-sized S tier */
+const sd=Math.sqrt(ok.reduce((s,r)=>s+r.pts*r.pts,0)/Math.max(1,ok.length))||3,cut=[1.4,.6,.15,-.35,-1,-1e9].map(x=>x*sd);
+let h="";TIERS.forEach(([t],i)=>{const lo=cut[i],hi=i?cut[i-1]:1e9,L=ok.filter(r=>r.pts>=lo&&r.pts<hi);if(L.length)h+=`<div class="tier" data-t="${t}"><b>${t}</b><div>${L.map(chip).join("")}</div></div>`});
+if(few.length)h+=`<p class="note" style="margin-top:12px"><b>Too few games to rank:</b></p><div style="display:flex;flex-wrap:wrap;gap:6px">${few.map(chip).join("")}</div>`;
+if(!ok.length&&!few.length)h='<p class="note">Nothing to show with this filter.</p>';
+$("metabox").innerHTML=h+`<p class="note" style="margin-top:10px">Blue outline: brawlers you own. Tap a brawler for its details.</p>`}
+$("metam").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(!v)return;S.metaM=v;save();renderMeta()});
+$("metaf").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(!v)return;S.metaF=v;save();renderMeta()});
+$("metabox").addEventListener("click",e=>{const b=e.target.closest(".tch");if(!b)return;S.brwSel=b.dataset.n;S.view="brw";save();all();window.scrollTo({top:0})});
 $("brwq").addEventListener("input",e=>{S.brwq=e.target.value;renderBrw()});
 $("brwf").addEventListener("click",e=>{const v=e.target.dataset.v;if(!v)return;S.brwf=v;save();renderBrw()});
 $("brws").addEventListener("change",e=>{S.brws=e.target.value;save();renderBrw()});

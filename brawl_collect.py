@@ -161,7 +161,8 @@ def main():
                 return
             with lock:
                 tstore[bid] = {"m": mode, "map": mp, "t": it.get("battleTime", ""), "sd": 1,
-                               "b": me.get("brawler", {}).get("name", ""), "top": 1 if rank <= len(groups) / 2 else 0}
+                               "b": me.get("brawler", {}).get("name", ""), "bt": me.get("brawler", {}).get("trophies"),
+                               "top": 1 if rank <= len(groups) / 2 else 0}
                 tadded += 1
             return
         teams = bt.get("teams")
@@ -179,7 +180,10 @@ def main():
         with lock:
             tstore[bid] = {"m": mode, "map": mp, "t": it.get("battleTime", ""),
                            "w": [q.get("brawler", {}).get("name", "") for q in win],
-                           "l": [q.get("brawler", {}).get("name", "") for q in lose]}
+                           "l": [q.get("brawler", {}).get("name", "") for q in lose],
+                           # each player's trophies on the brawler they used: lets the helper compare like with like
+                           "wt": [q.get("brawler", {}).get("trophies") for q in win],
+                           "lt": [q.get("brawler", {}).get("trophies") for q in lose]}
             tadded += 1
 
     def one(tag):

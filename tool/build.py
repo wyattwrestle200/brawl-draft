@@ -75,6 +75,43 @@ def main():
             tm[k] = {"mode": X["mode"], "map": k.split("|", 1)[1], "sd": 1 if X.get("sd") else 0, "n": X["n"],
                      "b": {m(n): v for n, v in X["b"].items() if v[0] >= 2}}
         D["tr"] = {"at": meta["exportedAt"], "games": tr["games"], "maps": tm}
+        # Same games split by each player's trophies on the brawler they used (bands: <1000, 1000-1999, 2000+).
+        # A brawler new to the game is played at low trophies against weak players, so its raw ladder win rate
+        # is inflated; the page compares within the band that matches the user's own trophies on that brawler.
+        try:
+            band = lambda t: 0 if t < 1000 else (1 if t < 2000 else 2)
+            since = (datetime.now(timezone.utc) - timedelta(days=21)).strftime("%Y%m%dT%H%M%S")
+            nb = 0
+            BB, BA = {}, {}
+            for g in json.load(open(os.path.join(ROOT, "collected_trophy.json"), encoding="utf-8")).values():
+                if g.get("t", "") < since:
+                    continue
+                key = g.get("m", "") + "|" + g.get("map", "")
+                if g.get("sd"):
+                    if not isinstance(g.get("bt"), int):
+                        continue
+                    rows = [(g.get("b", ""), g["bt"], g.get("top", 0))]
+                else:
+                    if not (isinstance(g.get("wt"), list) and isinstance(g.get("lt"), list)):
+                        continue
+                    rows = [(x, t, 1) for x, t in zip(g["w"], g["wt"])] + [(x, t, 0) for x, t in zip(g["l"], g["lt"])]
+                nb += 1
+                for x, t, won in rows:
+                    if not isinstance(t, int):
+                        continue
+                    k = band(t)
+                    for store, kk in ((BB.setdefault(key, {}), m(x)), (BA, m(x))):
+                        v = store.setdefault(kk, [[0, 0], [0, 0], [0, 0]])
+                        v[k][0] += 1
+                        v[k][1] += won
+            for key, bb in BB.items():
+                if key in tm:
+                    tm[key]["bb"] = {x: v for x, v in bb.items() if sum(a[0] for a in v) >= 3}
+            D["tr"]["banded"] = nb
+            D["tr"]["ball"] = BA
+            out["ladder_banded_games"] = nb
+        except (OSError, ValueError) as e:
+            out["banded_error"] = str(e)
         if not data_out:
             h = replace_const(h, "TR0", js(D["tr"]))
         out["changed"].append(f"ladder games {tr['games']}")

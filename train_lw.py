@@ -24,7 +24,10 @@ from sklearn.linear_model import LogisticRegression
 HERE = os.path.dirname(os.path.abspath(__file__))
 MC = {"gemGrab": "GG", "brawlBall": "BB", "heist": "HE", "bounty": "BO", "hotZone": "HZ", "knockout": "KO"}
 C = 0.08
-SCALE = {"B": 1.0, "M": 0.25, "D": 0.3, "H": 0.2, "S": 0.1}   # tuned on a time-split backtest
+SCALE = {"B": 1.0, "M": 0.25, "D": 0.3, "H": 0.2, "S": 0.1,     # tuned on a time-split backtest
+         "K": float(os.environ.get("LW_K", "0.3")), "Q": float(os.environ.get("LW_Q", "0.2"))}   # team comp: class counts per mode / per map
+CLS = {}
+COMP = os.environ.get("LW_COMP", "0") == "1"   # off: did not improve held-out accuracy (Dec 19 test)
 DAYS = 21
 GATE = 0.6890   # held-out log loss must beat this (coin flip is 0.6931)
 
@@ -40,6 +43,16 @@ def feats(g):
             add(("B", n), s)
             add(("M", n, mp), s)
             add(("D", n, md), s)
+        if COMP and CLS:
+            cnt = {}
+            for n in T:
+                c = CLS.get(n)
+                if c:
+                    cnt[c] = cnt.get(c, 0) + 1
+            for c in "dtmhcas":
+                b = min(cnt.get(c, 0), 2)
+                add(("K", md, c, str(b)), s)
+                add(("Q", mp, c, str(b)), s)
         for i in range(3):
             for j in range(i + 1, 3):
                 a, b = sorted((T[i], T[j]))
@@ -88,6 +101,7 @@ def main():
     page = open(os.path.join(HERE, "tool", "index.html"), encoding="utf-8").read()
     raw = re.search(r'const RAW="([^"]*)"', page).group(1)
     low = {x.split("|")[0].lower(): x.split("|")[0] for x in raw.split(";")}
+    CLS.update({x.split("|")[0]: x.split("|")[1] for x in raw.split(";")})
     nm = lambda n: low.get(n.lower(), n.title())
     since = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y%m%dT%H%M%S")
     G = []
@@ -110,7 +124,7 @@ def main():
         print(json.dumps(report))
         return
     m, idx = fit(G)
-    W = {"B": {}, "M": {}, "D": {}, "H": {}, "S": {}}
+    W = {"B": {}, "M": {}, "D": {}, "H": {}, "S": {}, "K": {}, "Q": {}}
     coef = m.coef_[0]
     for k, i in idx.items():
         w = float(coef[i]) * SCALE[k[0]]
@@ -119,7 +133,7 @@ def main():
         key = "|".join(k[1:])
         W[k[0]][key] = round(w, 4)
     res = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "k": 3.2, "tec": 0.084,
-           "check": report, "b": W["B"], "m": W["M"], "d": W["D"], "h": W["H"], "s": W["S"]}
+           "check": report, "b": W["B"], "m": W["M"], "d": W["D"], "h": W["H"], "s": W["S"], "ck": W["K"], "cq": W["Q"]}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(res, f, separators=(",", ":"))
     report["lw"] = "shipped"

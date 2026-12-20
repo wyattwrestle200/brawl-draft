@@ -737,9 +737,9 @@ const after=ORDER.slice(cx.my+1).filter((s,i)=>s!==S.side&&!S.picks[cx.my+1+i]).
 if(after>0){const vul=CL.reduce((t,k)=>t+Math.max(0,-adv(b.c,k)),0)/7;
 add(-.3*vul*after,`${after} enemy pick${after>1?"s":""} still to come; ${CN[b.c].toLowerCase()}s are ${vul>.3?"easy":vul>.15?"fairly easy":"hard"} to counter`);
 const nm=w?Object.keys(w.m).length:0;if(nm>=3&&after>=2)add(.12,`Pros played it in ${nm} different modes`)}
-const pg=S.games.filter(g=>g.me===n&&g.rk),pm=pg.filter(g=>g.md===md),use=pm.length>=2?pm:pg;
+const me=myRanked(n);if(me&&me.g){const adj=me.res/(me.g+20);add(10.8*adj,`You: ${me.w}–${me.g-me.w} on ${n} in Ranked this season, ${adj>=0?"+":""}${(adj*100).toFixed(1)} pts vs top players in the same spots`)}else{const pg=S.games.filter(g=>g.me===n&&g.rk),pm=pg.filter(g=>g.md===md),use=pm.length>=2?pm:pg;
 if(use.length){let W=0,L=0,ww=0,wp=0;use.forEach(g=>{const k=1;wp+=k;if(g.r==="W"){W++;ww+=k}else if(g.r==="L")L++;else ww+=k/2});
-add(1.3*(shr(ww,wp,4)-.5),`You: ${W}–${L} on ${n}${use===pm?" in "+MODES[md]:" overall"}`)}
+add(1.3*(shr(ww,wp,4)-.5),`You: ${W}–${L} on ${n}${use===pm?" in "+MODES[md]:" overall"}`)}}
 if(!big)bobPick(n,cx).forEach(p=>add(.8*p.v,p.t));
 const un=[e.g&&"gadget",e.s&&"star power",e.h&&"hypercharge"].filter(Boolean);
 add((e.l-11)*.12+un.length*.05-.15,`Power ${e.l}${un.length?", "+un.join(", "):", no unlocks"}`);
@@ -950,13 +950,25 @@ const MODEL={gemGrab:"Gem Grab",brawlBall:"Brawl Ball",heist:"Heist",bounty:"Bou
 const modeName=m=>MODEL[m]||String(m||"").replace(/([a-z])([A-Z0-9])/g,"$1 $2").replace(/^./,c=>c.toUpperCase());
 const apiTime=s=>{const m=String(s||"").match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)/);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]):NaN};
 const left=ms=>{if(!(ms>0))return"ended";const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h>=24?`${Math.floor(h/24)}d ${h%24}h left`:h?`${h}h ${m}m left`:`${m}m left`};
-function pushEst(n,ev){const md=ev.mode,mp=ev.map,sd=/showdown/i.test(md),T=S.tr&&S.tr.maps,fam=s=>String(s).toLowerCase().replace(/(2v2|3v3|5v5)$/,"");let gm=0,wm=0,gp=0,wp=0;
-if(T)for(const k in T){const X=T[k];if(fam(X.mode)!==fam(md))continue;const v=X.b[n];if(!v)continue;if(X.map===mp){gp+=v[0];wp+=v[1]}else{gm+=v[0];wm+=v[1]}}
+/* Push estimate. Ladder games come from top players, but a brawler they barely play (a new one like Vince) sits at low
+   trophies and faces weak opponents, so its raw ladder win rate is inflated. Two guards:
+   1. Ladder data only says how this brawler does on this map compared with its own ladder average (map fit);
+      its strength level comes from Ranked, where matchmaking ignores trophies.
+   2. When games tagged with trophies exist, the estimate uses players in your trophy band on this brawler
+      (<1000, 1000-1999, 2000+), which compares like with like. */
+function pushEst(n,ev){const md=ev.mode,mp=ev.map,sd=/showdown/i.test(md),T=S.tr&&S.tr.maps,fam=s=>String(s).toLowerCase().replace(/(2v2|3v3|5v5)$/,"");
+const x=ent(n),bd=(x.tr||0)>=2000?2:(x.tr||0)>=1000?1:0,BN=["under 1000","1000–1999","2000+"];
+let gm=0,wm=0,gp=0,wp=0,ga=0,wa=0,gmb=0,wmb=0,gpb=0,wpb=0;
+if(T)for(const k in T){const X=T[k];if(!!X.sd!==sd)continue;const v=X.b[n];if(v){ga+=v[0];wa+=v[1]}if(fam(X.mode)!==fam(md))continue;
+if(v){if(X.map===mp){gp+=v[0];wp+=v[1]}else{gm+=v[0];wm+=v[1]}}const b=X.bb&&X.bb[n]&&X.bb[n][bd];if(b){if(X.map===mp){gpb+=b[0];wpb+=b[1]}else{gmb+=b[0];wmb+=b[1]}}}
 let pr=.5,src="";if(!sd){const rm=MC[md];if(rm&&S.hr&&S.hr.maps[mp]){pr=est(n,mp).p;src="Ranked games on this map"}else if(rm&&S.hr){const c=hrMode(n,rm),a=pAll(n);pr=c&&c.g?(c.w+150*a)/(c.g+150):a;src="Ranked "+MODES[rm]+" games"}else if(S.hr){pr=pAll(n);src="overall Ranked strength"}}
-const pmode=(wm+150*pr)/(gm+150),p0=(wp+60*pmode)/(gp+60),x=ent(n),bu=(S.buf||{})[n]||{},bk=["g","s","h"].filter(k=>bu[k]).length,pen=(x.l<11?.015*(11-x.l):0)+(BUFT[n]==="S"?.008*(3-bk):BUFT[n]==="A"?.005*(3-bk):0);
+const la=(wa+50*.5)/(ga+50),lm=(wm+wp+100*la)/(gm+gp+100),lp=(wp+60*lm)/(gp+60),fit=Math.max(-.12,Math.min(.12,lp-la));
+const cen=sd?.5+.5*(lp-.5):pr+fit;
+const pmb=(wmb+80*cen)/(gmb+80),p0=(wpb+40*pmb)/(gpb+40),banded=gpb+gmb>=30;
+const bu=(S.buf||{})[n]||{},bk=["g","s","h"].filter(k=>bu[k]).length,pen=(x.l<11?.015*(11-x.l):0)+(BUFT[n]==="S"?.008*(3-bk):BUFT[n]==="A"?.005*(3-bk):0);
 let yw=0,yg=0;if(!sd)(S.tg||[]).forEach(g=>{if(g.me===n&&g.map===mp&&g.r!=="D"){yg++;if(g.r==="W")yw++}});const p=yg?(yw+12*p0)/(yg+12):p0;
-const base=gp?`top players ${wp}–${gp-wp}${sd?" top-half":""} here`:gm?`top players' ${modeName(md)} games`:src;
-return{p:p-pen,raw:p,pen,gp,wp,gm,sd,yw,yg,src:(yg?`you ${yw}–${yg-yw} here`+(base?" · "+base:""):base)||"no data yet"}}
+const base=banded?`players at ${BN[bd]} trophies on ${n}: ${wpb+wmb}–${gpb+gmb-wpb-wmb} in ${modeName(md)}${gpb?`, ${wpb}–${gpb-wpb} here`:""}`:(gp?`map fit from ${gp} top-player games here, strength from ${src||"ladder"}`:gm?`${modeName(md)} fit, strength from ${src||"ladder"}`:src);
+return{p:p-pen,raw:p,pen,gp,wp,gm,sd,yw,yg,banded,bd,src:(yg?`you ${yw}–${yg-yw} here`+(base?" · "+base:""):base)||"no data yet"}}
 function pickModes(){const M={};const add=(mode,map,n)=>{if(!mode||!map)return;const k=mode.replace(/(2v2|3v3|5v5)$/i,"");const o=M[k]||(M[k]={});o[map]=Math.max(o[map]||0,n||0)};
 const T=S.tr&&S.tr.maps;if(T)for(const k in T){const X=T[k];add(X.mode,X.map,X.n)}
 const RM={GG:"gemGrab",BB:"brawlBall",HE:"heist",BO:"bounty",HZ:"hotZone",KO:"knockout"};if(S.hr)for(const m in S.hr.maps){const X=S.hr.maps[m];add(RM[X.md],m,X.n)}
@@ -973,7 +985,7 @@ const pct=x=>`${(x.p*100).toFixed(0)}%${x.sd?" top-half":" win"}`,isNew=!cur.map
 $("ppres").innerHTML=`<div class="pcard">${mapSvg(S.pmap,MC[S.pm]||"")}<h3>${esc(modeName(S.pm))} · ${esc(S.pmap)}</h3><p class="note">${isNew?`No games recorded on this map yet, so this uses all ${esc(modeName(S.pm))} maps.`:"Your best brawlers here"}</p>${r.every(x=>x.src==="no data yet")?'<p class="note" style="grid-column:1/-1">No data for this map yet.</p>':`<ol>${r.map(x=>`<li><b>${esc(x.n)}</b> ${pct(x)} <span class="s">P${ent(x.n).l}${ent(x.n).tr?` · ${ent(x.n).tr} trophies`:""} · ${esc(x.src)}</span></li>`).join("")}</ol>`}</div>`}
 function renderPush(){if(S.view!=="push")return;renderPick();const ev=(S.ev&&S.ev.list)||[],now=Date.now(),own=names().filter(n=>ent(n).o&&ent(n).l>=9);
 const at=S.ev&&S.ev.at?new Date(S.ev.at):null;
-$("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${S.tr?`Win rates from ${S.tr.games.toLocaleString()} top-player trophy games. `:""}Brawlers below Power 11 lose about 1.5 points per level. New brawlers can look strong at low trophies because they face weaker players there.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
+$("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${S.tr?`Brawler strength comes from Ranked, where trophies don't affect matchmaking; ${S.tr.games.toLocaleString()} ladder games add how each brawler fits each map${S.tr.banded?`, and ${S.tr.banded.toLocaleString()} games tagged with trophies compare you only with players at your trophy level on that brawler`:""}. `:""}Brawlers below Power 11 lose about 1.5 points per level.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
 if(!ev.length){$("pushbest").innerHTML="";$("pushev").innerHTML="";return}
 const live=ev.map(e=>({...e,endT:apiTime(e.end)})).filter(e=>e.map&&e.mode);const cur=live.filter(e=>!(e.endT<now));
 const rows=cur.map(e=>({e,r:own.map(n=>({n,...pushEst(n,e)})).sort((a,b)=>b.p-a.p)}));const nodata=r=>r.every(x=>x.src==="no data yet");
@@ -1386,6 +1398,10 @@ var RK=null,LW=null,TR=null;
 const TEC=()=>LW&&LW.tec?LW.tec:.12;
 /* Results model: logistic fit on recent top-player Ranked games (retrained nightly, shipped only if it passes a held-out check).
    H and S are halved because a team's total adds each pair from both sides. */
+/* Your own Ranked results (synced automatically): wins minus what top players win with the same brawler on the same map.
+   Shrunk hard (20 games of "average") so a hot streak doesn't take over. */
+let MYC=null;function myRanked(n){if(!RK||!RK.games)return null;if(!MYC||MYC.k!==RK.games.length){const low={};names().forEach(x=>low[x.toLowerCase()]=x);const s=(RK.snaps&&RK.snaps.length?RK.snaps[RK.snaps.length-1].s:null);const M={};
+RK.games.forEach(g=>{if(s!=null&&g.s!==s)return;if(g.result!=="victory"&&g.result!=="defeat")return;const b=low[String(g.me||"").toLowerCase()];if(!b)return;let p=.5;try{const E=est(b,g.map);if(E&&E.p)p=E.p}catch(e){}const v=M[b]||(M[b]={g:0,w:0,res:0});v.g++;const won=g.result==="victory"?1:0;v.w+=won;v.res+=won-p});MYC={k:RK.games.length,M}}return MYC.M[n]||null}
 function lwz(n,al,en){if(!LW)return 0;const k=(a,b)=>a<b?a+"|"+b:b+"|"+a;let z=(LW.b[n]||0)+(LW.m[n+"|"+S.map]||0)+(LW.d[n+"|"+S.md]||0);
 (al||[]).forEach(a=>{if(a&&a!==n)z+=(LW.s[k(n,a)]||0)/2});(en||[]).forEach(e=>{if(!e||e===n)return;const w=LW.h[k(n,e)]||0;z+=(n<e?w:-w)/2});return z}
 const RKN=["","Bronze I","Bronze II","Bronze III","Silver I","Silver II","Silver III","Gold I","Gold II","Gold III","Diamond I","Diamond II","Diamond III","Mythic I","Mythic II","Mythic III","Legendary I","Legendary II","Legendary III","Masters I","Masters II","Masters III","Pro"];

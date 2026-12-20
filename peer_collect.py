@@ -72,12 +72,14 @@ def main():
             return 0
         if r in LEGEND:
             return 1
-        if r is None:
-            return 2
+        if r in (15, 19):
+            return 2  # right next to Legendary: their lobbies are full of Legendary players
         if r in NEAR:
             return 3
+        if r is None:
+            return 4
         if r == 0:
-            return 4  # read before, plays no Ranked: still a source of ladder games
+            return 5  # read before, plays no Ranked: still a source of ladder games
         return None
 
     def one(t):

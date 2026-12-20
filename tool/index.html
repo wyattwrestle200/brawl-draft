@@ -737,7 +737,8 @@ const after=ORDER.slice(cx.my+1).filter((s,i)=>s!==S.side&&!S.picks[cx.my+1+i]).
 if(after>0){const vul=CL.reduce((t,k)=>t+Math.max(0,-adv(b.c,k)),0)/7;
 add(-.3*vul*after,`${after} enemy pick${after>1?"s":""} still to come; ${CN[b.c].toLowerCase()}s are ${vul>.3?"easy":vul>.15?"fairly easy":"hard"} to counter`);
 const nm=w?Object.keys(w.m).length:0;if(nm>=3&&after>=2)add(.12,`Pros played it in ${nm} different modes`)}
-const me=myRanked(n);if(me&&me.g){const adj=me.res/(me.g+20);add(10.8*adj,`You: ${me.w}–${me.g-me.w} on ${n} in Ranked this season, ${adj>=0?"+":""}${(adj*100).toFixed(1)} pts vs top players in the same spots`)}else{const pg=S.games.filter(g=>g.me===n&&g.rk),pm=pg.filter(g=>g.md===md),use=pm.length>=2?pm:pg;
+const me=myRec(n,S.map);if(me){const a=me.adj,parts=[];if(me.rg)parts.push(`${me.rw}–${me.rg-me.rw} Ranked`);if(me.lg)parts.push(`${me.lw}–${me.lg-me.lw} ladder`);
+add(10.8*a,`You: ${parts.join(", ")} on ${n}${me.mg?`, ${me.mw}–${me.mg-me.mw} on this map`:""}. ${me.eff<10?"Small sample, counts a little":me.eff<40?"Starting to count":"Counts a lot"}: ${a>=0?"+":""}${(a*100).toFixed(1)} pts`)}else{const pg=S.games.filter(g=>g.me===n&&g.rk),pm=pg.filter(g=>g.md===md),use=pm.length>=2?pm:pg;
 if(use.length){let W=0,L=0,ww=0,wp=0;use.forEach(g=>{const k=1;wp+=k;if(g.r==="W"){W++;ww+=k}else if(g.r==="L")L++;else ww+=k/2});
 add(1.3*(shr(ww,wp,4)-.5),`You: ${W}–${L} on ${n}${use===pm?" in "+MODES[md]:" overall"}`)}}
 if(!big)bobPick(n,cx).forEach(p=>add(.8*p.v,p.t));
@@ -1398,10 +1399,21 @@ var RK=null,LW=null,TR=null;
 const TEC=()=>LW&&LW.tec?LW.tec:.12;
 /* Results model: logistic fit on recent top-player Ranked games (retrained nightly, shipped only if it passes a held-out check).
    H and S are halved because a team's total adds each pair from both sides. */
-/* Your own Ranked results (synced automatically): wins minus what top players win with the same brawler on the same map.
-   Shrunk hard (20 games of "average") so a hot streak doesn't take over. */
-let MYC=null;function myRanked(n){if(!RK||!RK.games)return null;if(!MYC||MYC.k!==RK.games.length){const low={};names().forEach(x=>low[x.toLowerCase()]=x);const s=(RK.snaps&&RK.snaps.length?RK.snaps[RK.snaps.length-1].s:null);const M={};
-RK.games.forEach(g=>{if(s!=null&&g.s!==s)return;if(g.result!=="victory"&&g.result!=="defeat")return;const b=low[String(g.me||"").toLowerCase()];if(!b)return;let p=.5;try{const E=est(b,g.map);if(E&&E.p)p=E.p}catch(e){}const v=M[b]||(M[b]={g:0,w:0,res:0});v.g++;const won=g.result==="victory"?1:0;v.w+=won;v.res+=won-p});MYC={k:RK.games.length,M}}return MYC.M[n]||null}
+/* Your own record (synced automatically). Each Ranked game counts as (won - what top players win with the same brawler
+   on the same map); each trophy-ladder game counts 0.3 of that against an even 50%, since trophy matchmaking pairs equals.
+   Heavy shrinkage: the record is blended with 40 games' worth of "average", so 1-2 barely moves anything (~1 point)
+   while 12-57 moves a lot (~20 points). A map-specific part sits on top with 30 games of shrinkage. */
+const MYK=40,MYKM=30,MYLW=.3;let MYC=null;
+function myRec(n,mp){if(!RK)return null;const key=(RK.games||[]).length+"|"+((RK.lad&&RK.lad.n)||0);if(!MYC||MYC.k!==key){const low={};names().forEach(x=>low[x.toLowerCase()]=x);const s=(RK.snaps&&RK.snaps.length?RK.snaps[RK.snaps.length-1].s:null);const B={},BM={};
+const put=(o,k,w,won,r)=>{const v=o[k]||(o[k]={g:0,w:0,sw:0,sr:0});v.g++;v.w+=won;v.sw+=w;v.sr+=w*r};
+(RK.games||[]).forEach(g=>{if(s!=null&&g.s!==s)return;if(g.result!=="victory"&&g.result!=="defeat")return;const b=low[String(g.me||"").toLowerCase()];if(!b)return;let p=.5;try{const E=est(b,g.map);if(E&&E.p)p=E.p}catch(e){}const won=g.result==="victory"?1:0;put(B,b,1,won,won-p);put(BM,b+"|"+g.map,1,won,won-p)});
+const L=RK.lad||{},LB={},LM={};for(const k in (L.b||{}))LB[k]=L.b[k];for(const k in (L.bm||{}))LM[k]=L.bm[k];
+MYC={k:key,B,BM,LB,LM}}
+const r=MYC.B[n]||{g:0,w:0,sw:0,sr:0},l=MYC.LB[n]||[0,0],rm=MYC.BM[n+"|"+mp]||{g:0,w:0,sw:0,sr:0},lm=MYC.LM[n+"|"+mp]||[0,0];
+if(!r.g&&!l[0])return null;
+const sw=r.sw+MYLW*l[0],sr=r.sr+MYLW*(l[1]-.5*l[0]),ab=sr/(sw+MYK);
+const swm=rm.sw+MYLW*lm[0],srm=rm.sr+MYLW*(lm[1]-.5*lm[0])-swm*ab,am=swm?srm/(swm+MYKM):0;
+return{adj:ab+am,ab,am,rg:r.g,rw:r.w,lg:l[0],lw:l[1],mg:rm.g+lm[0],mw:rm.w+lm[1],eff:sw}}
 function lwz(n,al,en){if(!LW)return 0;const k=(a,b)=>a<b?a+"|"+b:b+"|"+a;let z=(LW.b[n]||0)+(LW.m[n+"|"+S.map]||0)+(LW.d[n+"|"+S.md]||0);
 (al||[]).forEach(a=>{if(a&&a!==n)z+=(LW.s[k(n,a)]||0)/2});(en||[]).forEach(e=>{if(!e||e===n)return;const w=LW.h[k(n,e)]||0;z+=(n<e?w:-w)/2});return z}
 const RKN=["","Bronze I","Bronze II","Bronze III","Silver I","Silver II","Silver III","Gold I","Gold II","Gold III","Diamond I","Diamond II","Diamond III","Mythic I","Mythic II","Mythic III","Legendary I","Legendary II","Legendary III","Masters I","Masters II","Masters III","Pro"];

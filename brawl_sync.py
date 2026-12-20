@@ -122,6 +122,14 @@ def track_ranked(ranked, battles):
         if "ranked" in t and t != "ranked" and b["time"] not in seen:
             H["games"].append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "allies", "enemies", "change")}
                               | {"s": ranked.get("rankedSeasonId")})
+    # Trophy-ladder games too: far more of them, so personal records on every brawler fill in faster
+    lad = H.setdefault("ladder", [])
+    lseen = {g["time"] for g in lad}
+    for b in battles:
+        if (b.get("type") or "").lower() == "ranked" and b["time"] not in lseen and b.get("result") in ("victory", "defeat"):
+            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change")})
+    lad.sort(key=lambda g: g["time"])
+    H["ladder"] = lad[-5000:]
     H["games"].sort(key=lambda g: g["time"])
     H["snaps"], H["games"] = H["snaps"][-2000:], H["games"][-3000:]
     with open(RANKED_LOG, "w", encoding="utf-8") as f:

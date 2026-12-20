@@ -187,7 +187,17 @@ def main():
         try:
             with open(os.path.join(ROOT, "ranked_history.json"), encoding="utf-8") as f:
                 RK = json.load(f)
-            D["rk"] = {"snaps": RK.get("snaps", [])[-400:], "games": RK.get("games", [])[-400:]}
+            D["rk"] = {"snaps": RK.get("snaps", [])[-400:], "games": RK.get("games", [])[-1500:]}
+            # Your trophy-ladder record per brawler and per brawler+map (all games kept, summarised)
+            lb, lbm = {}, {}
+            for g in RK.get("ladder", []):
+                b = m(g.get("me", ""))
+                won = 1 if g.get("result") == "victory" else 0
+                for store, k in ((lb, b), (lbm, b + "|" + g.get("map", ""))):
+                    v = store.setdefault(k, [0, 0])
+                    v[0] += 1
+                    v[1] += won
+            D["rk"]["lad"] = {"b": lb, "bm": lbm, "n": len(RK.get("ladder", []))}
             if isinstance(D.get("me"), dict) and D["me"].get("ranked"):
                 D["rk"]["acct"] = D["me"]["ranked"]
         except (OSError, ValueError):

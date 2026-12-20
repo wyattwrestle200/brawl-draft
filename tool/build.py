@@ -48,6 +48,49 @@ def main():
     hr = {"at": meta["exportedAt"], "n": meta["battles"], "all": {m(k): v for k, v in meta["all"].items()},
           "maps": {k: {"md": MC.get(v["mode"], "GG"), "n": v["n"], "b": {m(b): x for b, x in v["b"].items()}}
                    for k, v in meta["maps"].items() if v["mode"] in MC}, "h2h": {}, "syn": {}}
+    # Sampling bias: Ranked games are found through top players, whose side wins more often (about 60%). Brawlers they
+    # favour look a little better than they are. Once enough games record which side the sampled player was on,
+    # compare each brawler's win rate on that side and on the other side, average them on the log-odds scale
+    # (which cancels the side effect) and shift that brawler's win counts by the difference. Shrunk by sample size.
+    try:
+        since = (datetime.now(timezone.utc) - timedelta(days=21)).strftime("%Y%m%dT%H%M%S")
+        side = {}
+        tagged = 0
+        for g in json.load(open(os.path.join(ROOT, "collected.json"), encoding="utf-8")).values():
+            if g.get("aw") is None or g.get("t", "") < since or g.get("aw") == g.get("al"):
+                continue
+            tagged += 1
+            anch_won = g["aw"] > g["al"]
+            for team, won in ((g["w"], 1), (g["l"], 0)):
+                on_anchor = (won == 1) == anch_won
+                for x in team:
+                    v = side.setdefault(m(x), [0, 0, 0, 0])   # anchor-side games, wins, other-side games, wins
+                    v[0 if on_anchor else 2] += 1
+                    v[1 if on_anchor else 3] += won
+        out["ranked_games_with_side"] = tagged
+        if tagged >= 15000:
+            import math
+            lg = lambda p: math.log(p / (1 - p))
+            adj = {}
+            for b, (ga, wa, gn, wn) in side.items():
+                if ga < 50 or gn < 50:
+                    continue
+                pa, pn = (wa + 1) / (ga + 2), (wn + 1) / (gn + 2)
+                bal = 1 / (1 + math.exp(-(lg(pa) + lg(pn)) / 2))
+                d = ((wa + wn) / (ga + gn) - bal) * (ga + gn) / (ga + gn + 300)
+                adj[b] = d
+            for b, d in adj.items():
+                if b in hr["all"]:
+                    v = hr["all"][b]
+                    hr["all"][b] = [v[0], int(round(v[1] - d * v[0]))]
+                for M in hr["maps"].values():
+                    if b in M["b"]:
+                        v = M["b"][b]
+                        M["b"][b] = [v[0], int(round(v[1] - d * v[0]))]
+            hr["bias_adj"] = {b: round(d, 4) for b, d in adj.items() if abs(d) >= 0.002}
+            out["ranked_bias_corrected"] = len(adj)
+    except (OSError, ValueError, KeyError) as e:
+        out["bias_error"] = str(e)
     for k, v in meta.get("h2h", {}).items():
         if v[0] < 5:
             continue
@@ -132,7 +175,10 @@ def main():
                     for side in (g["w"], g["l"]):
                         k = "|".join(sorted(m(x) for x in side))
                         c[k] = c.get(k, 0) + 1
-            med = lambda a: sorted(a)[len(a) // 2] if a else None
+            # Most common value, not the median: the sampled top players win long streaks, and streak bonuses
+            # would inflate a median win. The mode is the plain gain or loss at that trophy level.
+            from collections import Counter
+            med = lambda a: Counter(a).most_common(1)[0][0] if a else None
             D["tcurve"] = {"bin": 100, "w": [med(a) for a in cw], "l": [med(a) for a in cl],
                            "nw": [len(a) for a in cw], "nl": [len(a) for a in cl]}
             for key, c in comps.items():

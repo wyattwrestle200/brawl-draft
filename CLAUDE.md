@@ -1,0 +1,38 @@
+# Brawl Draft Helper: notes for whoever works on this next
+
+Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served from GitHub Pages
+(https://wyattwrestle200.github.io/brawl-draft/). Everything here runs without his computer.
+
+## How it runs
+- `.github/workflows/update.yml` runs every 30 min and queues its own next run (GitHub's cron is unreliable).
+  Steps: `brawl_sync.py` (his account, rank, rotation) → `brawl_collect.py` (top players' battle logs) →
+  nightly `train_lw.py` (07:00 UTC) → `tool/build.py --data data.json` → Pages deploy.
+- `.github/workflows/deploy-page.yml` republishes `tool/index.html` + `tool/pwa/*` within a minute of a push.
+- API calls go through the RoyaleAPI proxy (`bsproxy.royaleapi.dev`) with the `BS_KEY` secret (key whitelisted for
+  45.79.218.79). Never print, log or commit the key.
+- Collected data lives on the `state` branch (single commit, force-pushed each run). Not in `main`.
+- The page is one big `tool/index.html`. Before pushing, syntax-check every `<script>` with `new Function(...)`.
+
+## Lessons (mistakes already made once; check for them in any new feature)
+1. **Sampling bias.** Every game is found through a top player's battle log. Their side wins ~60% in Ranked and
+   ~90% on the trophy ladder (ladder matches by brawler trophies, not skill). So raw win rates measure *who top
+   players use* versus *who their opponents use*. Raw ladder win rates are close to useless: Edgar showed 34% on
+   ladder, Vince 72%. Anything built on collected games must remove this: the collector records `aw`/`al` (sampled
+   players on the winning / losing side); `train_lw.py` fits it as a covariate; `build.py` corrects Ranked counts once
+   enough tagged games exist; the ladder model (`--ladder`, `lm.json`) fits it out of ladder map fits.
+2. **Showdown rows are only the sampled player's own placement** (all "anchors"), so top-half rates are inflated
+   uniformly (~67%). Compare brawlers to that mean, never to 50%.
+3. **Streak bonuses.** Sampled players win long streaks, so medians of their trophy gains are inflated. Use the
+   most common value per trophy bin.
+4. **New brawlers at low trophies** face weak opponents on ladder. Don't take brawler strength from ladder.
+5. **Small samples.** Personal records are blended with 40 games of "average"; a ladder game counts 0.3 of a Ranked
+   game. 1-2 should barely move anything; 12-57 should.
+6. **Test before shipping model changes** on held-out games split by time (newest games as the test set). Team
+   comp features were tested and failed, so they're off. Old Worlds data hurt Season 52 predictions, so it's off.
+7. **Modes without a Ranked version** (Search & Destroy, Air Hockey, etc.) have no reliable numbers. Say so.
+8. Check numbers that look too good (a 65% or 72% win rate is a red flag) against raw counts before trusting them.
+
+## Backtest harness (not in the repo)
+Rebuild the page model from games before a date and score games after it: per-game features from `pickParts`
+groups, then logistic fit on the groups (current weights vs refit, drop-one checks). Dec 20 result: 56.5% of
+winners on 16k Season 52 games; calibration scale 0.091 (page uses `TEC` 0.084–0.09).

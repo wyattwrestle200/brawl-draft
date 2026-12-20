@@ -95,6 +95,14 @@ def main():
                 for it in (log or {}).get("items", []):
                     bt, ev = it.get("battle", {}), it.get("event", {})
                     teams = bt.get("teams")
+                    duel = False
+                    if not teams and str(bt.get("mode") or ev.get("mode", "")).lower() == "duels" \
+                            and len(bt.get("players") or []) == 2:
+                        # Duels: one player a side with three brawlers, kept in the order they play them
+                        teams = [[dict(q, brawler=b) for b in (q.get("brawlers") or [])] for q in bt["players"]]
+                        duel = True
+                        if any(len(t) != 3 for t in teams):
+                            continue
                     if not teams or len(teams) != 2 or bt.get("result") not in ("victory", "defeat"):
                         continue
                     mine = next((s for s in teams if any(q.get("tag") == tag for q in s)), None)
@@ -120,6 +128,12 @@ def main():
                             if isinstance(r, int) and 1 <= r <= 22 and q.get("tag"):
                                 p = pool.setdefault(q["tag"], {"r": None, "last": ""})
                                 p["r"] = r
+                    elif duel:
+                        store = L
+                        rec["ap"] = None  # the whole side is the sampled player's own three picks
+                        for q in win + lose:
+                            if q.get("tag") and q["tag"] not in pool and len(pool) < 60000:
+                                pool[q["tag"]] = {"r": None, "last": ""}
                     elif ty == "ranked":
                         store = L
                         for q in win + lose:  # ladder lobbies: new players of unknown rank to explore

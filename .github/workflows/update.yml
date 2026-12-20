@@ -98,7 +98,7 @@ jobs:
 
       - name: Collect games from players like you (Legendary lobbies and ladder)
         if: steps.key.outputs.ok == 'true'
-        run: timeout 420 python3 peer_collect.py --players 250 --workers 6 || echo "Peer collection failed; keeping what we had"
+        run: timeout 420 python3 peer_collect.py --players 400 --workers 6 || echo "Peer collection failed; keeping what we had"
 
       - name: Build the data file
         id: build

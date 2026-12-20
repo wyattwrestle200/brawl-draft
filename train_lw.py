@@ -25,7 +25,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 MC = {"gemGrab": "GG", "brawlBall": "BB", "heist": "HE", "bounty": "BO", "hotZone": "HZ", "knockout": "KO"}
 C = 0.08
 SCALE = {"B": 1.0, "M": 0.25, "D": 0.3, "H": 0.2, "S": 0.1,     # tuned on a time-split backtest
-         "K": float(os.environ.get("LW_K", "0.3")), "Q": float(os.environ.get("LW_Q", "0.2"))}   # team comp: class counts per mode / per map
+         "A": 1.0, "K": float(os.environ.get("LW_K", "0.3")), "Q": float(os.environ.get("LW_Q", "0.2"))}   # team comp: class counts per mode / per map
 CLS = {}
 COMP = os.environ.get("LW_COMP", "0") == "1"   # off: did not improve held-out accuracy (Dec 19 test)
 DAYS = 21
@@ -38,6 +38,10 @@ def feats(g):
     def add(k, v):
         f[k] = f.get(k, 0) + v
     A, B, mp, md = g["w"], g["l"], g["map"], g["md"]
+    # Games are found through top players' battle logs, and those players win more than average. The count of
+    # sampled players on each side is a nuisance term: fitting it keeps their extra wins off their brawlers.
+    if g.get("aw") is not None:
+        add(("A", "x"), (g.get("aw") or 0) - (g.get("al") or 0))
     for s, T in ((1, A), (-1, B)):
         for n in T:
             add(("B", n), s)
@@ -107,7 +111,8 @@ def main():
     G = []
     for g in json.load(open(os.path.join(HERE, "collected.json"), encoding="utf-8")).values():
         if g.get("m") in MC and len(g.get("w", [])) == 3 and len(g.get("l", [])) == 3 and g.get("t", "") >= since:
-            G.append({"t": g["t"], "md": MC[g["m"]], "map": g["map"], "w": [nm(x) for x in g["w"]], "l": [nm(x) for x in g["l"]]})
+            G.append({"t": g["t"], "md": MC[g["m"]], "map": g["map"], "w": [nm(x) for x in g["w"]], "l": [nm(x) for x in g["l"]],
+                      "aw": g.get("aw"), "al": g.get("al")})
     G.sort(key=lambda g: g["t"])
     if len(G) < 5000:
         print(json.dumps({"lw": "skipped", "reason": f"only {len(G)} games"}))
@@ -124,7 +129,7 @@ def main():
         print(json.dumps(report))
         return
     m, idx = fit(G)
-    W = {"B": {}, "M": {}, "D": {}, "H": {}, "S": {}, "K": {}, "Q": {}}
+    W = {"B": {}, "M": {}, "D": {}, "H": {}, "S": {}, "K": {}, "Q": {}, "A": {}}
     coef = m.coef_[0]
     for k, i in idx.items():
         w = float(coef[i]) * SCALE[k[0]]
@@ -132,7 +137,8 @@ def main():
             continue
         key = "|".join(k[1:])
         W[k[0]][key] = round(w, 4)
-    res = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "k": 3.2, "tec": 0.084,
+    report["anchor_effect"] = W["A"].get("x")   # log-odds per sampled top player on a side
+    res = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "k": 3.2, "tec": 0.09,
            "check": report, "b": W["B"], "m": W["M"], "d": W["D"], "h": W["H"], "s": W["S"], "ck": W["K"], "cq": W["Q"]}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(res, f, separators=(",", ":"))

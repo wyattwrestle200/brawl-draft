@@ -170,10 +170,15 @@ def main():
             return
         ptags = sorted(q.get("tag", "") for t in teams for q in t)
         bid = it.get("battleTime", "") + "|" + ",".join(ptags)
-        if bid in tstore:
-            return
         mine = next((t for t in teams if any(q.get("tag") == tag for q in t)), None)
         if mine is None:
+            return
+        if bid in tstore:
+            g0 = tstore[bid]
+            if "aw" in g0 and tag not in g0.get("as", []):
+                with lock:
+                    g0.setdefault("as", []).append(tag)
+                    g0["aw" if bt["result"] == "victory" else "al"] += 1
             return
         other = teams[1] if mine is teams[0] else teams[0]
         win, lose = (mine, other) if bt["result"] == "victory" else (other, mine)
@@ -183,7 +188,11 @@ def main():
                            "l": [q.get("brawler", {}).get("name", "") for q in lose],
                            # each player's trophies on the brawler they used: lets the helper compare like with like
                            "wt": [q.get("brawler", {}).get("trophies") for q in win],
-                           "lt": [q.get("brawler", {}).get("trophies") for q in lose]}
+                           "lt": [q.get("brawler", {}).get("trophies") for q in lose],
+                           "wp": [q.get("brawler", {}).get("power") for q in win],
+                           "lp": [q.get("brawler", {}).get("power") for q in lose],
+                           # which side the sampled top player was on (they win more than average, which biases stats)
+                           "aw": 1 if mine is win else 0, "al": 0 if mine is win else 1, "as": [tag]}
             tadded += 1
 
     def one(tag):
@@ -216,10 +225,16 @@ def main():
                         continue
                     ptags = sorted(q.get("tag", "") for t in teams for q in t)
                     bid = it.get("battleTime", "") + "|" + ",".join(ptags)
-                    if bid in store:
-                        continue
                     mine = next((t for t in teams if any(q.get("tag") == tag for q in t)), None)
                     if mine is None:
+                        continue
+                    if bid in store:
+                        # same game seen from another sampled player: count them on their side too
+                        g0 = store[bid]
+                        if "aw" in g0 and tag not in g0.get("as", []):
+                            with lock:
+                                g0.setdefault("as", []).append(tag)
+                                g0["aw" if bt["result"] == "victory" else "al"] += 1
                         continue
                     other = teams[1] if mine is teams[0] else teams[0]
                     win, lose = (mine, other) if bt["result"] == "victory" else (other, mine)
@@ -228,6 +243,8 @@ def main():
                             "m": mode, "map": ev.get("map", ""), "t": it.get("battleTime", ""),
                             "w": [q.get("brawler", {}).get("name", "") for q in win],
                             "l": [q.get("brawler", {}).get("name", "") for q in lose],
+                            "aw": 1 if bt["result"] == "victory" else 0, "al": 0 if bt["result"] == "victory" else 1,
+                            "as": [tag],
                         }
                         added += 1
     except Fatal as e:

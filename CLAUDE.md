@@ -49,9 +49,13 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    mode names for newer modes (Air Hockey comes back as brawlBall, Present Plunder as trophyThieves, Brawl Arena as
    siege, deathmatch as wipeout), so mode-level ladder counts carry some of those games. Map-level numbers don't.
 
-13. **Meta tab** tiers come from the results model (`lw.json` b + d), shrunk by sample size (800 games overall, 400
-   per mode) and cut by each mode's spread. Checked Dec 20 against raw counts (Chuck in Hot Zone: model 59.7%, raw
-   60.9% over 2,833 games). Solo Showdown is rough (lesson 2). Other modes: no tiers (lesson 7).
+13. **Meta tab, Ranked: top players** uses actual win rates in top players' Ranked games, shrunk hard (1,000 games
+   overall, 600 per mode), not the results model: the model strips out matchups, so counter-picks looked worse than
+   they play (Piper was F in Bounty; raw she's ~50%). Ranked anchor edge is small (55/45 on Dec 20) and evenly spread,
+   so no correction. Raw tiers matched the stats sites per mode (KO: Mr. P, Brock, Pearl, Edgar; HZ: Chuck, Juju,
+   Hank, Bo). Bea is S there on purpose: 55% over ~4,000 top-player games, steady every week; community lists rate
+   her low. That's a pro-lobby number; "niche" flags strong brawlers in under 4% of games. Solo Showdown is rough
+   (lesson 2). Other modes: no tiers (lesson 7).
 
 14. **Players like you** (`peer_collect.py`, every run): snowball sampling from Wyatt's own lobbies, so the sampled
    players aren't chosen for winning. Stores `peer_ranked.json` (every player's rank: in a Ranked battle, brawler

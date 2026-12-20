@@ -1559,10 +1559,13 @@ const METAM=[["ALL","General"],...Object.entries(MODES),["SD","Solo Showdown"]];
 function metaRows(md){const out=[];const sg=z=>100*(1/(1+Math.exp(-z))-.5);
 if(md==="SD"){const T=S.tr&&S.tr.maps;if(!T)return null;const B={};for(const k in T){const X=T[k];if(!X.sd||!/^soloShowdown$/i.test(X.mode))continue;for(const n in X.b){const v=B[n]||(B[n]=[0,0]);v[0]+=X.b[n][0];v[1]+=X.b[n][1]}}
 const m=sdMean(),tot=Object.values(B).reduce((s,v)=>s+v[0],0);for(const n in B){const [g,w]=B[n];const r=(w+200*m)/(g+200);out.push({n,pts:50*(r-m),g,pick:tot?g/tot:0,few:g<150})}return out}
-if(!LW||!LW.b)return null;for(const n in LW.b){const z=LW.b[n]+(md==="ALL"?0:(LW.d[n+"|"+md]||0));let g=0,pick=0;
-if(md==="ALL"){const A=S.hr&&S.hr.all[n];g=A?A[0]:0;pick=S.hr&&S.hr.n?g/S.hr.n:0}else{const c=hrMode(n,md);g=c?c.g:0;pick=c&&c.n?g/c.n:0}
-/* Rare picks look better than they are (lesson 8): pull each score toward average by its sample size */
-const K=md==="ALL"?800:400;out.push({n,pts:sg(z)*g/(g+K),g,pick,few:g<(md==="ALL"?300:100)})}return out}
+/* Ranked tiers use actual win rates in top players' Ranked games, pulled hard toward 50% for brawlers with fewer
+   games (lesson 8: 1,000 games overall, 600 per mode). The results model (LW) strips out matchups, which made
+   brawlers usually picked as counters (Piper in Bounty) look worse than they play; tiers should reflect what happens
+   when the brawler is picked. In Ranked the sampled player's side wins only ~55%, about as often as not with any
+   given brawler, so no further correction is needed (checked Dec 20 on 8,866 side-known games). */
+if(!S.hr)return null;const src=md==="ALL"?S.hr.all:((hrMode("Shelly",md)||{}).all||{}).b;if(!src)return null;const K=md==="ALL"?1000:600;
+let G=0;for(const n in src)G+=src[n][0];for(const n in src){const [g,w]=src[n];if(!g)continue;out.push({n,pts:100*((w+K*.5)/(g+K)-.5),g,pick:G?6*g/G:0,few:g<(md==="ALL"?300:100)})}return out}
 /* Players like you (peer_collect.py). Counts per brawler: [games, wins] on the sampled player's side, then on the
    other side. Each side is compared with its own average, which cancels the sampled player's edge, then the two are
    combined. Small samples lean on average (30 games a side). */
@@ -1583,8 +1586,8 @@ const R=metaRows(md);if(!R){$("metabox").innerHTML='<p class="note">No data load
 const known=new Set(names());const rows=R.filter(r=>known.has(r.n)||!names().length).filter(r=>f==="all"||ent(r.n).o).sort((a,b)=>b.pts-a.pts);
 const ok=rows.filter(r=>!r.few),few=rows.filter(r=>r.few);
 $("metanote").innerHTML=md==="SD"?`Rough: Solo Showdown has no Ranked version, so this compares top-half finishes with the average sampled top player, at half strength. Treat neighbouring tiers as about equal.`:
-`From ${LW&&LW.n?LW.n.toLocaleString():"recent"} Ranked games by top players, with their edge over opponents fitted out. The number is how many points a brawler adds to its team's win chance against an average pick${md==="ALL"?"":" in "+MODES[md]}, pulled toward zero for brawlers with fewer games. Updated nightly. Pick rate is the share of Ranked games they're in. Other modes (Duels, Wipeout, Knockout 5v5 and so on) have no reliable numbers yet.`;
-const chip=r=>`<button class="tch${ent(r.n).o?" mine":""}${r.few?" dim":""}" data-n="${esc(r.n)}"><b>${esc(r.n)}</b><span class="s">${r.pts>=0?"+":""}${r.pts.toFixed(1)}${r.pick?` · ${(r.pick*100).toFixed(r.pick<.1?1:0)}%`:""}</span></button>`;
+`Win rates in top players' Ranked games (Masters and Pro lobbies) over the last 21 days${md==="ALL"?"":", "+MODES[md]+" only"}: the number is points above or below 50%, pulled hard toward 0 for brawlers with fewer games. Pick rate is the share of games they're in. These are pro-level lobbies: skill-heavy brawlers do better here than at most ranks. For your rank, use Ranked: Legendary. "Niche" marks strong numbers from a brawler in under 4% of games: mostly played by people who main them, in spots that suit them.`;
+const chip=r=>`<button class="tch${ent(r.n).o?" mine":""}${r.few?" dim":""}" data-n="${esc(r.n)}"><b>${esc(r.n)}</b><span class="s">${r.pts>=0?"+":""}${r.pts.toFixed(1)}${r.pick?` · ${(r.pick*100).toFixed(r.pick<.1?1:0)}%`:""}${md!=="SD"&&r.pick&&r.pick<.04&&r.pts>2?" · niche":""}</span></button>`;
 /* Tier lines scale with how spread out this mode is, so every mode gets a similar-sized S tier */
 const sd=Math.sqrt(ok.reduce((s,r)=>s+r.pts*r.pts,0)/Math.max(1,ok.length))||3,cut=[1.4,.6,.15,-.35,-1,-1e9].map(x=>x*sd);
 let h="";TIERS.forEach(([t],i)=>{const lo=cut[i],hi=i?cut[i-1]:1e9,L=ok.filter(r=>r.pts>=lo&&r.pts<hi);if(L.length)h+=`<div class="tier" data-t="${t}"><b>${t}</b><div>${L.map(chip).join("")}</div></div>`});

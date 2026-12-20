@@ -8,6 +8,7 @@ Writes tool/index.html (previous version kept as tool/index.prev.html)
 Also switches the Ranked map pool when a new season's maps show up in recent games.
 """
 import json, os, re, shutil, sys
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,6 +31,8 @@ def replace_const(h, name, value, end=";\n"):
 def main():
     data_out = sys.argv[sys.argv.index("--data") + 1] if "--data" in sys.argv else None
     D = {}
+    SEEN = {}  # map -> modes seen in the last 3 hours of games
+    TMN = Counter()
     h = open(PAGE, encoding="utf-8").read()
     raw = re.search(r'const RAW="([^"]*)"', h).group(1)
     low = {x.split("|")[0].lower(): x.split("|")[0] for x in raw.split(";")}
@@ -164,9 +167,14 @@ def main():
             cl = [[] for _ in range(NB)]
             comps = {}
             team_modes = {"gemGrab", "brawlBall", "heist", "bounty", "hotZone", "knockout"}
+            recent = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y%m%dT%H%M%S")
             for g in json.load(open(os.path.join(ROOT, "collected_trophy.json"), encoding="utf-8")).values():
+                if g.get("t", "") >= recent and g.get("map"):
+                    SEEN.setdefault(g["map"], Counter())[g.get("m", "")] += 1
                 if g.get("t", "") < since or g.get("sd"):
                     continue
+                if "aw" in g:
+                    TMN[g.get("m", "")] += 1
                 ch, ct = g.get("ch"), g.get("ct")
                 if isinstance(ch, int) and isinstance(ct, int) and ct >= 0:
                     (cw if g.get("cw") else cl)[min(NB - 1, ct // 100)].append(ch)
@@ -177,8 +185,8 @@ def main():
                         c[k] = c.get(k, 0) + 1
             # Most common value, not the median: the sampled top players win long streaks, and streak bonuses
             # would inflate a median win. The mode is the plain gain or loss at that trophy level.
-            from collections import Counter
             med = lambda a: Counter(a).most_common(1)[0][0] if a else None
+            D["tmn"] = dict(TMN)  # anchor-tagged ladder games per mode (what the ladder model can learn from)
             D["tcurve"] = {"bin": 100, "w": [med(a) for a in cw], "l": [med(a) for a in cl],
                            "nw": [len(a) for a in cw], "nl": [len(a) for a in cl]}
             for key, c in comps.items():
@@ -197,6 +205,23 @@ def main():
         me = {k: e.get(k) for k in ("source", "exportedAt", "player", "trophies", "brawlers", "events", "battles", "ranked")}
         for b in me["brawlers"] or []:
             b.pop("extra", None)
+        # The game's rotation feed sometimes names the wrong mode for an event (Dec 20: it listed Tag Team on
+        # False Sense Of Security while every game played there was Duels). Trust the games: if the last 3 hours of
+        # games on an event's map are clearly another mode, relabel the event.
+        for b in me.get("battles") or []:
+            if b.get("map") and b.get("mode"):
+                SEEN.setdefault(b["map"], Counter())[b["mode"]] += 5
+        for ev in me.get("events") or []:
+            c = SEEN.get(ev.get("map"))
+            if not c or ev.get("mode") in c:
+                continue
+            mo, k = c.most_common(1)[0]
+            # Only toward Duels: its games have a shape no other mode has (one player, three brawlers a side). Other
+            # mismatches are the battle log reusing old mode names for newer modes (Air Hockey games come back as
+            # brawlBall, Present Plunder as trophyThieves, Brawl Arena as siege, deathmatch as wipeout).
+            if mo == "duels" and k >= 10 and k >= 0.8 * sum(c.values()):
+                out.setdefault("relabelled", []).append(f"{ev['map']}: {ev['mode']} -> {mo}")
+                ev["listed"], ev["mode"] = ev["mode"], mo
         D["me"] = me
         if not data_out:
             i = h.index("const ME0=")

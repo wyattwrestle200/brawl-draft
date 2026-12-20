@@ -44,6 +44,11 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    brawlers per side as `w`/`l`; trophy changes aren't stored for Duels. Your Duels games go to `rk.du`, kept apart
    from 3v3 records.
 
+12. **The rotation feed can name the wrong mode** (Dec 20: it listed Tag Team where Duels was running). `build.py`
+   relabels an event as Duels when the last 3 hours of games on its map are Duels. Also, the battle log reuses old
+   mode names for newer modes (Air Hockey comes back as brawlBall, Present Plunder as trophyThieves, Brawl Arena as
+   siege, deathmatch as wipeout), so mode-level ladder counts carry some of those games. Map-level numbers don't.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

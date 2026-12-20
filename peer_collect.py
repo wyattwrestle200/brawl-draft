@@ -80,17 +80,12 @@ def main():
             return 4  # read before, plays no Ranked: still a source of ladder games
         return None
 
-    cand = [(s, random.random(), t) for t, p in pool.items() if (s := score(t, p)) is not None]
-    cand.sort()
-    pick = [t for _, _, t in cand[:a.players]]
-    print(f"Pool: {len(pool)} players ({sum(1 for p in pool.values() if p.get('r') in LEGEND)} Legendary). "
-          f"Reading {len(pick)} battle logs...")
-
     def one(t):
         return t, get(f"/players/{urllib.parse.quote(t)}/battlelog", key)
 
-    nr = nl = 0
-    try:
+    def read(pick):
+      nr = nl = 0
+      try:
         with ThreadPoolExecutor(max_workers=a.workers) as ex:
             for fu in as_completed([ex.submit(one, t) for t in pick]):
                 tag, log = fu.result()
@@ -139,11 +134,32 @@ def main():
                         nr += 1
                     else:
                         nl += 1
-    except Fatal as e:
+      except Fatal as e:
         sys.exit(str(e))
-    for t in pick:
-        if pool[t].get("r") is None:
-            pool[t]["r"] = 0  # read, and no Ranked game showed their rank
+      return nr, nl
+
+    nr = nl = 0
+    budget, done = a.players, set()
+    # several rounds, so a small pool (the first runs) can grow within one run: each round reads the players the
+    # last round found
+    for rnd in range(5):
+        cand = [(s, random.random(), t) for t, p in pool.items() if t not in done and (s := score(t, p)) is not None]
+        cand.sort()
+        pick = [t for _, _, t in cand[:budget]]
+        if not pick:
+            break
+        print(f"Round {rnd + 1}. Pool: {len(pool)} players ({sum(1 for p in pool.values() if p.get('r') in LEGEND)} "
+              f"Legendary). Reading {len(pick)} battle logs...")
+        got = read(pick)
+        nr, nl = nr + got[0], nl + got[1]
+        done.update(pick)
+        budget -= len(pick)
+        for t in pick:
+            if pool[t].get("r") is None:
+                pool[t]["r"] = 0  # read, and no Ranked game showed their rank
+        if budget <= 0:
+            break
+
 
     keep = (now - timedelta(days=a.days)).strftime("%Y%m%dT%H%M%S")
     R = {k: g for k, g in R.items() if g["t"] >= keep}

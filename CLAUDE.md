@@ -53,6 +53,13 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    per mode) and cut by each mode's spread. Checked Dec 20 against raw counts (Chuck in Hot Zone: model 59.7%, raw
    60.9% over 2,833 games). Solo Showdown is rough (lesson 2). Other modes: no tiers (lesson 7).
 
+14. **Players like you** (`peer_collect.py`, every run): snowball sampling from Wyatt's own lobbies, so the sampled
+   players aren't chosen for winning. Stores `peer_ranked.json` (every player's rank: in a Ranked battle, brawler
+   "trophies" is the rank 1-22), `peer_ladder.json`, `peer_pool.json`. `build.py` summarises them as `D.peer`; the
+   Meta tab's "Ranked: Legendary" (lobbies with 4+ of 6 Legendary, none outside 15-19) and "Ladder" views use them,
+   comparing each side with its own average to cancel the sampled player's edge. If the rank values ever look like
+   trophies instead of 1-22, the Legendary filter breaks: check `pool_legend` in data.json.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

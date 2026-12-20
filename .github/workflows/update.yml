@@ -108,7 +108,7 @@ jobs:
           if [ ! -s collected.json ] || [ ! -s brawl_meta.json ]; then echo "Nothing to save"; exit 0; fi
           mkdir -p /tmp/out
           for f in collected.json collected_trophy.json; do [ -f "$f" ] && gzip -c "$f" > "/tmp/out/$f.gz"; done
-          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
+          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json boards.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
           cd /tmp/out
           git init -q -b state && git add -A
           git -c user.name="brawl-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Data $(date -u +%FT%TZ)"

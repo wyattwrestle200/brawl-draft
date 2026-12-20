@@ -1,0 +1,20 @@
+# One-off: record which country leaderboard each sampled player is on (for region checks like NA-only).
+name: Record player regions
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  boards:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BS_API_KEY: ${{ secrets.BS_KEY }}
+      BS_API_BASE: https://bsproxy.royaleapi.dev/v1
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 brawl_collect.py --boards-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boards
+          path: boards.json

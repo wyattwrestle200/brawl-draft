@@ -109,6 +109,7 @@ def main():
     ap.add_argument("--countries", default=",".join(COUNTRIES))
     ap.add_argument("--days", type=int, default=21, help="only count games from the last N days in the summary")
     ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--boards-only", action="store_true", help="just record which leaderboard each player is on")
     a = ap.parse_args()
     key = load_key()
 
@@ -133,6 +134,19 @@ def main():
                 tags[p["tag"]] = b
     except Fatal as e:
         sys.exit(str(e))
+    # Remember each player's country board (lets us look at one region, e.g. NA, on its own)
+    bpath = os.path.join(HERE, "boards.json")
+    try:
+        with open(bpath, encoding="utf-8") as f:
+            B = json.load(f)
+    except (OSError, ValueError):
+        B = {}
+    B.update({t: b for t, b in tags.items() if b != "global"})
+    with open(bpath, "w", encoding="utf-8") as f:
+        json.dump(B, f, separators=(",", ":"))
+    if a.boards_only:
+        print(f"Saved boards for {len(B)} players")
+        return
     print(f"{len(tags)} unique top players. Pulling battle logs with {a.workers} workers...")
 
     types, added, tadded, done = Counter(), 0, 0, 0

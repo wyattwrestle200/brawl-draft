@@ -49,18 +49,16 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    mode names for newer modes (Air Hockey comes back as brawlBall, Present Plunder as trophyThieves, Brawl Arena as
    siege, deathmatch as wipeout), so mode-level ladder counts carry some of those games. Map-level numbers don't.
 
-13. **Meta tab, Ranked: top players** uses actual win rates in top players' Ranked games, shrunk hard (1,000 games
-   overall, 600 per mode), not the results model: the model strips out matchups, so counter-picks looked worse than
-   they play (Piper was F in Bounty; raw she's ~50%). Ranked anchor edge is small (55/45 on Dec 20) and evenly spread,
-   so no correction. Raw tiers matched the stats sites per mode (KO: Mr. P, Brock, Pearl, Edgar; HZ: Chuck, Juju,
-   Hank, Bo). Bea is S there on purpose: 55% over ~4,000 top-player games, steady every week; community lists rate
-   her low. That's a pro-lobby number; "niche" flags strong brawlers in under 4% of games. Solo Showdown is rough
-   (lesson 2). Other modes: no tiers (lesson 7).
+13. **The Meta tab was removed (Wyatt, Dec 20).** Its findings, for reference: tier lists from the results model
+   distort counter-picks (Piper looked F in Bounty; raw ~50%), so use actual win rates, shrunk hard; Bea really is 55%
+   over ~4,000 top-player Ranked games (community rates her low). Also: it declared a second `renderMeta`, which
+   silently replaced the Brawlers tab's "Meta movers". Check for name clashes before adding a function to the page.
 
 14. **Players like you** (`peer_collect.py`, every run): snowball sampling from Wyatt's own lobbies, so the sampled
    players aren't chosen for winning. Stores `peer_ranked.json` (every player's rank: in a Ranked battle, brawler
-   "trophies" is the rank 1-22), `peer_ladder.json`, `peer_pool.json`. `build.py` summarises them as `D.peer`; the
-   Meta tab's "Ranked: Legendary" (lobbies with 4+ of 6 Legendary, none outside 15-19) and "Ladder" views use them,
+   "trophies" is the rank 1-22), `peer_ladder.json`, `peer_pool.json`. `build.py` summarises them as `D.peer` (still collected; nothing on the
+   page uses it since the Meta tab went). It held "Ranked: Legendary" (lobbies with 4+ of 6 Legendary, none outside
+   15-19) and "Ladder" views,
    comparing each side with its own average to cancel the sampled player's edge. Ladder also uses the last 7 days of
    top players' anchor-tagged ladder games (`ladder_top`). In both, the sampled player's own pick is left out (their
    edge is biggest on brawlers they push from low trophies; found via `ap`, or for top players the slot whose trophies

@@ -148,5 +148,91 @@ def main():
     print(json.dumps(report))
 
 
+def ladder_model(out_path):
+    """Ladder map fit with the sampling bias taken out.
+
+    Ladder games are found through top players, and on ladder (matched by brawler trophies, not skill) the top
+    player's side wins about 9 games in 10. Raw ladder win rates mostly measure which brawlers top players use
+    versus which ones their opponents use. This fits, per team: anchor count (the bias), brawler x mode and
+    brawler x map. The page uses only the brawler x map part, as each brawler's fit on that map."""
+    page = open(os.path.join(HERE, "tool", "index.html"), encoding="utf-8").read()
+    raw = re.search(r'const RAW="([^"]*)"', page).group(1)
+    low = {x.split("|")[0].lower(): x.split("|")[0] for x in raw.split(";")}
+    nm = lambda n: low.get(n.lower(), n.title())
+    since = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y%m%dT%H%M%S")
+    G = []
+    for g in json.load(open(os.path.join(HERE, "collected_trophy.json"), encoding="utf-8")).values():
+        if g.get("sd") or g.get("aw") is None or g.get("t", "") < since:
+            continue
+        w, l = g.get("w", []), g.get("l", [])
+        if not w or len(w) != len(l):
+            continue
+        G.append((g["t"], g["m"], g.get("map", ""), [nm(x) for x in w], [nm(x) for x in l], g["aw"] - g["al"]))
+    G.sort()
+    rep = {"ladder_games": len(G)}
+    if len(G) < 8000:
+        rep["ladder_model"] = "waiting for more games tagged with the sampled player's side"
+        return rep
+
+    def fe(g, flip):
+        t, mo, mp, W, L, a = g
+        A, B = (L, W) if flip else (W, L)
+        f = {("A",): -a if flip else a}
+        for s, T in ((1, A), (-1, B)):
+            for n in T:
+                f[("LB", n, mo)] = f.get(("LB", n, mo), 0) + s
+                f[("LM", n, mo + "|" + mp)] = f.get(("LM", n, mo + "|" + mp), 0) + s * 0.5
+        return f
+
+    def mat(games, idx, grow):
+        rows, cols, vals, y = [], [], [], []
+        for r, g in enumerate(games):
+            flip = r % 2 == 1
+            for k, v in fe(g, flip).items():
+                if k not in idx:
+                    if not grow:
+                        continue
+                    idx[k] = len(idx)
+                rows.append(r)
+                cols.append(idx[k])
+                vals.append(v)
+            y.append(0 if flip else 1)
+        return sp.csr_matrix((vals, (rows, cols)), shape=(len(games), len(idx))), np.array(y)
+
+    cut = int(len(G) * 0.85)
+
+    def fit_eval(use_brawlers):
+        idx = {}
+        tr = G[:cut] if use_brawlers else [(t, mo, mp, [], [], a) for t, mo, mp, W, L, a in G[:cut]]
+        te = G[cut:] if use_brawlers else [(t, mo, mp, [], [], a) for t, mo, mp, W, L, a in G[cut:]]
+        X, y = mat(tr, idx, True)
+        m = LogisticRegression(C=0.05, fit_intercept=True, max_iter=3000).fit(X, y)
+        Xv, yv = mat(te, idx, False)
+        p = m.predict_proba(Xv)[:, 1]
+        return float(-np.mean(yv * np.log(np.clip(p, 1e-9, 1)) + (1 - yv) * np.log(np.clip(1 - p, 1e-9, 1))))
+
+    ll0, ll1 = fit_eval(False), fit_eval(True)
+    rep.update({"ladder_ll_anchor_only": round(ll0, 5), "ladder_ll_with_brawlers": round(ll1, 5)})
+    if ll1 > ll0 - 0.001:
+        rep["ladder_model"] = "not shipped (brawlers added nothing beyond the sampling bias)"
+        return rep
+    idx = {}
+    X, y = mat(G, idx, True)
+    m = LogisticRegression(C=0.05, fit_intercept=True, max_iter=3000).fit(X, y)
+    LM, A = {}, None
+    for k, i in idx.items():
+        w = float(m.coef_[0][i])
+        if k[0] == "LM" and abs(w * 0.5) >= 0.01:
+            LM[k[1] + "|" + k[2]] = round(w * 0.5, 4)
+        elif k[0] == "A":
+            A = w
+    with open(out_path, "w", encoding="utf-8") as f:
+        json.dump({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "anchor": A, "m": LM}, f, separators=(",", ":"))
+    rep.update({"ladder_model": "shipped", "anchor_logodds": round(A or 0, 3), "map_fits": len(LM)})
+    return rep
+
+
 if __name__ == "__main__":
     main()
+    if "--ladder" in sys.argv:
+        print(json.dumps(ladder_model(sys.argv[sys.argv.index("--ladder") + 1])))

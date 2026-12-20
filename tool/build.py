@@ -257,6 +257,13 @@ def main():
         except (OSError, ValueError, KeyError):
             pass
         try:
+            with open(os.path.join(ROOT, "lm.json"), encoding="utf-8") as f:
+                LMd = json.load(f)
+            if (datetime.now(timezone.utc) - datetime.fromisoformat(LMd["at"])).days <= 3:
+                D["lm"] = LMd
+        except (OSError, ValueError, KeyError):
+            pass
+        try:
             with open(os.path.join(ROOT, "lw.json"), encoding="utf-8") as f:
                 LWd = json.load(f)
             if (datetime.now(timezone.utc) - datetime.fromisoformat(LWd["at"])).days <= 3:

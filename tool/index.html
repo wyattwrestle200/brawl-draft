@@ -1032,12 +1032,17 @@ let gm=0,wm=0,gp=0,wp=0,ga=0,wa=0,gmb=0,wmb=0,gpb=0,wpb=0;
 if(T)for(const k in T){const X=T[k];if(!!X.sd!==sd)continue;const v=X.b[n];if(v){ga+=v[0];wa+=v[1]}if(fam(X.mode)!==fam(md))continue;
 if(v){if(X.map===mp){gp+=v[0];wp+=v[1]}else{gm+=v[0];wm+=v[1]}}const b=X.bb&&X.bb[n]&&X.bb[n][bd];if(b){if(X.map===mp){gpb+=b[0];wpb+=b[1]}else{gmb+=b[0];wmb+=b[1]}}}
 let pr=.5,src="";if(!sd){const rm=MC[md];if(rm&&S.hr&&S.hr.maps[mp]){pr=est(n,mp).p;src="Ranked games on this map"}else if(rm&&S.hr){const c=hrMode(n,rm),a=pAll(n);pr=c&&c.g?(c.w+150*a)/(c.g+150):a;src="Ranked "+MODES[rm]+" games"}else if(S.hr){pr=pAll(n);src="overall Ranked strength"}}
-const la=(wa+50*.5)/(ga+50),lm=(wm+wp+100*la)/(gm+gp+100),lp=(wp+60*lm)/(gp+60),fit=Math.max(-.12,Math.min(.12,lp-la));
-const cen=sd?.5+.5*(lp-.5):pr+fit;
-const pmb=(wmb+80*cen)/(gmb+80),p0=(wpb+40*pmb)/(gpb+40),banded=gpb+gmb>=30;
+/* Ladder games are found through top players, and on ladder their side wins about 9 games in 10, so raw ladder
+   rates mostly say which brawlers top players use. Map fit therefore comes from the nightly ladder model, which
+   fits that bias out (LMD). Until it exists, raw ladder data only nudges the Ranked number slightly. */
+const la=(wa+50*.5)/(ga+50),lm=(wm+wp+100*la)/(gm+gp+100),lp=(wp+60*lm)/(gp+60);
+const lmk=LMD&&LMD.m?LMD.m[n+"|"+md+"|"+mp]:undefined,lg=x=>Math.log(x/(1-x));
+const fit=lmk!=null?(1/(1+Math.exp(-(lg(Math.min(.97,Math.max(.03,pr)))+lmk))))-pr:Math.max(-.03,Math.min(.03,.3*(lp-la)));
+const cen=sd?.5+.25*(lp-.5):pr+fit;
+const banded=false,p0=cen;
 const bu=(S.buf||{})[n]||{},bk=["g","s","h"].filter(k=>bu[k]).length,pen=(x.l<11?.015*(11-x.l):0)+(BUFT[n]==="S"?.008*(3-bk):BUFT[n]==="A"?.005*(3-bk):0);
 let yw=0,yg=0;if(!sd)(S.tg||[]).forEach(g=>{if(g.me===n&&g.map===mp&&g.r!=="D"){yg++;if(g.r==="W")yw++}});const p=yg?(yw+12*p0)/(yg+12):p0;
-const base=banded?`players at ${BN[bd]} trophies on ${n}: ${wpb+wmb}–${gpb+gmb-wpb-wmb} in ${modeName(md)}${gpb?`, ${wpb}–${gpb-wpb} here`:""}`:(gp?`map fit from ${gp} top-player games here, strength from ${src||"ladder"}`:gm?`${modeName(md)} fit, strength from ${src||"ladder"}`:src);
+const base=lmk!=null?`strength from ${src||"Ranked"}, map fit ${fit>=0?"+":""}${(fit*100).toFixed(1)} from the ladder model`:(src?`strength from ${src}${gp?`, small ladder nudge`:""}`:(gp?"ladder games here (rough)":"no data yet"));
 return{p:p-pen,raw:p,pen,fit,gp,wp,gm,sd,yw,yg,banded,bd,src:(yg?`you ${yw}–${yg-yw} here`+(base?" · "+base:""):base)||"no data yet"}}
 function pickModes(){const M={};const add=(mode,map,n)=>{if(!mode||!map)return;const k=mode.replace(/(2v2|3v3|5v5)$/i,"");const o=M[k]||(M[k]={});o[map]=Math.max(o[map]||0,n||0)};
 const T=S.tr&&S.tr.maps;if(T)for(const k in T){const X=T[k];add(X.mode,X.map,X.n)}
@@ -1114,7 +1119,7 @@ out.innerHTML=`<div class="rtres"><div class="rtbig"><b>${pc(R.p)}</b><span>expe
 <p class="note" style="margin:8px 0 0">Based on ${R.n.toLocaleString()} top-player team appearances on this map. Your swaps only use brawlers you own at Power 9+; teammate swaps use the 45 strongest brawlers.</p></div>`}
 function renderPush(){if(S.view!=="push")return;renderPick();const ev=(S.ev&&S.ev.list)||[],now=Date.now(),own=names().filter(n=>ent(n).o&&ent(n).l>=9);
 const at=S.ev&&S.ev.at?new Date(S.ev.at):null;
-$("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${S.tr?`Brawler strength comes from Ranked, where trophies don't affect matchmaking; ${S.tr.games.toLocaleString()} ladder games add how each brawler fits each map${S.tr.banded?`, and ${S.tr.banded.toLocaleString()} games tagged with trophies compare you only with players at your trophy level on that brawler`:""}. `:""}Brawlers below Power 11 lose about 1.5 points per level.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
+$("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${S.tr?`Brawler strength comes from Ranked, where trophies don't affect matchmaking; ${LMD?`a ladder model fitted on ${LMD.n.toLocaleString()} ladder games adds how each brawler fits each map`:`ladder data only nudges it for now, because the top players we sample win most ladder games and skew raw ladder rates`}. `:""}Brawlers below Power 11 lose about 1.5 points per level.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
 if(!ev.length){$("pushbest").innerHTML="";$("pushev").innerHTML="";$("pprest").innerHTML="";$("prate").innerHTML="";return}
 renderPrestige();renderRate();
 const live=ev.map(e=>({...e,endT:apiTime(e.end)})).filter(e=>e.map&&e.mode);const cur=live.filter(e=>!(e.endT<now));
@@ -1524,7 +1529,7 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var RK=null,LW=null,TR=null,TC=null;
+var RK=null,LW=null,TR=null,TC=null,LMD=null;
 const TEC=()=>LW&&LW.tec?LW.tec:.12;
 /* Results model: logistic fit on recent top-player Ranked games (retrained nightly, shipped only if it passes a held-out check).
    H and S are halved because a team's total adds each pair from both sides. */
@@ -1592,6 +1597,7 @@ if(D.rk&&Array.isArray(D.rk.snaps)){RK=D.rk;renderRk()}
 if(D.lw&&D.lw.b&&(!LW||LW.at!==D.lw.at)){LW=D.lw;LAC={};ch=true}
 if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
 if(D.tcurve&&D.tcurve.w){TC=D.tcurve;ch=true}
+if(D.lm&&D.lm.m){LMD=D.lm;ch=true}
 if(D.hr&&D.hr.n&&D.hr.maps&&(!S.hr||String(D.hr.at||"")>String(S.hr.at||""))){S.hr=D.hr;ch=news=true}
 if(D.tr&&D.tr.maps&&(!S.tr||String(D.tr.at||"")>String(S.tr.at||""))){S.tr=D.tr;ch=news=true}
 if(D.pool&&["GG","BB","HE","BO","HZ","KO"].every(k=>Array.isArray(D.pool[k])&&D.pool[k].length===4)&&Object.keys(POOL).some(k=>D.pool[k].join()!==POOL[k].slice().sort().join()&&D.pool[k].slice().sort().join()!==POOL[k].slice().sort().join())){for(const k in D.pool)POOL[k]=D.pool[k].map(String);S.maps={};for(const k in POOL)S.maps[k]=POOL[k].slice();VPH=null;ch=true}

@@ -366,6 +366,15 @@ i.spark{display:none}
 .metag .s{color:var(--mut);font-size:12px;display:block}
 .trsvg{width:100%;max-width:320px;height:64px;display:block;margin-top:6px}
 @media(max-width:760px){.metag{grid-template-columns:minmax(0,1fr)}}
+.upgw{border:1px solid var(--line);border-radius:var(--R);padding:14px 16px;margin:6px 0 14px;background:var(--paper)}
+.upin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+.upplan h4{margin:6px 0;font:600 12px/1.2 Inter,sans-serif;color:var(--mut)}
+.upplan ol,.upl{margin:0;padding-left:22px;display:grid;gap:8px}
+.uph{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:14px}
+.uph b:first-child{font:700 15px/1.2 var(--disp)}
+.uph .upc{color:var(--mut);font-size:13px;font-variant-numeric:tabular-nums}
+.uph b.pos{margin-left:auto;font-variant-numeric:tabular-nums}
+.upl .s,.upplan .s{font-size:12px;color:var(--mut)}
 /* ranked */
 .rkhero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:14px;align-items:stretch}
 .rkcard{padding:16px;min-width:0}
@@ -469,6 +478,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <section class="band view-brw" id="vBrw"><div class="in">
 <h2>Your brawlers</h2>
 <p class="note" id="brwnote"></p>
+<div id="upg"></div>
 <div id="brwmeta"></div>
 <div class="brwtools"><input id="brwq" type="search" placeholder="Search brawlers" autocomplete="off"><div class="seg" id="brwf"><button data-v="own">Owned</button><button data-v="p11">Power 11</button><button data-v="all">All</button></div><select id="brws" aria-label="Sort by"><option value="tr">Sort: trophies</option><option value="pw">Sort: power</option><option value="wr">Sort: Ranked win rate</option><option value="nm">Sort: name</option></select></div>
 <div class="brwgrid"><div id="brwlist" class="brwlist"></div><div id="brwdet" class="brwdet" aria-live="polite"></div></div>
@@ -936,11 +946,52 @@ function trendSvg(n){const s=trStat(n);if(!s)return"";const W=260,H=64,pts=s.ser
 const lo=Math.min(.42,...ok),hi=Math.max(.58,...ok),X=i=>6+(W-12)*i/(pts.length-1),Y=v=>H-8-(H-16)*(v-lo)/(hi-lo);
 const d=pts.map((v,i)=>v==null?"":`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(" ");
 return`<h4>Trend, last 21 days</h4><div class="kv"><span>Win rate <b>${(s.wr*100).toFixed(1)}%</b> <span class="${s.dw>=0?"pos":"neg"}">${s.dw>=0?"+":""}${(s.dw*100).toFixed(1)}</span></span><span>Pick rate <b>${(s.pr*100).toFixed(1)}%</b> <span class="${s.dp>=0?"pos":"neg"}">${s.dp>=0?"+":""}${(s.dp*100).toFixed(1)}</span></span></div><svg class="trsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Win rate in 3-day steps"><line x1="6" x2="${W-6}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="var(--line2)" stroke-dasharray="3 3"/><polyline points="${d}" fill="none" stroke="var(--blu)" stroke-width="2"/></svg><p class="note" style="margin:2px 0 0">Win rate in 3-day steps; the dashed line is 50%.</p>`}
+/* ---------- Upgrade guide ----------
+   Costs (current game): Power 2..11 take 20,30,50,80,130,210,340,550,890,1440 Power Points and 20,35,75,140,290,480,800,1250,1875,2800 coins;
+   gadget 1000, star power 2000, gear 1000, hypercharge 5000 coins; buffies 149 (gadget) / 199 (star power, hypercharge) gems.
+   Value = win chance gained x games you'll likely play with the brawler in the next two weeks x trophies swung per game.
+   Win-chance gains are estimates (each Power level is +10% health and damage); they'll be replaced by measured values
+   once enough ladder games with Power levels below 11 are collected. */
+const UPP=[0,0,20,30,50,80,130,210,340,550,890,1440],UPC=[0,0,20,35,75,140,290,480,800,1250,1875,2800];
+const UPDP={lvl:.015,g1:.015,g2:.005,s1:.02,s2:.005,h:.025,gear:.007};
+function upgUse(n,pushTop,rankTop){const x=ent(n),why=[];let U=5;const lg=(RK&&RK.lad&&RK.lad.b&&RK.lad.b[n])?RK.lad.b[n][0]:0,r=myRec(n,S.map),rg=r?r.rg:0;
+if(lg+rg){U+=1.5*(lg+rg);why.push(`${lg+rg} games tracked`)}
+const t=x.tr||0;if(t>=1000&&t<2000){U+=30;why.push(`${(2000-t).toLocaleString()} from Prestige 2`)}else if(t>=700&&t<1000){U+=15;why.push(`${1000-t} from Prestige 1`)}
+if(pushTop.has(n)){U+=20;why.push("a best push right now")}if(rankTop.has(n)){U+=15;why.push("a top Ranked pick for you")}return{U,why}}
+function upgOptions(){const L=liveEvents(),pushTop=new Set(),rankTop=new Set();const own=names().filter(n=>ent(n).o);
+if(L.length){const all=[];L.forEach(e=>own.forEach(n=>{try{all.push({n,E:tpg(n,e).E})}catch(err){}}));all.sort((a,b)=>b.E-a.E).slice(0,12).forEach(x=>pushTop.add(x.n))}
+try{const keep=[S.map,S.md];Object.entries(POOL).forEach(([md,maps])=>maps.forEach(mp=>{S.map=mp;S.md=md;own.filter(n=>ent(n).l>=9).map(n=>({n,p:(est(n,mp)||{}).p||0})).sort((a,b)=>b.p-a.p).slice(0,3).forEach(x=>rankTop.add(x.n))}));S.map=keep[0];S.md=keep[1]}catch(err){}
+const O=[];own.forEach(n=>{const x=ent(n),u=upgUse(n,pushTop,rankTop),sw=Math.max(8,(tChange(x.tr||0).w-tChange(x.tr||0).l));const val=dp=>dp*u.U*sw;
+const push=(what,dp,coins,pp,gems)=>O.push({n,what,dp,coins,pp:pp||0,gems:gems||0,gain:val(dp),why:u.why,U:u.U});
+if(x.l<11)push(`Power ${x.l} → ${x.l+1}`,UPDP.lvl,UPC[x.l+1],UPP[x.l+1]);
+if(x.l>=7&&(x.gc||0)<2)push((x.gc||0)?"2nd gadget":"1st gadget",(x.gc||0)?UPDP.g2:UPDP.g1,1000);
+if(x.l>=9&&(x.sc||0)<2)push((x.sc||0)?"2nd star power":"1st star power",(x.sc||0)?UPDP.s2:UPDP.s1,2000);
+if(x.l>=11&&!(x.hc||0))push("Hypercharge",UPDP.h,5000);
+const gr=(x.gr||[]).length;if((x.l>=8&&gr<1)||(x.l>=10&&gr<2))push(gr?"2nd gear":"1st gear",UPDP.gear,1000);
+const bu=(S.buf||{})[n]||{},tier=BUFT[n];if(tier&&x.l>=7){const per=tier==="S"?.008:tier==="A"?.005:.003;
+if(!bu.g&&(x.gc||0))push("Gadget buffie",per,0,0,149);if(!bu.s&&(x.sc||0))push("Star power buffie",per,0,0,199);if(!bu.h&&(x.hc||0))push("Hypercharge buffie",per,0,0,199)}});
+O.forEach(o=>{o.ce=o.coins+2*o.pp;o.eff=o.gems?o.gain/o.gems*100:o.ce?o.gain/o.ce*1000:0});
+/* Only brawlers you actually use or are pushing: a level on a Power 3 brawler you never play is cheap but changes nothing.
+   Below Power 8 a brawler needs many levels before it's playable, so single levels there only count if you're pushing it. */
+return O.filter(o=>o.U>5&&(ent(o.n).l>=8||o.U>=30))}
+function renderUpg(){const box=$("upg");if(!box)return;const R=S.res||(S.res={c:"",p:"",g:""});const O=upgOptions();
+const C=+R.c||0,P=+R.p||0,Gm=+R.g||0,has=R.c!==""||R.p!=="";
+const main=O.filter(o=>!o.gems).sort((a,b)=>b.eff-a.eff),gem=O.filter(o=>o.gems).sort((a,b)=>b.eff-a.eff);
+let c=C,pp=P;const plan=[];if(has)for(const o of main){if(plan.length>=6)break;if(o.coins<=c&&o.pp<=pp&&!plan.some(q=>q.n===o.n&&/^Power/.test(q.what)&&/^Power/.test(o.what))){plan.push(o);c-=o.coins;pp-=o.pp}}
+const save1=has?main.find(o=>!plan.includes(o)&&(o.coins>C||o.pp>P)):null;
+const row=o=>`<li><div class="uph"><b>${esc(o.n)}</b> <span>${esc(o.what)}</span> <span class="upc">${o.gems?`${o.gems} gems`:`${o.coins.toLocaleString()} coins${o.pp?` + ${o.pp.toLocaleString()} PP`:""}`}</span> <b class="pos">+${o.gain.toFixed(0)}</b></div><div class="s">${esc(o.why.join(", ")||"rarely played")}${has&&!o.gems&&(o.coins>C||o.pp>P)?" · can't afford yet":""}</div></li>`;
+box.innerHTML=`<div class="upgw"><div class="metah"><b>Upgrade guide</b><span class="note">What to spend on next, ranked by trophies it should add over the next two weeks for each coin spent (Power Points count as 2 coins each).</span></div>
+<div class="upin"><label class="f">Coins<input type="text" inputmode="numeric" id="upc" value="${esc(String(R.c))}" placeholder="e.g. 5821"></label><label class="f">Power Points<input type="text" inputmode="numeric" id="upp" value="${esc(String(R.p))}" placeholder="e.g. 1851"></label><label class="f">Gems<input type="text" inputmode="numeric" id="upgm" value="${esc(String(R.g))}" placeholder="e.g. 220"></label></div>
+${has&&plan.length?`<div class="upplan"><h4>With what you have, do these in order</h4><ol>${plan.map(row).join("")}</ol><p class="note">Left over: ${c.toLocaleString()} coins, ${pp.toLocaleString()} PP.${save1?` Next worth saving for: <b>${esc(save1.n)} ${esc(save1.what)}</b> (${save1.coins.toLocaleString()} coins${save1.pp?` + ${save1.pp.toLocaleString()} PP`:""}).`:""}</p></div>`:has?`<p class="note">Nothing on the list is affordable yet. Best thing to save for: <b>${main[0]?esc(main[0].n+" "+main[0].what):"–"}</b>.</p>`:`<p class="note">Enter your coins and Power Points to get a spending plan.</p>`}
+<details class="allm"><summary>Top 12 upgrades overall</summary><ol class="upl">${main.slice(0,12).map(row).join("")}</ol></details>
+${gem.length?`<details class="allm"><summary>Buffies (gems)</summary><ol class="upl">${gem.slice(0,6).map(o=>row(o)+(Gm&&o.gems>Gm?"":"")).join("")}</ol><p class="note">Buffie value is a rough estimate: the game's data doesn't show who has them.</p></details>`:""}
+<p class="note" style="margin:8px 0 0">The win chance each upgrade adds is an estimate (each Power level is +10% health and damage, about 1.5 points of win rate). Trophies swung per game come from your trophy level on that brawler.</p></div>`;
+const bind=(id,k)=>{$(id).onchange=e=>{R[k]=e.target.value.replace(/[^\d]/g,"");save();renderUpg()}};bind("upc","c");bind("upp","p");bind("upgm","g")}
 function renderBrw(){if(S.view!=="brw")return;const own=names().filter(n=>ent(n).o),p11=own.filter(n=>ent(n).l>=11),tt=own.reduce((s,n)=>s+(ent(n).tr||0),0);
 $("brwnote").textContent=own.length?`${own.length} owned · ${p11.length} at Power 11 · ${tt.toLocaleString()} trophies across them${S.imp&&S.imp.at?` · synced ${new Date(S.imp.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`:""}. Tap a brawler for maps, matchups and notes.`:"Import your sync file to fill this in.";
 document.querySelectorAll("#brwf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(S.brwf||"own")));$("brws").value=S.brws||"tr";if(document.activeElement!==$("brwq"))$("brwq").value=S.brwq||"";
 const L=brwRows();if(!S.brwSel||!names().includes(S.brwSel))S.brwSel=L[0]||"";
-renderMeta();$("brwlist").innerHTML=L.length?L.map(n=>{const e=ent(n),b=BB[n]||{},bu=(S.buf||{})[n]||{},nb=["g","s","h"].filter(k=>bu[k]).length;
+renderMeta();renderUpg();$("brwlist").innerHTML=L.length?L.map(n=>{const e=ent(n),b=BB[n]||{},bu=(S.buf||{})[n]||{},nb=["g","s","h"].filter(k=>bu[k]).length;
 const kit=e.o?[`P${e.l}`,`${e.gc!=null?e.gc:e.g?1:0}/2 gadgets`,`${e.sc!=null?e.sc:e.s?1:0}/2 star powers`,(e.hc!=null?e.hc:e.h?1:0)?"hypercharge":"",nb?`${nb}/3 buffies`:""].filter(Boolean).join(" · "):"Not owned";
 return`<button class="brow${e.o?"":" no"}" data-n="${esc(n)}" aria-pressed="${n===S.brwSel}"><span class="bn">${esc(n)}</span><span class="bt">${e.o&&e.tr!=null?e.tr.toLocaleString():""}</span><span class="bs">${esc(CN[b.c]||"")}${CN[b.c]?" · ":""}${kit}</span></button>`}).join(""):'<p class="note">No brawlers match.</p>';
 renderBrwDet()}

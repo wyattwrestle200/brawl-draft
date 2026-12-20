@@ -35,6 +35,14 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    (Jacky 57-28 in Ranked Gem Grab from 85 games). Shrink small samples hard toward average.
 9. Check numbers that look too good (a 65% or 72% win rate is a red flag) against raw counts before trusting them.
 
+## Guardrails
+- `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
+  samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in
+  the page header. Read them after any change.
+- The Push tab grades itself against Wyatt's own ladder games ("How these numbers have done for you"). His games don't
+  carry the sampling bias, so a large lasting gap means an estimate is off. (While he pushes under-trophied brawlers
+  he should beat the numbers.)
+
 ## Backtest harness (not in the repo)
 Rebuild the page model from games before a date and score games after it: per-game features from `pickParts`
 groups, then logistic fit on the groups (current weights vs refit, drop-one checks). Dec 20 result: 56.5% of

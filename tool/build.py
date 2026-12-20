@@ -273,6 +273,8 @@ def main():
                     v[0] += 1
                     v[1] += won
             D["rk"]["lad"] = {"b": lb, "bm": lbm, "n": len(RK.get("ladder", []))}
+            D["rk"]["lg"] = [[g.get("time", ""), g.get("mode", ""), g.get("map", ""), m(g.get("me", "")),
+                              1 if g.get("result") == "victory" else 0] for g in RK.get("ladder", [])[-600:]]
             if isinstance(D.get("me"), dict) and D["me"].get("ranked"):
                 D["rk"]["acct"] = D["me"]["ranked"]
         except (OSError, ValueError):
@@ -317,6 +319,36 @@ def main():
                 out["lw"] = LWd.get("check")
         except (OSError, ValueError, KeyError):
             pass
+        # Red-flag checks: catch suspicious numbers before they reach the page. Results go in the build log and
+        # data.json ("checks"); the page shows a warning only for flags marked serious.
+        try:
+            flags, serious = [], []
+            for b, v in D["hr"]["all"].items():
+                if v[0] >= 400 and not 0.40 <= v[1] / v[0] <= 0.60:
+                    flags.append(f"Ranked: {b} at {v[1] / v[0]:.0%} over {v[0]} games")
+            for mp, M in D["hr"]["maps"].items():
+                for b, v in M["b"].items():
+                    if v[0] >= 300 and not 0.36 <= v[1] / v[0] <= 0.64:
+                        flags.append(f"Ranked {mp}: {b} at {v[1] / v[0]:.0%} over {v[0]} games")
+            if D.get("pool_live") and any(len(v) != 4 for v in D.get("pool", {}).values()):
+                serious.append("Ranked map pool does not have 4 maps in every mode")
+            tc = D.get("tcurve")
+            if tc:
+                for i, (w, l, nw, nl) in enumerate(zip(tc["w"], tc["l"], tc["nw"], tc["nl"])):
+                    if nw >= 30 and w is not None and not 3 <= w <= 25:
+                        flags.append(f"Trophy gain {w} at {i * 100}-{i * 100 + 99} looks wrong")
+                    if nl >= 30 and l is not None and not -20 <= l <= 0:
+                        flags.append(f"Trophy loss {l} at {i * 100}-{i * 100 + 99} looks wrong")
+            ck = (D.get("lw") or {}).get("check") or {}
+            if ck and not 0.52 <= ck.get("holdout_acc", 0.55) <= 0.62:
+                serious.append(f"Results model accuracy {ck.get('holdout_acc')} is outside the normal range")
+            newest = out.get("newest_ranked_game")
+            if newest and (datetime.now(timezone.utc) - datetime.fromisoformat(newest)).total_seconds() > 6 * 3600 and D.get("pool_live"):
+                flags.append("No new Ranked games in 6 hours while the pool is live")
+            D["checks"] = {"flags": flags[:40], "serious": serious, "n": len(flags)}
+            out["checks"] = {"flags": len(flags), "serious": serious, "sample": flags[:5]}
+        except (KeyError, ValueError, TypeError) as e:
+            out["checks_error"] = str(e)
         D["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
         if not (D.get("hr", {}).get("n", 0) > 5000 and len(D["hr"].get("maps", {})) >= 20):
             sys.exit("data looks wrong; data.json not written")

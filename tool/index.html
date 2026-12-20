@@ -332,6 +332,8 @@ i.spark{display:none}
 .rtcols li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:5px}
 .rtcols li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:760px){.rtf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rtf label:first-child{grid-column:1/-1}.rtcols{grid-template-columns:minmax(0,1fr)}}
+.grrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.grrow b{display:block;font:700 26px/1.1 var(--disp);font-variant-numeric:tabular-nums}.grrow span{font-size:12px;color:var(--mut)}
 /* brawlers */
 .brwtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
 .brwtools input{flex:1 1 200px;width:auto}
@@ -494,6 +496,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <div id="pushbest"></div>
 <div id="pprest"></div>
 <div id="prate"></div>
+<div id="pgrade"></div>
 
 <div id="pushev" class="pev"></div>
 </div></section>
@@ -1050,7 +1053,7 @@ const banded=false,p0=cen;
 const bu=(S.buf||{})[n]||{},bk=["g","s","h"].filter(k=>bu[k]).length,pen=(x.l<11?.015*(11-x.l):0)+(BUFT[n]==="S"?.008*(3-bk):BUFT[n]==="A"?.005*(3-bk):0);
 let yw=0,yg=0;if(!sd)(S.tg||[]).forEach(g=>{if(g.me===n&&g.map===mp&&g.r!=="D"){yg++;if(g.r==="W")yw++}});const p=yg?(.3*yw+40*p0)/(.3*yg+40):p0;
 const base=lmk!=null?`strength from ${src||"Ranked"}, map fit ${fit>=0?"+":""}${(fit*100).toFixed(1)} from the ladder model`:(src?`strength from ${src}${gp?`, small ladder nudge`:""}`:(gp?"ladder games here (rough)":"no data yet"));
-return{p:p-pen,raw:p,pen,fit,gp,wp,gm,sd,yw,yg,banded,bd,src:(yg?`you ${yw}–${yg-yw} here`+(base?" · "+base:""):base)||"no data yet"}}
+return{p:p-pen,raw:p,base:p0-pen,pen,fit,gp,wp,gm,sd,yw,yg,banded,bd,src:(yg?`you ${yw}–${yg-yw} here`+(base?" · "+base:""):base)||"no data yet"}}
 function pickModes(){const M={};const add=(mode,map,n)=>{if(!mode||!map)return;const k=mode.replace(/(2v2|3v3|5v5)$/i,"");const o=M[k]||(M[k]={});o[map]=Math.max(o[map]||0,n||0)};
 const T=S.tr&&S.tr.maps;if(T)for(const k in T){const X=T[k];add(X.mode,X.map,X.n)}
 const RM={GG:"gemGrab",BB:"brawlBall",HE:"heist",BO:"bounty",HZ:"hotZone",KO:"knockout"};if(S.hr)for(const m in S.hr.maps){const X=S.hr.maps[m];add(RM[X.md],m,X.n)}
@@ -1124,11 +1127,20 @@ out.innerHTML=`<div class="rtres"><div class="rtbig"><b>${pc(R.p)}</b><span>expe
 <div><h4>Toughest comps</h4><ul>${worst.map(x=>`<li><span>${esc(x.B.join(", "))}</span> <b class="neg">${pc(x.p)}</b></li>`).join("")}</ul></div>
 <div><h4>Best single swaps</h4>${top.length?`<ul>${top.map(s=>`<li><span>${s.i?"Teammate "+s.i:"You"}: ${esc(s.from)} → <b>${esc(s.to)}</b></span> <b class="pos">${pc(s.p)}</b></li>`).join("")}</ul>`:`<p class="note">No swap adds a point or more. This team is about as good as it gets here.</p>`}</div></div>
 <p class="note" style="margin:8px 0 0">Based on ${R.n.toLocaleString()} top-player team appearances on this map. Your swaps only use brawlers you own at Power 9+; teammate swaps use the 45 strongest brawlers.</p></div>`}
+/* Self-check: grade the Push numbers against your own ladder games. Your games aren't found through top players, so
+   they don't carry the sampling bias. Uses the estimate without your own record (that would grade itself). */
+function renderGrade(){const box=$("pgrade");if(!box)return;const L=(RK&&RK.lg)||[];let n=0,sp=0,sw=0;const bins=[[0,0,0],[0,0,0],[0,0,0]];
+L.forEach(([t,mode,map,b,won])=>{if(!b||!BB[b]||/showdown/i.test(mode))return;let r;try{r=pushEst(b,{mode,map})}catch(e){return}if(!r||r.none)return;const q=r.base;n++;sp+=q;sw+=won;const k=q<.5?0:q<.56?1:2;bins[k][0]++;bins[k][1]+=q;bins[k][2]+=won});
+if(n<15){box.innerHTML=`<p class="note" style="margin-top:12px">Accuracy check: after about 15 of your ladder games in supported modes, this shows how the Push numbers compare with your real results.</p>`;return}
+const pc=x=>(x*100).toFixed(0)+"%",gap=(sw-sp)/n;
+box.innerHTML=`<div class="prest"><div class="prh"><h3>How these numbers have done for you</h3><span class="note">Your last ${n} ladder games in supported modes, compared with what the Push tab expected (without your own record mixed in).</span></div>
+<div class="grrow"><div><b>${pc(sp/n)}</b><span>expected</span></div><div><b>${pc(sw/n)}</b><span>you won</span></div><div><b class="${Math.abs(gap)<.05?"":gap>0?"pos":"neg"}">${gap>=0?"+":""}${(gap*100).toFixed(1)}</b><span>points vs expected</span></div></div>
+<p class="note" style="margin:8px 0 0">${["Expected under 50%","50–55%","Over 55%"].map((l,i)=>bins[i][0]?`${l}: you won ${pc(bins[i][2]/bins[i][0])} of ${bins[i][0]}`:"").filter(Boolean).join(". ")}. ${n<60?"Small sample so far, so expect noise.":Math.abs(gap)<.05?"Within normal range.":gap>0?"You're beating the numbers. That's normal while you're pushing brawlers below the trophies they belong at.":"You're below the numbers. If it lasts, I'll recheck the estimates."}</p></div>`}
 function renderPush(){if(S.view!=="push")return;renderPick();const ev=(S.ev&&S.ev.list)||[],now=Date.now(),own=names().filter(n=>ent(n).o&&ent(n).l>=9);
 const at=S.ev&&S.ev.at?new Date(S.ev.at):null;
 $("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${S.tr?`Brawler strength comes from Ranked, where trophies don't affect matchmaking; ${LMD?`a ladder model fitted on ${LMD.n.toLocaleString()} ladder games adds how each brawler fits each map`:`ladder data only nudges it for now, because the top players we sample win most ladder games and skew raw ladder rates`}. `:""}Brawlers below Power 11 lose about 1.5 points per level.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
 if(!ev.length){$("pushbest").innerHTML="";$("pushev").innerHTML="";$("pprest").innerHTML="";$("prate").innerHTML="";return}
-renderPrestige();renderRate();
+renderPrestige();renderRate();renderGrade();
 const live=ev.map(e=>({...e,endT:apiTime(e.end)})).filter(e=>e.map&&e.mode);const cur=live.filter(e=>!(e.endT<now));
 const rows=cur.map(e=>({e,r:own.map(n=>({n,...tpg(n,e)})).sort((a,b)=>b.p-a.p)}));const nodata=r=>r.every(x=>x.src==="no data yet"||x.none);
 const best=[];const seen=new Set();rows.filter(x=>!nodata(x.r)).flatMap(({e,r})=>r.slice(0,8).map(x=>({...x,e}))).sort((a,b)=>b.E-a.E).forEach(x=>{if(seen.has(x.n)||best.length>=8)return;seen.add(x.n);best.push(x)});
@@ -1610,7 +1622,7 @@ if(D.tr&&D.tr.maps&&(!S.tr||String(D.tr.at||"")>String(S.tr.at||""))){S.tr=D.tr;
 if(D.pool&&["GG","BB","HE","BO","HZ","KO"].every(k=>Array.isArray(D.pool[k])&&D.pool[k].length===4)&&Object.keys(POOL).some(k=>D.pool[k].join()!==POOL[k].slice().sort().join()&&D.pool[k].slice().sort().join()!==POOL[k].slice().sort().join())){for(const k in D.pool)POOL[k]=D.pool[k].map(String);S.maps={};for(const k in POOL)S.maps[k]=POOL[k].slice();VPH=null;ch=true}
 if(D.pool_live===false&&Object.values(POOL).some(a=>a.length)){for(const k in POOL)POOL[k]=[];S.offseason=true;S.maps={};for(const k in POOL)S.maps[k]=[];VPH=null;ch=true}else if(D.pool_live)S.offseason=false;
 if(D.me&&D.me.exportedAt&&(!S.imp||!S.imp.at||S.imp.at<D.me.exportedAt)){try{onImp(JSON.stringify(D.me))}catch(e){}ch=news=true}
-try{if(D.at){const mins=Math.round((Date.now()-Date.parse(D.at))/6e4);$("dage").textContent=mins<2?"Data updated just now.":mins<90?`Data updated ${mins} minutes ago.`:`Data updated ${Math.round(mins/60)} hours ago.`;$("dage").classList.toggle("stale",mins>120)}}catch(e){}
+try{if(D.at){const mins=Math.round((Date.now()-Date.parse(D.at))/6e4);$("dage").textContent=mins<2?"Data updated just now.":mins<90?`Data updated ${mins} minutes ago.`:`Data updated ${Math.round(mins/60)} hours ago.`;$("dage").classList.toggle("stale",mins>120);if(D.checks&&D.checks.serious&&D.checks.serious.length){$("dage").textContent+=" Data check: "+D.checks.serious[0]+".";$("dage").classList.add("stale")}}}catch(e){}
 try{if(S.hr&&S.hr.n)$("hrn").textContent=S.hr.n.toLocaleString();if(S.tr&&S.tr.games)$("trn").textContent=S.tr.games.toLocaleString()}catch(e){}
 if(ch){for(const k in QC)delete QC[k];for(const k in LQR)delete LQR[k];save();all();if(news&&D.at)tst(`Updated with data from ${new Date(D.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`)}}
 const BOOT0=Date.now();function bootDone(){const b=document.getElementById("boot");if(!b||b.classList.contains("out"))return;setTimeout(()=>{b.classList.add("out");setTimeout(()=>b.remove(),450)},Math.max(0,1100-(Date.now()-BOOT0)))}

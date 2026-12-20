@@ -264,17 +264,26 @@ def main():
                 RK = json.load(f)
             D["rk"] = {"snaps": RK.get("snaps", [])[-400:], "games": RK.get("games", [])[-1500:]}
             # Your trophy-ladder record per brawler and per brawler+map (all games kept, summarised)
-            lb, lbm = {}, {}
+            lb, lbm, du = {}, {}, {}
+            # Duels: one result per match, shared by the three brawlers you brought. Kept apart from 3v3 records.
             for g in RK.get("ladder", []):
+                if g.get("lineup"):
+                    for x in g["lineup"]:
+                        v = du.setdefault(m(x), [0, 0])
+                        v[0] += 1
+                        v[1] += 1 if g.get("result") == "victory" else 0
+            LAD = [g for g in RK.get("ladder", []) if g.get("me") and not g.get("lineup")]
+            for g in LAD:
                 b = m(g.get("me", ""))
                 won = 1 if g.get("result") == "victory" else 0
                 for store, k in ((lb, b), (lbm, b + "|" + g.get("map", ""))):
                     v = store.setdefault(k, [0, 0])
                     v[0] += 1
                     v[1] += won
-            D["rk"]["lad"] = {"b": lb, "bm": lbm, "n": len(RK.get("ladder", []))}
+            D["rk"]["lad"] = {"b": lb, "bm": lbm, "n": len(LAD)}
+            D["rk"]["du"] = {"b": du, "n": sum(1 for g in RK.get("ladder", []) if g.get("lineup"))}
             D["rk"]["lg"] = [[g.get("time", ""), g.get("mode", ""), g.get("map", ""), m(g.get("me", "")),
-                              1 if g.get("result") == "victory" else 0] for g in RK.get("ladder", [])[-600:]]
+                              1 if g.get("result") == "victory" else 0] for g in LAD[-600:]]
             if isinstance(D.get("me"), dict) and D["me"].get("ranked"):
                 D["rk"]["acct"] = D["me"]["ranked"]
         except (OSError, ValueError):
@@ -335,7 +344,8 @@ def main():
             tc = D.get("tcurve")
             if tc:
                 for i, (w, l, nw, nl) in enumerate(zip(tc["w"], tc["l"], tc["nw"], tc["nl"])):
-                    if nw >= 30 and w is not None and not 3 <= w <= 25:
+                    # gains shrink near the top of the ladder (+4 at 2800-2999, +2 at 3000+ as of Dec 2026)
+                    if nw >= 30 and w is not None and not (3 if i < 25 else 1) <= w <= 25:
                         flags.append(f"Trophy gain {w} at {i * 100}-{i * 100 + 99} looks wrong")
                     if nl >= 30 and l is not None and not -20 <= l <= 0:
                         flags.append(f"Trophy loss {l} at {i * 100}-{i * 100 + 99} looks wrong")

@@ -166,6 +166,11 @@ def main():
                 tadded += 1
             return
         teams = bt.get("teams")
+        if not teams and mode.lower() == "duels" and len(bt.get("players") or []) == 2:
+            # Duels: two players, three brawlers each. Treat each player's three brawlers as a "team".
+            teams = [[dict(q, brawler=b) for b in (q.get("brawlers") or [])] for q in bt["players"]]
+            if any(len(t) != 3 for t in teams):
+                return
         if not teams or len(teams) != 2 or bt.get("result") not in ("victory", "defeat"):
             return
         ptags = sorted(q.get("tag", "") for t in teams for q in t)
@@ -195,8 +200,9 @@ def main():
                            "aw": 1 if mine is win else 0, "al": 0 if mine is win else 1, "as": [tag],
                            # the sampled player's own trophy change and their trophies on that brawler before the game:
                            # together they give the real gain/loss table at every trophy level
-                           "ch": bt.get("trophyChange"),
-                           "ct": next((q.get("brawler", {}).get("trophies") for q in mine if q.get("tag") == tag), None),
+                           # (not for Duels: three brawlers per side, so one change can't be tied to one brawler)
+                           "ch": None if mode.lower() == "duels" else bt.get("trophyChange"),
+                           "ct": None if mode.lower() == "duels" else next((q.get("brawler", {}).get("trophies") for q in mine if q.get("tag") == tag), None),
                            "cw": 1 if mine is win else 0}
             tadded += 1
 

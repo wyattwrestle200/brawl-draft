@@ -167,7 +167,9 @@ def ladder_model(out_path):
         w, l = g.get("w", []), g.get("l", [])
         if not w or len(w) != len(l):
             continue
-        G.append((g["t"], g["m"], g.get("map", ""), [nm(x) for x in w], [nm(x) for x in l], g["aw"] - g["al"]))
+        tt = [x for x in (g.get("wt") or []) + (g.get("lt") or []) if isinstance(x, int)]
+        band = 0 if not tt else min(3, int(sum(tt) / len(tt)) // 500)
+        G.append((g["t"], g["m"], g.get("map", ""), [nm(x) for x in w], [nm(x) for x in l], g["aw"] - g["al"], band))
     G.sort()
     rep = {"ladder_games": len(G)}
     if len(G) < 8000:
@@ -175,9 +177,11 @@ def ladder_model(out_path):
         return rep
 
     def fe(g, flip):
-        t, mo, mp, W, L, a = g
+        t, mo, mp, W, L, a, band = g
         A, B = (L, W) if flip else (W, L)
-        f = {("A",): -a if flip else a}
+        # the top player's edge is bigger in low-trophy lobbies (they bring a new or barely played brawler and face
+        # weak opponents), so it gets its own size per lobby trophy band
+        f = {("A",): -a if flip else a, ("AT", str(band)): -a if flip else a}
         for s, T in ((1, A), (-1, B)):
             for n in T:
                 f[("LB", n, mo)] = f.get(("LB", n, mo), 0) + s
@@ -203,8 +207,8 @@ def ladder_model(out_path):
 
     def fit_eval(use_brawlers):
         idx = {}
-        tr = G[:cut] if use_brawlers else [(t, mo, mp, [], [], a) for t, mo, mp, W, L, a in G[:cut]]
-        te = G[cut:] if use_brawlers else [(t, mo, mp, [], [], a) for t, mo, mp, W, L, a in G[cut:]]
+        tr = G[:cut] if use_brawlers else [(t, mo, mp, [], [], a, b) for t, mo, mp, W, L, a, b in G[:cut]]
+        te = G[cut:] if use_brawlers else [(t, mo, mp, [], [], a, b) for t, mo, mp, W, L, a, b in G[cut:]]
         X, y = mat(tr, idx, True)
         m = LogisticRegression(C=0.05, fit_intercept=True, max_iter=3000).fit(X, y)
         Xv, yv = mat(te, idx, False)
@@ -219,15 +223,32 @@ def ladder_model(out_path):
     idx = {}
     X, y = mat(G, idx, True)
     m = LogisticRegression(C=0.05, fit_intercept=True, max_iter=3000).fit(X, y)
-    LM, A = {}, None
+    LM, A, LB = {}, None, {}
     for k, i in idx.items():
         w = float(m.coef_[0][i])
         if k[0] == "LM" and abs(w * 0.5) >= 0.01:
             LM[k[1] + "|" + k[2]] = round(w * 0.5, 4)
+        elif k[0] == "LB":
+            LB[(k[1], k[2])] = w
         elif k[0] == "A":
             A = w
+    # Brawler strength per mode (log-odds), centred on the average pick in that mode. Used only for modes with no
+    # Ranked version (Duels and the like), where nothing else measures strength.
+    use, mn = {}, {}
+    for t, mo, mp, W, L, a, b in G:
+        mn[mo] = mn.get(mo, 0) + 1
+        for x in W + L:
+            use[(x, mo)] = use.get((x, mo), 0) + 1
+    mean = {}
+    for (x, mo), w in LB.items():
+        c = use.get((x, mo), 0)
+        s0, n0 = mean.get(mo, (0.0, 0))
+        mean[mo] = (s0 + w * c, n0 + c)
+    LBc = {x + "|" + mo: round(w - mean[mo][0] / max(1, mean[mo][1]), 4) for (x, mo), w in LB.items()
+           if use.get((x, mo), 0) >= 30}
     with open(out_path, "w", encoding="utf-8") as f:
-        json.dump({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "anchor": A, "m": LM}, f, separators=(",", ":"))
+        json.dump({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "anchor": A, "m": LM,
+                   "b": LBc, "mn": mn}, f, separators=(",", ":"))
     rep.update({"ladder_model": "shipped", "anchor_logodds": round(A or 0, 3), "map_fits": len(LM)})
     return rep
 

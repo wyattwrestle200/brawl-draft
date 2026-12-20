@@ -30,10 +30,19 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    game. 1-2 should barely move anything; 12-57 should.
 6. **Test before shipping model changes** on held-out games split by time (newest games as the test set). Team
    comp features were tested and failed, so they're off. Old Worlds data hurt Season 52 predictions, so it's off.
-7. **Modes without a Ranked version** (Search & Destroy, Air Hockey, etc.) have no reliable numbers. Say so.
+7. **Modes without a Ranked version** (Search & Destroy, Air Hockey, etc.) have no reliable numbers. Say so. The one
+   exception: once a mode has 3,000+ anchor-tagged ladder games, the ladder model's centred brawler×mode strength
+   (`lm.json` `b`, `mn`) is used at half strength (this is how Duels gets numbers). Duels trophy changes aren't measured,
+   so Duels is left out of per-game trophy maths (Best pushes, Prestige tracker).
 8. **Rare picks look better than they are**: few games, mostly played by specialists in spots that suit them
    (Jacky 57-28 in Ranked Gem Grab from 85 games). Shrink small samples hard toward average.
 9. Check numbers that look too good (a 65% or 72% win rate is a red flag) against raw counts before trusting them.
+
+10. **The top player's edge depends on lobby trophies** (bigger in low-trophy lobbies). The ladder model fits it per
+   500-trophy band (`AT` features), on top of the overall anchor term.
+11. **Duels** battles have `players` (one per side, each with `brawlers`), not `teams`. The collector stores the three
+   brawlers per side as `w`/`l`; trophy changes aren't stored for Duels. Your Duels games go to `rk.du`, kept apart
+   from 3v3 records.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

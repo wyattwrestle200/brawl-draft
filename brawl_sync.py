@@ -127,7 +127,8 @@ def track_ranked(ranked, battles):
     lseen = {g["time"] for g in lad}
     for b in battles:
         if (b.get("type") or "").lower() == "ranked" and b["time"] not in lseen and b.get("result") in ("victory", "defeat"):
-            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change", "bt")})
+            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change", "bt", "lineup", "enemies")
+                        if b.get(k) is not None and (k != "enemies" or b.get("lineup"))})
     lad.sort(key=lambda g: g["time"])
     H["ladder"] = lad[-5000:]
     H["games"].sort(key=lambda g: g["time"])
@@ -182,6 +183,20 @@ def main():
     for item in log.get("items", []):
         bt = item.get("battle", {})
         teams = bt.get("teams")
+        mode = bt.get("mode") or item.get("event", {}).get("mode", "")
+        if not teams and str(mode).lower() == "duels" and len(bt.get("players") or []) == 2:
+            # Duels: each side is one player with three brawlers
+            P = bt["players"]
+            mine1 = next((p for p in P if p.get("tag") == tag), None)
+            if mine1 is None:
+                continue
+            opp = P[1] if mine1 is P[0] else P[0]
+            nm = lambda p: [b.get("name", "") for b in (p.get("brawlers") or [])]
+            battles.append({"time": item.get("battleTime", ""), "mode": mode, "map": item.get("event", {}).get("map", ""),
+                            "type": bt.get("type", ""), "result": bt.get("result", ""), "me": "",
+                            "lineup": nm(mine1), "enemies": nm(opp), "change": bt.get("trophyChange"),
+                            "bt": [b.get("trophies") for b in (mine1.get("brawlers") or [])]})
+            continue
         if not teams or len(teams) != 2:
             continue  # showdown and other non-3v3 modes
         mine = next((t for t in teams if any(p.get("tag") == tag for p in t)), None)

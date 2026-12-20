@@ -496,6 +496,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <section class="band view-meta" id="vMeta"><div class="in">
 <h2>Meta tier list</h2>
 <p class="note" id="metanote"></p>
+<div class="seg" id="metak" style="margin:6px 0 4px"><button data-v="top">Ranked: top players</button><button data-v="leg">Ranked: Legendary</button><button data-v="lad">Ladder</button></div>
 <div class="brwtools"><div class="seg" id="metam"></div><div class="seg" id="metaf"><button data-v="all">All brawlers</button><button data-v="own">Mine</button></div></div>
 <div id="metabox"></div>
 </div></section>
@@ -1562,7 +1563,17 @@ if(!LW||!LW.b)return null;for(const n in LW.b){const z=LW.b[n]+(md==="ALL"?0:(LW
 if(md==="ALL"){const A=S.hr&&S.hr.all[n];g=A?A[0]:0;pick=S.hr&&S.hr.n?g/S.hr.n:0}else{const c=hrMode(n,md);g=c?c.g:0;pick=c&&c.n?g/c.n:0}
 /* Rare picks look better than they are (lesson 8): pull each score toward average by its sample size */
 const K=md==="ALL"?800:400;out.push({n,pts:sg(z)*g/(g+K),g,pick,few:g<(md==="ALL"?300:100)})}return out}
-function renderMeta(){if(S.view!=="meta")return;const md=S.metaM||"ALL",f=S.metaF||"all";
+/* Players like you (peer_collect.py). Counts per brawler: [games, wins] on the sampled player's side, then on the
+   other side. Each side is compared with its own average, which cancels the sampled player's edge, then the two are
+   combined. Small samples lean on average (30 games a side). */
+function peerModes(kind){const P=PEER&&PEER[kind];if(!P)return[];return Object.entries(P).filter(([k,M])=>M.n>=(kind==="ranked"?30:150)).sort((a,b)=>b[1].n-a[1].n).map(([k])=>k)}
+function peerRows(kind,md){const P=PEER&&PEER[kind];if(!P)return null;const lg=x=>Math.log(x/(1-x)),K=30,acc={};
+const ms=md==="ALL"?peerModes(kind):[md];let N=0;
+ms.forEach(mo=>{const M=P[mo];if(!M)return;N+=M.n;let A=[0,0],O=[0,0];for(const n in M.b){const v=M.b[n];A[0]+=v[0];A[1]+=v[1];O[0]+=v[2];O[1]+=v[3]}
+const pa=A[0]?A[1]/A[0]:.5,po=O[0]?O[1]/O[0]:.5;
+for(const n in M.b){const [ga,wa,go,wo]=M.b[n],za=lg((wa+K*pa)/(ga+K))-lg(pa),zo=lg((wo+K*po)/(go+K))-lg(po),g=ga+go;const r=acc[n]||(acc[n]={z:0,g:0});r.z+=(ga*za+go*zo);r.g+=g}});
+return{N,rows:Object.entries(acc).map(([n,r])=>{const z=r.g?r.z/r.g:0;return{n,pts:100*(1/(1+Math.exp(-z))-.5),g:r.g,pick:N?r.g/N:0,few:r.g<60,wr:true}})}}
+function renderMeta(){if(S.view!=="meta")return;const kd=S.metaK||"top";document.querySelectorAll("#metak button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===kd));if(kd!=="top")return renderPeerMeta(kd);const md=S.metaM||"ALL",f=S.metaF||"all";
 $("metam").innerHTML=METAM.map(([k,v])=>`<button data-v="${k}" aria-pressed="${md===k}">${v}</button>`).join("");
 document.querySelectorAll("#metaf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===f));
 const R=metaRows(md);if(!R){$("metabox").innerHTML='<p class="note">No data loaded yet.</p>';$("metanote").textContent="";return}
@@ -1577,7 +1588,24 @@ let h="";TIERS.forEach(([t],i)=>{const lo=cut[i],hi=i?cut[i-1]:1e9,L=ok.filter(r
 if(few.length)h+=`<p class="note" style="margin-top:12px"><b>Too few games to rank:</b></p><div style="display:flex;flex-wrap:wrap;gap:6px">${few.map(chip).join("")}</div>`;
 if(!ok.length&&!few.length)h='<p class="note">Nothing to show with this filter.</p>';
 $("metabox").innerHTML=h+`<p class="note" style="margin-top:10px">Blue outline: brawlers you own. Tap a brawler for its details.</p>`}
-$("metam").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(!v)return;S.metaM=v;save();renderMeta()});
+$("metam").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(!v)return;if((S.metaK||"top")==="top")S.metaM=v;else S["metaM_"+S.metaK]=v;save();renderMeta()});
+$("metak").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(!v)return;S.metaK=v;save();renderMeta()});
+function tierHtml(ok,few,chip){const sd=Math.sqrt(ok.reduce((s,r)=>s+r.pts*r.pts,0)/Math.max(1,ok.length))||3,cut=[1.4,.6,.15,-.35,-1,-1e9].map(x=>x*sd);let h="";
+TIERS.forEach(([t],i)=>{const lo=cut[i],hi=i?cut[i-1]:1e9,L=ok.filter(r=>r.pts>=lo&&r.pts<hi);if(L.length)h+=`<div class="tier" data-t="${t}"><b>${t}</b><div>${L.map(chip).join("")}</div></div>`});
+if(few.length)h+=`<p class="note" style="margin-top:12px"><b>Too few games to rank:</b></p><div style="display:flex;flex-wrap:wrap;gap:6px">${few.map(chip).join("")}</div>`;return h}
+function renderPeerMeta(kd){const kind=kd==="leg"?"ranked":"ladder",f=S.metaF||"all",ms=peerModes(kind),lab=m=>kind==="ranked"?(MODES[m]||m):modeName(m);
+let md=S["metaM_"+kd]||"ALL";if(md!=="ALL"&&!ms.includes(md))md="ALL";
+$("metam").innerHTML=[["ALL","General"],...ms.map(m=>[m,lab(m)])].map(([k,v])=>`<button data-v="${k}" aria-pressed="${md===k}">${esc(v)}</button>`).join("");
+document.querySelectorAll("#metaf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===f));
+const R=peerRows(kind,md),P=PEER||{},n=R?R.N:0;
+const prog=kind==="ranked"?`${n.toLocaleString()} Legendary Ranked games so far, from ${(P.pool_legend||0).toLocaleString()} Legendary players found`:`${n.toLocaleString()} ladder games so far`;
+$("metanote").innerHTML=kind==="ranked"?`Ranked games where the whole lobby is Legendary (at least 4 of the 6 players Legendary, nobody below Mythic III or above Masters I), from ordinary players found through your own lobbies, not pros. ${prog}. The sampled players won ${P.ranked_anchor!=null?Math.round(P.ranked_anchor*100)+"%":"about half"} of these games; that edge is taken out. Grows every 30 minutes.`:
+`Trophy-ladder games from ordinary players found through your own lobbies, at all trophy levels, not pros. ${prog}. The sampled players won ${P.ladder_anchor!=null?Math.round(P.ladder_anchor*100)+"%":"some extra"} of their games; that edge is taken out by comparing each side with its own average. Grows every 30 minutes.`;
+if(!R||!R.rows.length){$("metabox").innerHTML=`<p class="note">No games yet. The first collection run fills this in within about half an hour.</p>`;return}
+const known=new Set(names());const rows=R.rows.filter(r=>known.has(r.n)||!names().length).filter(r=>f==="all"||ent(r.n).o).sort((a,b)=>b.pts-a.pts);
+const chip=r=>`<button class="tch${ent(r.n).o?" mine":""}${r.few?" dim":""}" data-n="${esc(r.n)}"><b>${esc(r.n)}</b><span class="s">${(50+r.pts).toFixed(1)}% · ${r.g.toLocaleString()} games</span></button>`;
+const ok=rows.filter(r=>!r.few),few=rows.filter(r=>r.few);
+$("metabox").innerHTML=(tierHtml(ok,few,chip)||'<p class="note">Nothing to show with this filter.</p>')+`<p class="note" style="margin-top:10px">Win rate is with the sampled players' edge removed and small samples pulled toward 50%. Blue outline: brawlers you own.</p>`}
 $("metaf").addEventListener("click",e=>{const v=e.target.closest("button")?.dataset.v;if(!v)return;S.metaF=v;save();renderMeta()});
 $("metabox").addEventListener("click",e=>{const b=e.target.closest(".tch");if(!b)return;S.brwSel=b.dataset.n;S.view="brw";save();all();window.scrollTo({top:0})});
 $("brwq").addEventListener("input",e=>{S.brwq=e.target.value;renderBrw()});
@@ -1599,7 +1627,7 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var RK=null,LW=null,TR=null,TC=null,LMD=null,TMND=null;
+var RK=null,LW=null,TR=null,TC=null,LMD=null,TMND=null,PEER=null;
 function duRec(){const b=RK&&RK.du&&RK.du.b;if(!b)return"";const a=Object.entries(b).sort((x,y)=>y[1][0]-x[1][0]).slice(0,6);if(!a.length)return"";return` <br><b>Your Duels games:</b> ${a.map(([n,v])=>`${esc(n)} ${v[1]}–${v[0]-v[1]}`).join(", ")} <span class="s">(match results, shared by the three you brought)</span>`}
 const TEC=()=>LW&&LW.tec?LW.tec:.12;
 /* Results model: logistic fit on recent top-player Ranked games (retrained nightly, shipped only if it passes a held-out check).
@@ -1668,7 +1696,7 @@ if(D.rk&&Array.isArray(D.rk.snaps)){RK=D.rk;renderRk()}
 if(D.lw&&D.lw.b&&(!LW||LW.at!==D.lw.at)){LW=D.lw;LAC={};ch=true}
 if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
 if(D.tcurve&&D.tcurve.w){TC=D.tcurve;ch=true}
-if(D.lm&&D.lm.m){LMD=D.lm;ch=true}if(D.tmn)TMND=D.tmn;
+if(D.lm&&D.lm.m){LMD=D.lm;ch=true}if(D.tmn)TMND=D.tmn;if(D.peer)PEER=D.peer;
 if(D.hr&&D.hr.n&&D.hr.maps&&(!S.hr||String(D.hr.at||"")>String(S.hr.at||""))){S.hr=D.hr;ch=news=true}
 if(D.tr&&D.tr.maps&&(!S.tr||String(D.tr.at||"")>String(S.tr.at||""))){S.tr=D.tr;ch=news=true}
 if(D.pool&&["GG","BB","HE","BO","HZ","KO"].every(k=>Array.isArray(D.pool[k])&&D.pool[k].length===4)&&Object.keys(POOL).some(k=>D.pool[k].join()!==POOL[k].slice().sort().join()&&D.pool[k].slice().sort().join()!==POOL[k].slice().sort().join())){for(const k in D.pool)POOL[k]=D.pool[k].map(String);S.maps={};for(const k in POOL)S.maps[k]=POOL[k].slice();VPH=null;ch=true}

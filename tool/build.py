@@ -353,6 +353,55 @@ def main():
                 out["lw"] = LWd.get("check")
         except (OSError, ValueError, KeyError):
             pass
+        # Players like you (peer_collect.py): Ranked games where the lobby is Legendary, and trophy-ladder games, from
+        # ordinary players found through Wyatt's own lobbies. Per mode and brawler: [games, wins] on the sampled
+        # player's side and on the other side, so the page can average the two and cancel the sampled player's edge.
+        try:
+            since21 = (datetime.now(timezone.utc) - timedelta(days=21)).strftime("%Y%m%dT%H%M%S")
+            P = {"ranked": {}, "ladder": {}}
+            for kind, fn in (("ranked", "peer_ranked.json"), ("ladder", "peer_ladder.json")):
+                path = os.path.join(ROOT, fn)
+                if not os.path.exists(path):
+                    continue
+                aw = al = 0
+                for g in json.load(open(path, encoding="utf-8")).values():
+                    if g.get("t", "") < since21 or len(g.get("w", [])) != 3 or len(g.get("l", [])) != 3:
+                        continue
+                    if kind == "ranked":
+                        rk = [x for x in g.get("wt", []) + g.get("lt", []) if isinstance(x, int)]
+                        # a Legendary lobby: every rank known, at least 4 of 6 Legendary, nobody outside Mythic III-Masters I
+                        if len(rk) != 6 or sum(16 <= x <= 18 for x in rk) < 4 or min(rk) < 15 or max(rk) > 19:
+                            continue
+                        mo = MC.get(g.get("m"))
+                    else:
+                        mo = g.get("em") or g.get("m")
+                    if not mo:
+                        continue
+                    M = P[kind].setdefault(mo, {"n": 0, "b": {}, "maps": {}})
+                    M["n"] += 1
+                    M["maps"][g.get("map", "")] = M["maps"].get(g.get("map", ""), 0) + 1
+                    aw += 1 if g.get("aw") else 0
+                    al += 1 if g.get("al") else 0
+                    for side, won in ((g["w"], 1), (g["l"], 0)):
+                        anch = bool(g.get("aw") if won else g.get("al"))
+                        for x in side:
+                            v = M["b"].setdefault(m(x), [0, 0, 0, 0])
+                            v[0 if anch else 2] += 1
+                            v[1 if anch else 3] += won
+                P[kind + "_anchor"] = round(aw / (aw + al), 3) if aw + al else None
+            pool = os.path.join(ROOT, "peer_pool.json")
+            if os.path.exists(pool):
+                PP = json.load(open(pool, encoding="utf-8"))
+                P["pool"] = len(PP)
+                P["pool_legend"] = sum(1 for p in PP.values() if p.get("r") in (16, 17, 18))
+            for kind in ("ranked", "ladder"):
+                for M in P[kind].values():
+                    M["maps"] = dict(sorted(M["maps"].items(), key=lambda kv: -kv[1])[:8])
+            D["peer"] = P
+            out["peer"] = {k: sum(M["n"] for M in P[k].values()) for k in ("ranked", "ladder")} | {
+                "anchor_ranked": P.get("ranked_anchor"), "anchor_ladder": P.get("ladder_anchor"), "pool": P.get("pool")}
+        except (OSError, ValueError) as e:
+            out["peer_error"] = str(e)
         # Red-flag checks: catch suspicious numbers before they reach the page. Results go in the build log and
         # data.json ("checks"); the page shows a warning only for flags marked serious.
         try:

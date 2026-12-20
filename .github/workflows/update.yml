@@ -96,6 +96,10 @@ jobs:
             timeout 1500 python3 train_lw.py --out lw.json --ladder lm.json || echo "Training failed; keeping the previous model"
           fi
 
+      - name: Collect games from players like you (Legendary lobbies and ladder)
+        if: steps.key.outputs.ok == 'true'
+        run: timeout 420 python3 peer_collect.py --players 250 --workers 6 || echo "Peer collection failed; keeping what we had"
+
       - name: Build the data file
         id: build
         run: |
@@ -107,7 +111,7 @@ jobs:
         run: |
           if [ ! -s collected.json ] || [ ! -s brawl_meta.json ]; then echo "Nothing to save"; exit 0; fi
           mkdir -p /tmp/out
-          for f in collected.json collected_trophy.json; do [ -f "$f" ] && gzip -c "$f" > "/tmp/out/$f.gz"; done
+          for f in collected.json collected_trophy.json peer_ranked.json peer_ladder.json peer_pool.json; do [ -f "$f" ] && gzip -c "$f" > "/tmp/out/$f.gz"; done
           for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json boards.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
           cd /tmp/out
           git init -q -b state && git add -A

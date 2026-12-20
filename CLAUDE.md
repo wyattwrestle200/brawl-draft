@@ -11,6 +11,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 - API calls go through the RoyaleAPI proxy (`bsproxy.royaleapi.dev`) with the `BS_KEY` secret (key whitelisted for
   45.79.218.79). Never print, log or commit the key.
 - Collected data lives on the `state` branch (single commit, force-pushed each run). Not in `main`.
+- GitHub is the only home now. The old Claude artifact version is retired: don't update it (Wyatt, Dec 20).
 - The page is one big `tool/index.html`. Before pushing, syntax-check every `<script>` with `new Function(...)`.
 
 ## Lessons (mistakes already made once; check for them in any new feature)

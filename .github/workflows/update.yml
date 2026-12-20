@@ -117,6 +117,8 @@ jobs:
       - name: Put the site together
         run: |
           mkdir -p _site
+          # use the newest page, not the one checked out when this run started (a push during a run was being undone)
+          git fetch -q --depth 1 origin main && git checkout FETCH_HEAD -- tool/index.html tool/pwa || true
           cp tool/index.html _site/index.html
           cp tool/pwa/* _site/
           [ -f data.json ] && cp data.json _site/data.json

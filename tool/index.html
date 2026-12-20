@@ -317,6 +317,21 @@ i.spark{display:none}
 .pother{display:flex;gap:6px;grid-column:1/-1}
 #ppres .pcard{margin-top:10px}
 
+.prest{background:var(--paper);border:1px solid var(--line);border-radius:var(--R);padding:14px 16px;margin-top:12px}
+.prh{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin-bottom:8px}
+.prh h3{margin:0;font:700 16px/1.2 var(--disp)}
+.prt td{vertical-align:middle}.prt .s{color:var(--mut);font-size:12px}
+.prbar{height:3px;border-radius:2px;background:var(--line);margin-top:4px;width:80px;overflow:hidden}.prbar i{display:block;height:100%;background:var(--blu)}
+#prmore{margin-top:8px}
+.rtf{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.rtres{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}
+.rtbig{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.rtbig b{font:800 40px/1 var(--disp);font-variant-numeric:tabular-nums}.rtbig span{color:var(--mut);font-size:14px}
+.rtcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:10px}
+.rtcols h4{margin:0 0 6px;font:600 12px/1.2 Inter,sans-serif;color:var(--mut)}
+.rtcols ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px}
+.rtcols li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:5px}
+.rtcols li b{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media(max-width:760px){.rtf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rtf label:first-child{grid-column:1/-1}.rtcols{grid-template-columns:minmax(0,1fr)}}
 /* brawlers */
 .brwtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0 12px}
 .brwtools input{flex:1 1 200px;width:auto}
@@ -467,6 +482,8 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <p class="note" id="pushnote"></p>
 <div class="ppick"><h3>Tap the map you're playing</h3><p class="note">Works for any mode and map, live or not, with no sync needed.</p><div class="pmodes" id="pmodes"></div><div class="pmaps" id="pmaps"></div><div id="ppres"></div></div>
 <div id="pushbest"></div>
+<div id="pprest"></div>
+<div id="prate"></div>
 
 <div id="pushev" class="pev"></div>
 </div></section>
@@ -970,7 +987,7 @@ const pmb=(wmb+80*cen)/(gmb+80),p0=(wpb+40*pmb)/(gpb+40),banded=gpb+gmb>=30;
 const bu=(S.buf||{})[n]||{},bk=["g","s","h"].filter(k=>bu[k]).length,pen=(x.l<11?.015*(11-x.l):0)+(BUFT[n]==="S"?.008*(3-bk):BUFT[n]==="A"?.005*(3-bk):0);
 let yw=0,yg=0;if(!sd)(S.tg||[]).forEach(g=>{if(g.me===n&&g.map===mp&&g.r!=="D"){yg++;if(g.r==="W")yw++}});const p=yg?(yw+12*p0)/(yg+12):p0;
 const base=banded?`players at ${BN[bd]} trophies on ${n}: ${wpb+wmb}–${gpb+gmb-wpb-wmb} in ${modeName(md)}${gpb?`, ${wpb}–${gpb-wpb} here`:""}`:(gp?`map fit from ${gp} top-player games here, strength from ${src||"ladder"}`:gm?`${modeName(md)} fit, strength from ${src||"ladder"}`:src);
-return{p:p-pen,raw:p,pen,gp,wp,gm,sd,yw,yg,banded,bd,src:(yg?`you ${yw}–${yg-yw} here`+(base?" · "+base:""):base)||"no data yet"}}
+return{p:p-pen,raw:p,pen,fit,gp,wp,gm,sd,yw,yg,banded,bd,src:(yg?`you ${yw}–${yg-yw} here`+(base?" · "+base:""):base)||"no data yet"}}
 function pickModes(){const M={};const add=(mode,map,n)=>{if(!mode||!map)return;const k=mode.replace(/(2v2|3v3|5v5)$/i,"");const o=M[k]||(M[k]={});o[map]=Math.max(o[map]||0,n||0)};
 const T=S.tr&&S.tr.maps;if(T)for(const k in T){const X=T[k];add(X.mode,X.map,X.n)}
 const RM={GG:"gemGrab",BB:"brawlBall",HE:"heist",BO:"bounty",HZ:"hotZone",KO:"knockout"};if(S.hr)for(const m in S.hr.maps){const X=S.hr.maps[m];add(RM[X.md],m,X.n)}
@@ -985,15 +1002,75 @@ if(!S.pmap||!maps.includes(S.pmap)){$("ppres").innerHTML="";return}
 const own=names().filter(n=>ent(n).o&&ent(n).l>=9),e={mode:S.pm,map:S.pmap},r=own.map(n=>({n,...pushEst(n,e)})).sort((a,b)=>b.p-a.p).slice(0,8);
 const pct=x=>`${(x.p*100).toFixed(0)}%${x.sd?" top-half":" win"}`,isNew=!cur.maps.includes(S.pmap);
 $("ppres").innerHTML=`<div class="pcard">${mapSvg(S.pmap,MC[S.pm]||"")}<h3>${esc(modeName(S.pm))} · ${esc(S.pmap)}</h3><p class="note">${isNew?`No games recorded on this map yet, so this uses all ${esc(modeName(S.pm))} maps.`:"Your best brawlers here"}</p>${r.every(x=>x.src==="no data yet")?'<p class="note" style="grid-column:1/-1">No data for this map yet.</p>':`<ol>${r.map(x=>`<li><b>${esc(x.n)}</b> ${pct(x)} <span class="s">P${ent(x.n).l}${ent(x.n).tr?` · ${ent(x.n).tr} trophies`:""} · ${esc(x.src)}</span></li>`).join("")}</ol>`}</div>`}
+/* ---------- Trophies per game, prestige tracker, team rater ---------- */
+/* Trophy gain and loss at a given trophy level on a brawler: the median real change top players got at that level
+   (100-trophy bins, from their own battle logs; win streak bonuses included). Until enough of those games exist,
+   a fallback from your own recent changes: +10 a win; losses about -3 under 1000, -7 at 1000-1499, -9 at 1500+. */
+function tChange(t){t=t||0;let w=null,l=null,src="estimated";
+if(TC){const b=Math.min(TC.w.length-1,Math.floor(t/TC.bin));for(let d=0;d<4&&(w==null||l==null);d++)for(const k of [b-d,b+d]){if(k<0||k>=TC.w.length)continue;if(w==null&&TC.nw[k]>=30)w=TC.w[k];if(l==null&&TC.nl[k]>=30)l=TC.l[k]}if(w!=null&&l!=null)src="top players at this level"}
+if(w==null)w=10;if(l==null)l=t<1000?-3:t<1500?-7:-9;return{w,l,src}}
+const PRESTIGE=[1000,2000,3000];
+function tpg(n,ev){const r=pushEst(n,ev),t=ent(n).tr||0,c=tChange(t);return{...r,tw:c.w,tl:c.l,E:r.p*c.w+(1-r.p)*c.l,csrc:c.src}}
+function liveEvents(){const ev=(S.ev&&S.ev.list)||[],now=Date.now();return ev.map(e=>({...e,endT:apiTime(e.end)})).filter(e=>e.map&&e.mode&&!(e.endT<now))}
+function renderPrestige(){const box=$("pprest");if(!box)return;const L=liveEvents();if(!L.length){box.innerHTML="";return}
+const own=names().filter(n=>{const x=ent(n);return x.o&&(x.tr||0)>=700&&(x.tr||0)<PRESTIGE[PRESTIGE.length-1]});
+const grp=S.prT||(own.some(n=>(ent(n).tr||0)>=1000&&(ent(n).tr||0)<2000)?2000:1000);
+const rows=own.filter(n=>PRESTIGE.find(v=>v>(ent(n).tr||0))===grp).map(n=>{const t=ent(n).tr||0,tg=PRESTIGE.find(v=>v>t),best=L.map(e=>({e,...tpg(n,e)})).sort((a,b)=>b.E-a.E)[0];const go=tg-t;return{n,t,tg,go,best,games:best&&best.E>.3?Math.ceil(go/best.E):null}})
+.sort((a,b)=>(a.games??1e9)-(b.games??1e9)||a.go-b.go);
+const P=["","Prestige 1","Prestige 2","Prestige 3"];const show=S.prAll?rows:rows.slice(0,8);
+const cnt=v=>own.filter(n=>PRESTIGE.find(x=>x>(ent(n).tr||0))===v).length,cs=tChange(grp-500).src;
+box.innerHTML=`<div class="prest"><div class="prh"><h3>Prestige tracker</h3><span class="note">Fastest climbs first, at the best map in rotation right now. Trophy gains and losses: ${cs==="estimated"?"estimated from your recent games until enough top-player data is in":"real changes top players get at that trophy level"}.</span></div>
+<div class="seg" id="prseg" style="margin-bottom:8px">${PRESTIGE.map((v,i)=>`<button data-v="${v}" aria-pressed="${v===grp}">To Prestige ${i+1} <span class="note">${cnt(v)}</span></button>`).join("")}</div>
+${rows.length?"":`<p class="note">None of your brawlers are on the way to this prestige.</p>`}<div class="scroll"${rows.length?"":" hidden"}><table class="amt prt"><thead><tr><th>Brawler</th><th class="n">Trophies</th><th>Next</th><th class="n">To go</th><th>Best map now</th><th class="n">Per game</th><th class="n">Games</th></tr></thead><tbody>
+${show.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td class="n">${r.t.toLocaleString()}</td><td>${P[PRESTIGE.indexOf(r.tg)+1]}<div class="prbar"><i style="width:${Math.max(2,100*(1-r.go/1000)).toFixed(0)}%"></i></div></td><td class="n">${r.go}</td><td>${r.best?`${esc(r.best.e.map)} <span class="s">${esc(modeName(r.best.e.mode))}, ${(r.best.p*100).toFixed(0)}%</span>`:"–"}</td><td class="n ${r.best&&r.best.E>0?"pos":"neg"}">${r.best?(r.best.E>=0?"+":"")+r.best.E.toFixed(1):"–"}</td><td class="n">${r.games??"–"}</td></tr>`).join("")}
+</tbody></table></div>${rows.length>8?`<button class="btn" id="prmore">${S.prAll?"Show fewer":`Show all ${rows.length}`}</button>`:""}<p class="note" style="margin:8px 0 0">Games is a rough count at the expected win rate; win streaks make it faster, losing streaks slower.</p></div>`;
+const b=$("prmore");if(b)b.onclick=()=>{S.prAll=!S.prAll;save();renderPrestige()};
+document.querySelectorAll("#prseg button").forEach(x=>x.onclick=()=>{S.prT=+x.dataset.v;save();renderPrestige()})}
+
+/* Team rater: your three brawlers on a ladder map against the comps top players actually run there (the 30 most common,
+   weighted by how often they appear). Uses the draft model (strength, matchups, synergy, results model) plus each
+   brawler's ladder fit on this map. */
+const RMODE={gemGrab:"GG",brawlBall:"BB",heist:"HE",bounty:"BO",hotZone:"HZ",knockout:"KO"};
+function rateTeam(A,mode,map){const key=mode+"|"+map,X=S.tr&&S.tr.maps&&S.tr.maps[key],md=RMODE[mode];if(!md||!X||!X.cp)return null;
+const keep=[S.map,S.md];S.map=map;S.md=md;try{const ev={mode,map};const fit=n=>pushEst(n,ev).fit||0;
+const fA=A.reduce((s,n)=>s+fit(n),0)/3;let z=0,sum=0;const per=[];
+X.cp.forEach(([k,c])=>{const B=k.split("|");if(B.some(b=>!BB[b]))return;const fB=B.reduce((s,n)=>s+fit(n),0)/3;
+const p=Math.max(.03,Math.min(.97,sg(TEC()*(laTeam(A,B)-laTeam(B,A)))+Math.max(-.08,Math.min(.08,fA-fB))));per.push({B,c,p});z+=c;sum+=c*p});
+return z?{p:sum/z,per,n:z}:null}finally{S.map=keep[0];S.md=keep[1]}}
+function renderRate(){const box=$("prate");if(!box)return;const L=liveEvents().filter(e=>RMODE[e.mode]);const T=S.tr&&S.tr.maps;
+const opts=[];L.forEach(e=>opts.push([e.mode+"|"+e.map,`${e.map} (${modeName(e.mode)}, live)`]));if(T)Object.keys(T).filter(k=>T[k].cp&&!opts.some(o=>o[0]===k)).sort((a,b)=>a.split("|")[1].localeCompare(b.split("|")[1])).forEach(k=>opts.push([k,`${k.split("|")[1]} (${modeName(k.split("|")[0])})`]));
+const st=S.rate||(S.rate={t:["","",""],k:opts[0]?opts[0][0]:""});if(!opts.some(o=>o[0]===st.k)&&opts[0])st.k=opts[0][0];
+box.innerHTML=`<div class="prest"><div class="prh"><h3>Rate a team</h3><span class="note">For find-a-team or a club trio: your three brawlers on a ladder map, against the comps top players run there.</span></div>
+<div class="rtf"><label class="f">Map<select id="rtmap">${opts.map(([k,l])=>`<option value="${esc(k)}"${k===st.k?" selected":""}>${esc(l)}</option>`).join("")}</select></label>
+${[0,1,2].map(i=>`<label class="f">${i?"Teammate "+i:"You"}<input type="text" id="rt${i}" list="bl" value="${esc(st.t[i]||"")}" placeholder="Brawler" autocomplete="off"></label>`).join("")}
+<button class="btn go" id="rtgo">Rate team</button></div><div id="rtout"></div></div>`;
+$("rtmap").onchange=e=>{st.k=e.target.value;save()};[0,1,2].forEach(i=>{$("rt"+i).oninput=e=>{st.t[i]=e.target.value;save()}});
+$("rtgo").onclick=()=>runRate();if(st.done)runRate()}
+function canonName(s){s=String(s||"").trim().toLowerCase();return names().find(n=>n.toLowerCase()===s)||names().find(n=>n.toLowerCase().startsWith(s)&&s.length>=3)||null}
+function runRate(){const st=S.rate,out=$("rtout");const A=st.t.map(canonName);if(A.some(x=>!x)){out.innerHTML=`<p class="note">Enter three brawlers (names from the list).</p>`;return}
+if(new Set(A).size<3){out.innerHTML=`<p class="note">Pick three different brawlers.</p>`;return}
+const [mode,...rest]=st.k.split("|"),map=rest.join("|");const R=rateTeam(A,mode,map);if(!R){out.innerHTML=`<p class="note">Not enough top-player games on this map to rate a team yet.</p>`;return}
+st.done=1;save();
+const own=names().filter(n=>{const x=ent(n);return x.o&&x.l>=9});const sw=[];
+const strong=names().filter(n=>S.hr&&S.hr.all[n]).sort((x,y)=>pAll(y)-pAll(x)).slice(0,45);
+A.forEach((a,i)=>{const pool=i===0?own:strong;pool.forEach(n=>{if(A.includes(n))return;const B=A.slice();B[i]=n;const r=rateTeam(B,mode,map);if(r&&r.p>R.p+.01)sw.push({i,from:a,to:n,p:r.p})})});
+sw.sort((x,y)=>y.p-x.p);const top=[];const seen=new Set();sw.forEach(s=>{if(top.length<4&&!seen.has(s.i+"|"+s.to)){seen.add(s.i+"|"+s.to);top.push(s)}});
+const worst=[...R.per].sort((a,b)=>a.p-b.p).slice(0,3),common=R.per.slice(0,5);const pc=p=>(p*100).toFixed(0)+"%";
+out.innerHTML=`<div class="rtres"><div class="rtbig"><b>${pc(R.p)}</b><span>expected win rate against the field on ${esc(map)}</span></div>
+<div class="rtcols"><div><h4>Against the most common comps</h4><ul>${common.map(x=>`<li><span>${esc(x.B.join(", "))}</span> <b class="${x.p>=.5?"pos":"neg"}">${pc(x.p)}</b></li>`).join("")}</ul></div>
+<div><h4>Toughest comps</h4><ul>${worst.map(x=>`<li><span>${esc(x.B.join(", "))}</span> <b class="neg">${pc(x.p)}</b></li>`).join("")}</ul></div>
+<div><h4>Best single swaps</h4>${top.length?`<ul>${top.map(s=>`<li><span>${s.i?"Teammate "+s.i:"You"}: ${esc(s.from)} → <b>${esc(s.to)}</b></span> <b class="pos">${pc(s.p)}</b></li>`).join("")}</ul>`:`<p class="note">No swap adds a point or more. This team is about as good as it gets here.</p>`}</div></div>
+<p class="note" style="margin:8px 0 0">Based on ${R.n.toLocaleString()} top-player team appearances on this map. Your swaps only use brawlers you own at Power 9+; teammate swaps use the 45 strongest brawlers.</p></div>`}
 function renderPush(){if(S.view!=="push")return;renderPick();const ev=(S.ev&&S.ev.list)||[],now=Date.now(),own=names().filter(n=>ent(n).o&&ent(n).l>=9);
 const at=S.ev&&S.ev.at?new Date(S.ev.at):null;
 $("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${S.tr?`Brawler strength comes from Ranked, where trophies don't affect matchmaking; ${S.tr.games.toLocaleString()} ladder games add how each brawler fits each map${S.tr.banded?`, and ${S.tr.banded.toLocaleString()} games tagged with trophies compare you only with players at your trophy level on that brawler`:""}. `:""}Brawlers below Power 11 lose about 1.5 points per level.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
-if(!ev.length){$("pushbest").innerHTML="";$("pushev").innerHTML="";return}
+if(!ev.length){$("pushbest").innerHTML="";$("pushev").innerHTML="";$("pprest").innerHTML="";$("prate").innerHTML="";return}
+renderPrestige();renderRate();
 const live=ev.map(e=>({...e,endT:apiTime(e.end)})).filter(e=>e.map&&e.mode);const cur=live.filter(e=>!(e.endT<now));
-const rows=cur.map(e=>({e,r:own.map(n=>({n,...pushEst(n,e)})).sort((a,b)=>b.p-a.p)}));const nodata=r=>r.every(x=>x.src==="no data yet");
-const best=[];const seen=new Set();rows.filter(x=>!nodata(x.r)).flatMap(({e,r})=>r.slice(0,6).map(x=>({...x,e}))).sort((a,b)=>b.p-a.p).forEach(x=>{if(seen.has(x.n)||best.length>=8)return;seen.add(x.n);best.push(x)});
+const rows=cur.map(e=>({e,r:own.map(n=>({n,...tpg(n,e)})).sort((a,b)=>b.p-a.p)}));const nodata=r=>r.every(x=>x.src==="no data yet");
+const best=[];const seen=new Set();rows.filter(x=>!nodata(x.r)).flatMap(({e,r})=>r.slice(0,8).map(x=>({...x,e}))).sort((a,b)=>b.E-a.E).forEach(x=>{if(seen.has(x.n)||best.length>=8)return;seen.add(x.n);best.push(x)});
 const pct=x=>`${(x.p*100).toFixed(0)}%${x.sd?" top-half":" win"}`;
-$("pushbest").innerHTML=best.length?`<div class="pbest"><h3>Best pushes right now</h3><ol>${best.map(x=>`<li><b>${esc(x.n)}</b> on ${esc(modeName(x.e.mode))} · ${esc(x.e.map)} <span class="s">${pct(x)} expected${ent(x.n).tr?` · ${ent(x.n).tr} trophies`:""}</span></li>`).join("")}</ol></div>`:"";
+$("pushbest").innerHTML=best.length?`<div class="pbest"><h3>Best pushes right now</h3><p class="note" style="margin:0 0 6px">Ranked by trophies you can expect per game at your level on each brawler.</p><ol>${best.map(x=>`<li><b>${esc(x.n)}</b> on ${esc(x.e.map)} <span class="s">${esc(modeName(x.e.mode))}</span> <b class="${x.E>=0?"pos":"neg"}">${x.E>=0?"+":""}${x.E.toFixed(1)}/game</b> <span class="s">${pct(x)}${ent(x.n).tr?`, ${ent(x.n).tr.toLocaleString()} trophies`:""}</span></li>`).join("")}</ol></div>`:"";
 const gone=live.filter(e=>e.endT<now),nxt=cur.filter(e=>e.endT>now).sort((a,b)=>a.endT-b.endT)[0],hm=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
 $("pushev").innerHTML=(gone.length?`<p class="note pgone"><b>${gone.length} event${gone.length>1?"s":""} rotated out since this update:</b> ${gone.map(e=>`${esc(modeName(e.mode))}, ${esc(e.map)} (ended ${hm(e.endT)})`).join("; ")}. The next auto-update fills in what replaced ${gone.length>1?"them":"it"}; until then tap the map you're on in the picker above.</p>`:"")+(nxt?`<p class="note">Next change: ${esc(modeName(nxt.mode))}, ${esc(nxt.map)} leaves at ${hm(nxt.endT)}.</p>`:"")+cur.map(e=>{const R=rows.find(r=>r.e===e),old=e.endT<now;return`<div class="pcard${old?" old":""}">${mapSvg(e.map,MC[e.mode]||"")}<h3>${esc(modeName(e.mode))} · ${esc(e.map)}</h3><p class="note">${old?"Ended. Rerun brawl_sync.py for the new rotation.":left(e.endT-now)}</p>${R&&R.r.every(x=>x.src==="no data yet")?`<p class="note" style="grid-column:1/-1">No top-player data for ${esc(modeName(e.mode))} yet. The new collector run will add it.</p>`:R?`<ol>${R.r.slice(0,5).map(x=>`<li><b>${esc(x.n)}</b> ${pct(x)} <span class="s">P${ent(x.n).l}${ent(x.n).tr?` · ${ent(x.n).tr} trophies`:""} · ${esc(x.src)}</span></li>`).join("")}</ol>`:""}</div>`}).join("")}
 /* ---------- Voice ---------- */
@@ -1396,7 +1473,7 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var RK=null,LW=null,TR=null;
+var RK=null,LW=null,TR=null,TC=null;
 const TEC=()=>LW&&LW.tec?LW.tec:.12;
 /* Results model: logistic fit on recent top-player Ranked games (retrained nightly, shipped only if it passes a held-out check).
    H and S are halved because a team's total adds each pair from both sides. */
@@ -1463,6 +1540,7 @@ function applyData(D){let ch=false,news=false;if(!D||typeof D!=="object")return;
 if(D.rk&&Array.isArray(D.rk.snaps)){RK=D.rk;renderRk()}
 if(D.lw&&D.lw.b&&(!LW||LW.at!==D.lw.at)){LW=D.lw;LAC={};ch=true}
 if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
+if(D.tcurve&&D.tcurve.w){TC=D.tcurve;ch=true}
 if(D.hr&&D.hr.n&&D.hr.maps&&(!S.hr||String(D.hr.at||"")>String(S.hr.at||""))){S.hr=D.hr;ch=news=true}
 if(D.tr&&D.tr.maps&&(!S.tr||String(D.tr.at||"")>String(S.tr.at||""))){S.tr=D.tr;ch=news=true}
 if(D.pool&&["GG","BB","HE","BO","HZ","KO"].every(k=>Array.isArray(D.pool[k])&&D.pool[k].length===4)&&Object.keys(POOL).some(k=>D.pool[k].join()!==POOL[k].slice().sort().join()&&D.pool[k].slice().sort().join()!==POOL[k].slice().sort().join())){for(const k in D.pool)POOL[k]=D.pool[k].map(String);S.maps={};for(const k in POOL)S.maps[k]=POOL[k].slice();VPH=null;ch=true}

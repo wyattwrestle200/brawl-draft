@@ -192,7 +192,12 @@ def main():
                            "wp": [q.get("brawler", {}).get("power") for q in win],
                            "lp": [q.get("brawler", {}).get("power") for q in lose],
                            # which side the sampled top player was on (they win more than average, which biases stats)
-                           "aw": 1 if mine is win else 0, "al": 0 if mine is win else 1, "as": [tag]}
+                           "aw": 1 if mine is win else 0, "al": 0 if mine is win else 1, "as": [tag],
+                           # the sampled player's own trophy change and their trophies on that brawler before the game:
+                           # together they give the real gain/loss table at every trophy level
+                           "ch": bt.get("trophyChange"),
+                           "ct": next((q.get("brawler", {}).get("trophies") for q in mine if q.get("tag") == tag), None),
+                           "cw": 1 if mine is win else 0}
             tadded += 1
 
     def one(tag):

@@ -127,7 +127,7 @@ def track_ranked(ranked, battles):
     lseen = {g["time"] for g in lad}
     for b in battles:
         if (b.get("type") or "").lower() == "ranked" and b["time"] not in lseen and b.get("result") in ("victory", "defeat"):
-            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change")})
+            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change", "bt")})
     lad.sort(key=lambda g: g["time"])
     H["ladder"] = lad[-5000:]
     H["games"].sort(key=lambda g: g["time"])
@@ -199,6 +199,7 @@ def main():
             "allies": [p.get("brawler", {}).get("name", "") for p in mine if p is not me],
             "enemies": [p.get("brawler", {}).get("name", "") for p in theirs],
             "change": bt.get("trophyChange"),
+            "bt": me.get("brawler", {}).get("trophies"),
         })
 
     ranked = {k: player.get(k) for k in ("rankedSeasonId", "rankedRank", "rankedRankName", "rankedElo",

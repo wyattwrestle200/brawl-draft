@@ -112,6 +112,35 @@ def main():
             out["ladder_banded_games"] = nb
         except (OSError, ValueError) as e:
             out["banded_error"] = str(e)
+        # Trophy gain/loss by trophy level (from the sampled players' own changes) and the team comps
+        # people run on each 3v3 map, for the Push tab's trophies-per-game, prestige tracker and comp rater.
+        try:
+            since = (datetime.now(timezone.utc) - timedelta(days=21)).strftime("%Y%m%dT%H%M%S")
+            NB = 40   # 100-trophy bins up to 4000
+            cw = [[] for _ in range(NB)]
+            cl = [[] for _ in range(NB)]
+            comps = {}
+            team_modes = {"gemGrab", "brawlBall", "heist", "bounty", "hotZone", "knockout"}
+            for g in json.load(open(os.path.join(ROOT, "collected_trophy.json"), encoding="utf-8")).values():
+                if g.get("t", "") < since or g.get("sd"):
+                    continue
+                ch, ct = g.get("ch"), g.get("ct")
+                if isinstance(ch, int) and isinstance(ct, int) and ct >= 0:
+                    (cw if g.get("cw") else cl)[min(NB - 1, ct // 100)].append(ch)
+                if g.get("m") in team_modes and len(g.get("w", [])) == 3 and len(g.get("l", [])) == 3:
+                    c = comps.setdefault(g["m"] + "|" + g.get("map", ""), {})
+                    for side in (g["w"], g["l"]):
+                        k = "|".join(sorted(m(x) for x in side))
+                        c[k] = c.get(k, 0) + 1
+            med = lambda a: sorted(a)[len(a) // 2] if a else None
+            D["tcurve"] = {"bin": 100, "w": [med(a) for a in cw], "l": [med(a) for a in cl],
+                           "nw": [len(a) for a in cw], "nl": [len(a) for a in cl]}
+            for key, c in comps.items():
+                if key in tm and sum(c.values()) >= 100:
+                    tm[key]["cp"] = sorted(([k, v] for k, v in c.items()), key=lambda x: -x[1])[:30]
+            out["trophy_curve_games"] = sum(map(len, cw)) + sum(map(len, cl))
+        except (OSError, ValueError) as e:
+            out["curve_error"] = str(e)
         if not data_out:
             h = replace_const(h, "TR0", js(D["tr"]))
         out["changed"].append(f"ladder games {tr['games']}")

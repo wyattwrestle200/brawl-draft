@@ -1,0 +1,42 @@
+# Publishes page changes right away (on every push to main), using the newest saved data.
+# The 30-minute "Update data" run keeps refreshing the data on its own schedule.
+name: Publish page now
+
+on:
+  push:
+    branches: [main]
+    paths: ["tool/index.html", "tool/pwa/**", ".github/workflows/deploy-page.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-quick
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put the site together with the latest saved data
+        run: |
+          mkdir -p _site
+          cp tool/index.html _site/index.html
+          cp tool/pwa/* _site/
+          touch _site/.nojekyll
+          git fetch --depth 1 origin state && git show FETCH_HEAD:data.json > _site/data.json
+          ls -la _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

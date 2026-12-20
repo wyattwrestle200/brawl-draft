@@ -57,7 +57,10 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    players aren't chosen for winning. Stores `peer_ranked.json` (every player's rank: in a Ranked battle, brawler
    "trophies" is the rank 1-22), `peer_ladder.json`, `peer_pool.json`. `build.py` summarises them as `D.peer`; the
    Meta tab's "Ranked: Legendary" (lobbies with 4+ of 6 Legendary, none outside 15-19) and "Ladder" views use them,
-   comparing each side with its own average to cancel the sampled player's edge. If the rank values ever look like
+   comparing each side with its own average to cancel the sampled player's edge. Ladder also uses the last 7 days of
+   top players' anchor-tagged ladder games (`ladder_top`). In both, the sampled player's own pick is left out (their
+   edge is biggest on brawlers they push from low trophies; found via `ap`, or for top players the slot whose trophies
+   match `ct`). Before that fix Vince showed 64.8% in ladder Knockout. If the rank values ever look like
    trophies instead of 1-22, the Legendary filter breaks: check `pool_legend` in data.json.
 
 ## Guardrails

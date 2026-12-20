@@ -107,7 +107,9 @@ def main():
                     tr = lambda s: [q.get("brawler", {}).get("trophies") for q in s]
                     rec = {"m": bt.get("mode") or ev.get("mode", ""), "em": ev.get("mode", ""), "map": ev.get("map", ""),
                            "t": t, "w": nm(win), "l": nm(lose), "wt": tr(win), "lt": tr(lose),
-                           "as": [tag], "aw": 1 if mine is win else 0, "al": 0 if mine is win else 1}
+                           "as": [tag], "aw": 1 if mine is win else 0, "al": 0 if mine is win else 1,
+                           # where the sampled player sits in their team (their own pick is left out of win rates)
+                           "ap": next(i for i, q in enumerate(mine) if q.get("tag") == tag)}
                     if is_competitive(ty):
                         store = R
                         # in a Ranked battle, "trophies" is the player's rank: remember everyone's rank

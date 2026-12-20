@@ -1566,13 +1566,16 @@ const K=md==="ALL"?800:400;out.push({n,pts:sg(z)*g/(g+K),g,pick,few:g<(md==="ALL
 /* Players like you (peer_collect.py). Counts per brawler: [games, wins] on the sampled player's side, then on the
    other side. Each side is compared with its own average, which cancels the sampled player's edge, then the two are
    combined. Small samples lean on average (30 games a side). */
-function peerModes(kind){const P=PEER&&PEER[kind];if(!P)return[];return Object.entries(P).filter(([k,M])=>M.n>=(kind==="ranked"?30:150)).sort((a,b)=>b[1].n-a[1].n).map(([k])=>k)}
-function peerRows(kind,md){const P=PEER&&PEER[kind];if(!P)return null;const lg=x=>Math.log(x/(1-x)),K=30,acc={};
+/* Ladder also uses the last 7 days of top players' ladder games where we know their side (ladder_top). Each source
+   is compared with its own side averages, then they're combined by games. */
+const peerSrc=kind=>kind==="ladder"?["ladder","ladder_top"]:[kind];
+function peerModes(kind){const c={};peerSrc(kind).forEach(k=>{const P=PEER&&PEER[k];if(P)for(const m in P)c[m]=(c[m]||0)+P[m].n});return Object.entries(c).filter(([k,n])=>n>=(kind==="ranked"?30:150)).sort((a,b)=>b[1]-a[1]).map(([k])=>k)}
+function peerRows(kind,md){if(!PEER||!peerSrc(kind).some(k=>PEER[k]))return null;const lg=x=>Math.log(x/(1-x)),K=60,acc={};
 const ms=md==="ALL"?peerModes(kind):[md];let N=0;
-ms.forEach(mo=>{const M=P[mo];if(!M)return;N+=M.n;let A=[0,0],O=[0,0];for(const n in M.b){const v=M.b[n];A[0]+=v[0];A[1]+=v[1];O[0]+=v[2];O[1]+=v[3]}
+peerSrc(kind).forEach(src=>{const P=PEER[src];if(P)ms.forEach(mo=>{const M=P[mo];if(!M)return;N+=M.n;let A=[0,0],O=[0,0];for(const n in M.b){const v=M.b[n];A[0]+=v[0];A[1]+=v[1];O[0]+=v[2];O[1]+=v[3]}
 const pa=A[0]?A[1]/A[0]:.5,po=O[0]?O[1]/O[0]:.5;
-for(const n in M.b){const [ga,wa,go,wo]=M.b[n],za=lg((wa+K*pa)/(ga+K))-lg(pa),zo=lg((wo+K*po)/(go+K))-lg(po),g=ga+go;const r=acc[n]||(acc[n]={z:0,g:0});r.z+=(ga*za+go*zo);r.g+=g}});
-return{N,rows:Object.entries(acc).map(([n,r])=>{const z=r.g?r.z/r.g:0;return{n,pts:100*(1/(1+Math.exp(-z))-.5),g:r.g,pick:N?r.g/N:0,few:r.g<60,wr:true}})}}
+for(const n in M.b){const [ga,wa,go,wo]=M.b[n],za=lg((wa+K*pa)/(ga+K))-lg(pa),zo=lg((wo+K*po)/(go+K))-lg(po),g=ga+go;const r=acc[n]||(acc[n]={z:0,g:0});r.z+=(ga*za+go*zo);r.g+=g}})});
+return{N,rows:Object.entries(acc).map(([n,r])=>{const z=r.g?r.z/r.g:0;return{n,pts:100*(1/(1+Math.exp(-z))-.5),g:r.g,pick:N?r.g/N:0,few:r.g<100,wr:true}})}}
 function renderMeta(){if(S.view!=="meta")return;const kd=S.metaK||"top";document.querySelectorAll("#metak button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===kd));if(kd!=="top")return renderPeerMeta(kd);const md=S.metaM||"ALL",f=S.metaF||"all";
 $("metam").innerHTML=METAM.map(([k,v])=>`<button data-v="${k}" aria-pressed="${md===k}">${v}</button>`).join("");
 document.querySelectorAll("#metaf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===f));
@@ -1597,10 +1600,10 @@ function renderPeerMeta(kd){const kind=kd==="leg"?"ranked":"ladder",f=S.metaF||"
 let md=S["metaM_"+kd]||"ALL";if(md!=="ALL"&&!ms.includes(md))md="ALL";
 $("metam").innerHTML=[["ALL","General"],...ms.map(m=>[m,lab(m)])].map(([k,v])=>`<button data-v="${k}" aria-pressed="${md===k}">${esc(v)}</button>`).join("");
 document.querySelectorAll("#metaf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===f));
-const R=peerRows(kind,md),P=PEER||{},n=R?R.N:0;
-const prog=kind==="ranked"?`${n.toLocaleString()} Legendary Ranked games so far, from ${(P.pool_legend||0).toLocaleString()} Legendary players found`:`${n.toLocaleString()} ladder games so far`;
+const R=peerRows(kind,md),P=PEER||{},tot=k=>PEER&&PEER[k]?Object.values(PEER[k]).reduce((s,M)=>s+M.n,0):0,n=kind==="ranked"?tot("ranked"):tot("ladder")+tot("ladder_top");
+const prog=kind==="ranked"?`${n.toLocaleString()} Legendary Ranked games so far, from ${(P.pool_legend||0).toLocaleString()} Legendary players found`:`${n.toLocaleString()} ladder games (${tot("ladder_top").toLocaleString()} from top players over the last 7 days, ${tot("ladder").toLocaleString()} from players like you)`;
 $("metanote").innerHTML=kind==="ranked"?`Ranked games where the whole lobby is Legendary (at least 4 of the 6 players Legendary, nobody below Mythic III or above Masters I), from ordinary players found through your own lobbies, not pros. ${prog}. The sampled players won ${P.ranked_anchor!=null?Math.round(P.ranked_anchor*100)+"%":"about half"} of these games; that edge is taken out. Grows every 30 minutes.`:
-`Trophy-ladder games from ordinary players found through your own lobbies, at all trophy levels, not pros. ${prog}. The sampled players won ${P.ladder_anchor!=null?Math.round(P.ladder_anchor*100)+"%":"some extra"} of their games; that edge is taken out by comparing each side with its own average. Grows every 30 minutes.`;
+`Trophy-ladder win rates at all trophy levels. ${prog}. Top players win about 9 ladder games in 10 and the players like you ${P.ladder_anchor!=null?Math.round(P.ladder_anchor*100)+"%":"a bit over half"}; that edge is taken out by leaving out the sampled player's own pick and comparing each side of a game with that side's average. Some newer modes come back from the game under older names (Air Hockey games count as Brawl Ball), so mode-level ladder numbers include a few of those. Grows every 30 minutes.`;
 if(!R||!R.rows.length){$("metabox").innerHTML=`<p class="note">No games yet. The first collection run fills this in within about half an hour.</p>`;return}
 const known=new Set(names());const rows=R.rows.filter(r=>known.has(r.n)||!names().length).filter(r=>f==="all"||ent(r.n).o).sort((a,b)=>b.pts-a.pts);
 const chip=r=>`<button class="tch${ent(r.n).o?" mine":""}${r.few?" dim":""}" data-n="${esc(r.n)}"><b>${esc(r.n)}</b><span class="s">${(50+r.pts).toFixed(1)}% · ${r.g.toLocaleString()} games</span></button>`;

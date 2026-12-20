@@ -33,6 +33,7 @@ def main():
     D = {}
     SEEN = {}  # map -> modes seen in the last 3 hours of games
     TMN = Counter()
+    TOPLAD = {}
     h = open(PAGE, encoding="utf-8").read()
     raw = re.search(r'const RAW="([^"]*)"', h).group(1)
     low = {x.split("|")[0].lower(): x.split("|")[0] for x in raw.split(";")}
@@ -168,6 +169,7 @@ def main():
             comps = {}
             team_modes = {"gemGrab", "brawlBall", "heist", "bounty", "hotZone", "knockout"}
             recent = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y%m%dT%H%M%S")
+            week = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y%m%dT%H%M%S")
             for g in json.load(open(os.path.join(ROOT, "collected_trophy.json"), encoding="utf-8")).values():
                 if g.get("t", "") >= recent and g.get("map"):
                     SEEN.setdefault(g["map"], Counter())[g.get("m", "")] += 1
@@ -175,6 +177,27 @@ def main():
                     continue
                 if "aw" in g:
                     TMN[g.get("m", "")] += 1
+                    # top players' ladder games from the last 7 days where we know which side they were on: the Meta
+                    # tab's Ladder view compares each side with its own average, which cancels their ~90% win rate
+                    # Skip the top player's own brawler: their edge is biggest on brawlers they're pushing from low
+                    # trophies (lesson 4), so only their teammates and opponents are counted. Their slot is the one on
+                    # their side whose trophies match theirs ("ct"); games where that's unclear are left out.
+                    side_t = g.get("wt") if g.get("aw") else g.get("lt")
+                    slot = [i for i, x in enumerate(side_t or []) if x == g.get("ct")]
+                    if g.get("t", "") >= week and len(g.get("w", [])) == 3 and len(g.get("l", [])) == 3 \
+                            and g.get("aw", 0) + g.get("al", 0) == 1 and len(slot) == 1:
+                        mine_side = "w" if g.get("aw") else "l"
+                        M = TOPLAD.setdefault(g.get("m", ""), {"n": 0, "b": {}, "maps": {}})
+                        M["n"] += 1
+                        M["maps"][g.get("map", "")] = M["maps"].get(g.get("map", ""), 0) + 1
+                        for key, won in (("w", 1), ("l", 0)):
+                            anch = key == mine_side
+                            for i, x in enumerate(g[key]):
+                                if anch and i == slot[0]:
+                                    continue
+                                v = M["b"].setdefault(m(x), [0, 0, 0, 0])
+                                v[0 if anch else 2] += 1
+                                v[1 if anch else 3] += won
                 ch, ct = g.get("ch"), g.get("ct")
                 if isinstance(ch, int) and isinstance(ct, int) and ct >= 0:
                     (cw if g.get("cw") else cl)[min(NB - 1, ct // 100)].append(ch)
@@ -384,7 +407,9 @@ def main():
                     al += 1 if g.get("al") else 0
                     for side, won in ((g["w"], 1), (g["l"], 0)):
                         anch = bool(g.get("aw") if won else g.get("al"))
-                        for x in side:
+                        for i, x in enumerate(side):
+                            if anch and g.get("ap") == i and len(g.get("as", [])) == 1:
+                                continue  # the sampled player's own pick (see the top-player note above)
                             v = M["b"].setdefault(m(x), [0, 0, 0, 0])
                             v[0 if anch else 2] += 1
                             v[1 if anch else 3] += won
@@ -394,7 +419,8 @@ def main():
                 PP = json.load(open(pool, encoding="utf-8"))
                 P["pool"] = len(PP)
                 P["pool_legend"] = sum(1 for p in PP.values() if p.get("r") in (16, 17, 18))
-            for kind in ("ranked", "ladder"):
+            P["ladder_top"] = TOPLAD
+            for kind in ("ranked", "ladder", "ladder_top"):
                 for M in P[kind].values():
                     M["maps"] = dict(sorted(M["maps"].items(), key=lambda kv: -kv[1])[:8])
             D["peer"] = P

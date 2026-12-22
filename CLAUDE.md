@@ -73,6 +73,21 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    sampled player's side alone (0.687). The holdout now hides the side.
 17. **Test on the page, not just the model.** `laTeam(A,B)-laTeam(B,A)` in the real page is what Wyatt sees.
 
+18. **Draft score = results model + Wyatt's own record, nothing else** (Dec 22, tested part by part on 12,000 future
+   rounds: model alone 0.6794 log loss, the old mix of Worlds, third-party win rates, ban rates, class rules and pick
+   rates 0.6818). `modelPick`/`modelBan`; v/k is log-odds, `TEC` = 1/k. Calibrated: said 67%, 68% won. Opponents pick
+   mostly by popularity at that rank (`LW.leg` shares), matchups move them only 0.5 per log-odd.
+19. **Win streaks**: below 2000 trophies a win pays base + current streak on that brawler (max +10), a loss resets it,
+   playing another brawler doesn't. No streak bonus from 2000 up. `streak` comes live from the account.
+20. **Push autopilot** (`apPick`, `renderAP`): one target at a time. In simulation, sticking to one brawler on its best
+   live map reached the first Prestige 2 in ~138 games; rotating three took 314; chasing most trophies never got there.
+   Streak-chasing alone adds only ~4%. `gval` is the Gittins index. Taps update locally until the next sync.
+21. **Wyatt's edge** (`myEdge`): he wins ~64% on ladder where the model expects ~51%, but ~50% in Ranked. Push adds the
+   edge (replaying his games in order: said 72%, won 72%); ladder records count against his own ladder average.
+22. **Ranked is best of three and the battle log lists rounds.** Group them with `rkMatches` before counting wins, streaks
+   or Rank Score per win. Model percentages are per round; `bo3(p)` gives the match.
+23. **Test on a 390 px phone screen.** During a live draft the answer must be on the first screen; one ranking, not three.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in
@@ -84,4 +99,4 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 ## Backtest harness (not in the repo)
 Rebuild the page model from games before a date and score games after it: per-game features from `pickParts`
 groups, then logistic fit on the groups (current weights vs refit, drop-one checks). Dec 20 result: 56.5% of
-winners on 16k Season 52 games; calibration scale 0.091 (page uses `TEC` 0.084–0.09).
+winners on 16k Season 52 games; calibration scale 0.091. (Superseded Dec 22, lesson 18.)

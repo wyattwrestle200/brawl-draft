@@ -27,7 +27,7 @@ from store import legendary_lobby, load_store, save_json
 HERE = os.path.dirname(os.path.abspath(__file__))
 MC = {"gemGrab": "GG", "brawlBall": "BB", "heist": "HE", "bounty": "BO", "hotZone": "HZ", "knockout": "KO"}
 C = 0.08
-SCALE = {"B": 1.0, "M": 0.25, "D": 0.3, "H": 0.2, "S": 0.1,     # tuned on a time-split backtest
+SCALE = {"B": 1.0, "M": 0.15, "D": 0.2, "H": 0.25, "S": 0.05,     # tuned on a time-split backtest
          "A": 1.0, "K": float(os.environ.get("LW_K", "0.3")), "Q": float(os.environ.get("LW_Q", "0.2"))}   # team comp: class counts per mode / per map
 CLS = {}
 COMP = os.environ.get("LW_COMP", "0") == "1"   # off: did not improve held-out accuracy (Dec 19 test)
@@ -153,8 +153,19 @@ def main():
         key = "|".join(k[1:])
         W[k[0]][key] = round(w, 4)
     report["anchor_effect"] = W["A"].get("x")   # log-odds per sampled top player on a side
-    res = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "k": 3.2, "tec": 0.09,
-           "check": report, "b": W["B"], "m": W["M"], "d": W["D"], "h": W["H"], "s": W["S"], "ck": W["K"], "cq": W["Q"]}
+    # What people at Wyatt's rank pick on each map: the draft look-ahead uses it to guess the other five picks.
+    share = {}
+    for g in G:
+        if g["leg"]:
+            M_ = share.setdefault(g["map"], {"n": 0, "b": {}})
+            M_["n"] += 1
+            for x in g["w"] + g["l"]:
+                M_["b"][x] = M_["b"].get(x, 0) + 1
+    share = {mp: {"n": v["n"], "b": {x: c for x, c in v["b"].items() if c >= 5}} for mp, v in share.items() if v["n"] >= 800}
+    report["maps_with_legendary_picks"] = len(share)
+    res = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "k": 3.2, "tec": 0.3125,   # tec = 1/k: the page's score is this model plus your own record
+           
+           "check": report, "b": W["B"], "m": W["M"], "d": W["D"], "h": W["H"], "s": W["S"], "ck": W["K"], "cq": W["Q"], "leg": share}
     save_json(out, res)
     report["lw"] = "shipped"
     report["weights"] = {k: len(v) for k, v in W.items()}

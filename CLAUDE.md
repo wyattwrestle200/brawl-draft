@@ -88,6 +88,13 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    or Rank Score per win. Model percentages are per round; `bo3(p)` gives the match.
 23. **Test on a 390 px phone screen.** During a live draft the answer must be on the first screen; one ranking, not three.
 
+24. **Loss breakdown** (`realReport`, `renderReal`, Ranked tab): every real match is graded after the draft and each loss is tagged: better
+   pick was there, good draft but lost, or unsavable. Suggested picks must be Power 11, played by him, and 1.5%+ of Legendary
+   picks: on 13,599 rounds newer than the model (Dec 22) picks rarer than that won 47.5% when it said 48.8%, Charlie 50% when
+   it said 56%. Results by mode are left out on purpose: Heist looked bad in Ranked (3-6) but he is 10-4 there on ladder. No
+   tilt effect in his ladder games either (64% after a loss, 65% after a win).
+25. CSS classes clash too (`.whyl` already existed). Grep for a class name before adding it.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

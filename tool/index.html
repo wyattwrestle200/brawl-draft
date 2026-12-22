@@ -451,6 +451,13 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 .apt{margin:12px 0;font-size:15px;line-height:1.45}.apb{display:flex;gap:8px;margin-bottom:8px}.apb .go{flex:1;justify-content:center}.apb .lose{background:var(--paper);color:var(--ink);border-color:var(--line2)}
 .apo{font-size:14px;margin:12px 0}.apl{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:14px}.ap select{width:100%}.ph3{margin:26px 0 0;font:700 19px/1.2 var(--disp)}
 .road{list-style:none;padding:0;margin:8px 0 4px;display:grid;gap:4px;font-size:14px}.road li{display:flex;justify-content:space-between;gap:12px;padding:6px 10px;border-radius:var(--r);background:var(--panel)}.road .me{box-shadow:inset 0 0 0 1px var(--line2)}
+.lossb h3{margin:0 0 12px}.lossb h4{margin:16px 0 6px}.lossb .rgl{margin-top:10px}.lossb .rgl em{font-style:normal;color:var(--ink)}
+.lossl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.lossl li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:12px;align-items:start}
+.lossl li>b{font:700 30px/1 var(--disp);font-variant-numeric:tabular-nums;text-align:right}
+.lossl strong{display:block;font-size:15px}.lossl span{font-size:13px;color:var(--mut)}
+.lossl i{display:block;height:8px;border-radius:4px;background:var(--line2);margin:5px 0;min-width:4px}.lossl .pick i{background:var(--yel)}
+.losss{margin:14px 0 6px;max-width:65ch}
 .rgl{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}.rgl li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}.rgl small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}
 #lanes{margin-top:18px}.how{padding-left:18px;display:grid;gap:8px;font-size:15px}[hidden]{display:none!important}
 .vbar:not(.open){left:auto;width:auto;padding:6px;border-radius:16px}.vbar:not(.open) .vtxt{display:none}
@@ -529,8 +536,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <div class="vbar" id="vbar" hidden><button class="vmic" id="vmic" aria-pressed="false" aria-label="Voice input: tap to start or stop listening"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div class="vtxt"><b id="vst">Voice</b> <span id="vlog">Tap the mic (or press M) and say what happens: “they banned Brock and Mandy”, “enemy Piper”, “teammate Gray”, “I’m first pick”, or a map name.</span></div></div>
 <section class="band view-iq" id="vIQ"><div class="in">
 <h2>Brawl IQ</h2>
-<div id="iqreal"></div>
-<h3 class="ph3">Drafts you ran in the app</h3>
+<p class="note">Grades the drafts you run in the app. Your real matches are on the Ranked tab.</p>
 <div id="iqsum"></div>
 <button class="btn" id="iqclr" hidden style="margin-top:14px">Clear IQ history</button>
 </div></section>
@@ -1485,24 +1491,33 @@ function renderIQcard(){const g=grade(),box=$("iqcard");if(!g){box.innerHTML=S.m
 box.innerHTML=`<div class="iq"><div class="iqh"><div><span class="note">Brawl IQ for this draft</span><b class="iqn">${g.iq}</b><span class="iqg">${g.letter}</span></div><div class="wp"><span class="note">Projected win chance, each round</span><b>${g.wp}%</b></div></div>${g.P.map(p=>`<div class="iqr"><span>${p[0]}</span><div class="bar"><i style="width:${p[1]}%"></i></div><b>${p[1]}</b><p>${esc(p[2])}</p></div>`).join("")}${S.dec.top3&&S.dec.top3.length?`<p class="note" style="margin:10px 0 0">The helper's top 3 at your pick: ${S.dec.top3.map(x=>esc(x[0])+" ("+x[1]+")").join(", ")}.</p>`:""}</div>`;
 if(!S.dec.saved){S.dec.saved=Date.now();S.iq=(S.iq||[]).concat([{at:S.dec.saved,mock:!!S.mock,md:S.md,map:S.map,iq:g.iq,ov:Math.round(g.ov),letter:g.letter,pick:S.dec.pick,best:S.dec.best,wp:g.wp,parts:Object.fromEntries(g.P.map(p=>[p[0],p[1]])),res:null}]).slice(-200);save()}}
 const TIPQ={Pick:"Your picks are costing you the most. Before you lock in, read the top suggestion's reasons and ask what it beats that yours doesn't.",Ban:"Your bans are the weak spot. If the enemy picks first, ban the brawler they'd take; if you pick first, ban what counters your plan.","Lane matchup":"You're drafting into bad lanes. Look at which enemy you'll actually face and pick something that wins that trade.","Team fit":"Your team shapes are off. Fill the missing frontline or backline and pair a control brawler with an anti-tank."};
-/* Draft report on real Ranked games: the synced battle log has all six brawlers, so every game can be graded with
-   nothing typed. It knows the final board, not the pick order, so "best" is with hindsight. */
-let RRC=null;function realReport(){if(!(LWON()&&RK&&RK.games&&RK.games.length))return null;const s=RK.snaps&&RK.snaps.length?RK.snaps[RK.snaps.length-1].s:null,own=names().filter(n=>ent(n).o&&ent(n).l>=11),k=RK.games.length+"|"+LW.at+"|"+s+"|"+own.length;if(RRC&&RRC.k===k)return RRC.v;
-const low={};names().forEach(x=>low[x.toLowerCase()]=x);const f=x=>low[String(x||"").toLowerCase()],keep=[S.map,S.md],out=[];
+/* Loss breakdown on real Ranked matches: the synced battle log has all six brawlers, so every match can be graded with
+   nothing typed. It knows the final board, not bans or pick order, so a "better pick" is with hindsight. Better picks
+   only come from Power 11 brawlers he plays that are also common at his rank: picks under 1.5% there won less than the
+   model said on 13,599 unseen rounds (Charlie: said 56%, won 50%, Dec 22). */
+function legShare(){const c={};let n=0;for(const mp in (LW&&LW.leg)||{}){const X=LW.leg[mp];n+=X.n||0;for(const b in X.b||{})c[b]=(c[b]||0)+X.b[b]}return b=>n?(c[b]||0)/n:1}
+let RRC=null;function realReport(){if(!(LWON()&&RK&&RK.games&&RK.games.length))return null;const s=RK.snaps&&RK.snaps.length?RK.snaps[RK.snaps.length-1].s:null,p11=names().filter(n=>ent(n).o&&ent(n).l>=11),k=RK.games.length+"|"+((RK.lg||[]).length)+"|"+LW.at+"|"+s+"|"+p11.length;if(RRC&&RRC.k===k)return RRC.v;
+const low={};names().forEach(x=>low[x.toLowerCase()]=x);const f=x=>low[String(x||"").toLowerCase()],keep=[S.map,S.md],out=[],pl={},sh=legShare();
+RK.games.forEach(g=>{const n=f(g.me);if(n)pl[n]=(pl[n]||0)+1});(RK.lg||[]).forEach(g=>{const n=f(g[3]);if(n)pl[n]=(pl[n]||0)+1});
+const own=p11.filter(n=>sh(n)>=.015&&(ent(n).ht>=1000||(pl[n]||0)>=3));
 try{rkMatches(RK.games.filter(g=>s==null||g.s===s)).forEach(g=>{if(g.result==="open")return;const me=f(g.me),al=(g.allies||[]).map(f),en=(g.enemies||[]).map(f),md=MC[g.mode];if(!me||!md||al.length!==2||en.length!==3||al.concat(en).some(x=>!x))return;S.map=g.map;S.md=md;
-const bd=n=>sg(TEC()*(laTeam([n,...al],en)-laTeam(en,[n,...al]))),used=new Set([...al,...en]);const w=bd(me);let b=me,bw=w;own.forEach(n=>{if(used.has(n))return;const q=bd(n);if(q>bw){b=n;bw=q}});
-out.push({t:g.time,map:g.map,me,al,en,w:bo3(w),b,bw:bo3(bw),rw:g.w,rl:g.l,win:g.result==="victory"})})}finally{S.map=keep[0];S.md=keep[1]}
+const bd=n=>bo3(sg(TEC()*(laTeam([n,...al],en)-laTeam(en,[n,...al])))),used=new Set([me,...al,...en]),w=bd(me),alt={};let b=me,bw=w;own.forEach(n=>{if(used.has(n))return;const q=alt[n]=bd(n);if(q>bw){b=n;bw=q}});
+const win=g.result==="victory",why=win?"":w>=.5?"play":bw>=.5&&bw-w>=.08?"pick":"team";
+out.push({t:g.time,map:g.map,me,al,en,w,b,bw,alt,rw:g.w,rl:g.l,win,why})})}finally{S.map=keep[0];S.md=keep[1]}
 RRC={k,v:out};return out}
-function renderReal(){const box=$("iqreal");if(!box)return;const R=realReport();if(!R||R.length<5){box.innerHTML='<p class="note">Your real Ranked matches get graded here on their own once a few are synced.</p>';return}
-const av=f=>R.reduce((a,r)=>a+f(r),0)/R.length,W=R.filter(r=>r.win).length,gd=R.filter(r=>r.w>=.5),bad=R.filter(r=>r.w<.5),rec=L=>`${L.filter(r=>r.win).length}\u2013${L.filter(r=>!r.win).length}`,cost=av(r=>r.bw-r.w)*100,exp=av(r=>r.w);
-const by={};R.forEach(r=>{const o=by[r.me]||(by[r.me]={n:r.me,g:0,w:0,c:0});o.g++;o.w+=r.win;o.c+=(r.bw-r.w)*100});const B=Object.values(by).filter(o=>o.g>=2).sort((a,b)=>a.c/a.g-b.c/b.g);
-const gap=(W/R.length-exp)*100,se=100*Math.sqrt(.25/R.length);
-box.innerHTML=`<div class="prest"><div class="prh"><h3>Your real Ranked matches</h3><span class="note">All ${R.length} matches this season, graded from the game's own log. Win chances are for the whole best of three.</span></div>
-<div class="grrow"><div><b>${wpc(exp)}</b><span>average win chance after the draft</span></div><div><b>${wpc(W/R.length)}</b><span>you actually won</span></div><div><b>${cost.toFixed(1)}</b><span>points a match your pick left on the table, with hindsight</span></div></div>
-<p style="margin:10px 0;max-width:65ch">${Math.abs(gap)<1.3*se?"You win about what your drafts say you should, so better drafts are the clearest way up.":gap>0?`You win ${gap.toFixed(0)} points more than your drafts predict: your play is carrying your drafts.`:`You win ${Math.abs(gap).toFixed(0)} points less than your drafts predict, so the games are being lost after the draft.`} When the draft favoured you: <b>${rec(gd)}</b>. When it didn't: <b>${rec(bad)}</b>.</p>
-${B.length?`<div class="scroll"><table class="amt"><thead><tr><th>Your pick</th><th class="n">Matches</th><th class="n">W\u2013L</th><th class="n">Left on table</th></tr></thead><tbody>${B.map(o=>`<tr><td><b>${esc(o.n)}</b></td><td class="n">${o.g}</td><td class="n">${o.w}\u2013${o.g-o.w}</td><td class="n">${(o.c/o.g).toFixed(1)} pts</td></tr>`).join("")}</tbody></table></div>`:""}
-<h4 style="margin:14px 0 6px">Last 10 matches</h4><ul class="rgl">${R.slice(-10).reverse().map(r=>`<li><b class="${r.win?"pos":"neg"}">${r.win?"W":"L"}</b><span><b>${esc(r.me)}</b> on ${esc(r.map)}, ${r.rw}\u2013${r.rl}, ${wpc(r.w)} after the draft<small>vs ${r.en.map(esc).join(", ")}. ${r.b===r.me||r.bw-r.w<.01?"Best pick you had.":`${esc(r.b)} would have been ${wpc(r.bw)}.`}</small></span></li>`).join("")}</ul></div>`}
-function renderIQ(){if(S.view!=="iq")return;renderReal();const R=S.iq||[],box=$("iqsum");$("iqclr").hidden=!R.length;
+/* For each brawler he picks a lot: the one replacement that would have done best on average over those same matches. */
+function pickSwaps(R){const by={};R.forEach(r=>(by[r.me]=by[r.me]||[]).push(r));return Object.entries(by).filter(([,v])=>v.length>=3).map(([n,v])=>{const t={};v.forEach(r=>{for(const x in r.alt){const a=t[x]||(t[x]=[0,0]);a[0]++;a[1]+=r.alt[x]-r.w}});
+let b=null;for(const x in t)if(t[x][0]>=Math.max(3,v.length*.7)&&(!b||t[x][1]/t[x][0]>b.g))b={n:x,g:t[x][1]/t[x][0]};return{n,k:v.length,w:v.filter(r=>r.win).length,b:b&&b.g>=.03?b:null}}).sort((a,b)=>b.k-a.k||(b.b?b.b.g:0)-(a.b?a.b.g:0))}
+function renderReal(){const box=$("iqreal");if(!box)return;const R=realReport();if(!R||R.length<5){box.innerHTML='<div class="prest"><h3>Why you lose</h3><p class="note">Fills in on its own after five synced Ranked matches this season.</p></div>';return}
+const L=R.filter(r=>!r.win),c=k=>L.filter(r=>r.why===k).length,good=R.filter(r=>r.w>=.5),nl=good.reduce((a,r)=>a+1-r.w,0),sd=Math.sqrt(good.reduce((a,r)=>a+r.w*(1-r.w),0)),W=R.length-L.length,exp=R.reduce((a,r)=>a+r.w,0),play=c("play"),pick=c("pick"),SW=pickSwaps(R);
+const TAG={play:"Good draft, lost the game",pick:"Better pick was there",team:"Draft couldn't be saved"},SUB={play:"You were 50% or better after the draft.",pick:"You were behind, and a brawler you play would have put you ahead.",team:"You were behind, and none of your usual brawlers would have fixed it."};
+const say=!L.length?"No losses yet this season.":(play>nl+1.3*sd?`You lose more good drafts than you should (${play}, when about ${Math.round(nl)} is normal), so gameplay is the first thing to work on.`:`Losing ${play} good drafts is normal: about ${Math.round(nl)} is expected, so this doesn't point to your gameplay.`)+(pick?` ${pick===1?"The one to fix is the loss":`The ones to fix are the ${pick} losses`} where a better pick was there.`:"");
+box.innerHTML=`<div class="prest lossb"><h3>Why you lose</h3>${L.length?`<ul class="lossl">${["pick","play","team"].map(k=>`<li class="${k}"><b>${c(k)}</b><div><strong>${TAG[k]}</strong><i style="width:${c(k)/L.length*100}%"></i><span>${SUB[k]}</span></div></li>`).join("")}</ul>`:""}
+<p class="losss">${say}</p><p class="note">Drafts alone predicted about ${Math.round(exp)} wins from ${R.length} matches. You have ${W}.${R.length<60?" That's still a small sample, so expect these to move.":""}</p>
+${SW.length?`<h4>Picks you've used 3+ times</h4><div class="scroll"><table class="amt"><thead><tr><th>You picked</th><th>W\u2013L</th><th>Better on average</th></tr></thead><tbody>${SW.slice(0,8).map(o=>`<tr><td><b>${esc(o.n)}</b></td><td>${o.w}\u2013${o.k-o.w}</td><td>${o.b?`<b>${esc(o.b.n)}</b>, +${(o.b.g*100).toFixed(0)} points`:"Nothing clearly better"}</td></tr>`).join("")}</tbody></table></div>`:""}
+<details class="more"><summary>Every match this season</summary><ul class="rgl">${R.slice().reverse().map(r=>`<li><b class="${r.win?"pos":"neg"}">${r.win?"W":"L"}</b><span><b>${esc(r.me)}</b> on ${esc(r.map)}, ${r.rw}\u2013${r.rl}<small>${r.win?"":`<em>${TAG[r.why]}.</em> `}${wpc(r.w)} after the draft, vs ${r.en.map(esc).join(", ")}.${r.b!==r.me&&r.bw-r.w>=.03?` ${esc(r.b)} would have been ${wpc(r.bw)}.`:""}</small></span></li>`).join("")}</ul></details>
+<p class="note">Win chances are for the whole best of three. The battle log doesn't show bans or pick order, so a better pick may have been banned, or only look better in hindsight.</p></div>`}
+function renderIQ(){if(S.view!=="iq")return;const R=S.iq||[],box=$("iqsum");$("iqclr").hidden=!R.length;
 if(!R.length){box.innerHTML=`<p style="max-width:65ch">No graded drafts yet. Run a mock draft, or finish a live draft with your own pick on the board, and each one gets a Brawl IQ score out of about 150.</p>`;return}
 const last=R.slice(-10),avg=Math.round(last.reduce((a,r)=>a+r.iq,0)/last.length),best=Math.max(...R.map(r=>r.iq)),cats={};
 last.forEach(r=>{for(const k in r.parts){(cats[k]=cats[k]||[]).push(r.parts[k])}});const ca=Object.entries(cats).map(([k,v])=>[k,Math.round(v.reduce((a,x)=>a+x,0)/v.length)]),weak=ca.slice().sort((a,b)=>a[1]-b[1])[0];
@@ -1701,9 +1716,10 @@ ${pct!=null&&nx?`<div class="rkbar" role="progressbar" aria-valuenow="${Math.rou
 </div>
 <div class="rkcard"><b>The climb from Mythic</b><div class="rkladder">${[1,2,3,4,5,6,7,8,9,10].map(step).join("")}</div><div class="rkleg"><span style="grid-column:span 3">Mythic</span><span style="grid-column:span 3">Legendary</span><span style="grid-column:span 3">Masters</span><span>Pro</span></div>
 <div class="rkfig" id="rkfig"></div></div></div>
+<div id="iqreal"></div>
 <div class="rktwo"><div class="rkcard"><b>Your brawlers this season</b>${tbl(by(g=>g.me),"Brawler")}</div><div class="rkcard"><b>Maps this season</b>${tbl(by(g=>g.map),"Map")}</div></div>
 <p class="note" style="margin-top:12px">Updated ${esc(new Date(c.t).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}. Every sync of your account adds new Ranked matches here. The game only keeps your last 25 battles, so a sync after a long session keeps every game counted. Rank Score thresholds are the community table (Masters I from 8,250); your own rank and score come straight from your account.</p>`;
-drawRkFig()}
+renderReal();drawRkFig()}
 function drawRkFig(){const el=$("rkfig");if(!el)return;const R=rkSeries();if(!R)return;const ss=R.ss;
 if(ss.length<2){el.innerHTML=`<p class="note" style="margin:0;padding-top:90px;text-align:center">Your Rank Score line starts after your next synced Ranked games.</p>`;return}
 const W=el.clientWidth||600,H=el.clientHeight||240,ml=86,mr=12,mt=12,mb=26;const t0=Date.parse(ss[0].t),t1=Date.parse(ss[ss.length-1].t)||t0+1;

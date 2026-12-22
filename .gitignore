@@ -8,3 +8,11 @@ data.json
 data.json.new
 bs_key.txt
 _site/
+__pycache__/
+peer_*.json
+lw.json
+lm.json
+boards.json
+last_*.json
+*.tmp
+collect.log

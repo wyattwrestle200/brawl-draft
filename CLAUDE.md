@@ -6,11 +6,15 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 ## How it runs
 - `.github/workflows/update.yml` runs every 30 min and queues its own next run (GitHub's cron is unreliable).
   Steps: `brawl_sync.py` (his account, rank, rotation) → `brawl_collect.py` (top players' battle logs) →
-  nightly `train_lw.py` (07:00 UTC) → `tool/build.py --data data.json` → Pages deploy.
+  `train_lw.py` once a day → `peer_collect.py` (ordinary players) → `tool/build.py --data data.json` → Pages deploy.
+  Full collection (every ~6 h) and training go by time since the last one (`last_full.json`, `last_train.json`), not by
+  the clock: start times drift ~16 s a run and a clock window got skipped on Dec 21.
 - `.github/workflows/deploy-page.yml` republishes `tool/index.html` + `tool/pwa/*` within a minute of a push.
 - API calls go through the RoyaleAPI proxy (`bsproxy.royaleapi.dev`) with the `BS_KEY` secret (key whitelisted for
   45.79.218.79). Never print, log or commit the key.
 - Collected data lives on the `state` branch (single commit, force-pushed each run). Not in `main`.
+  GitHub refuses files over 100 MB, so `store.py` bounds them: hashed keys, retention, a per-day cap. Always write
+  data files with `store.save_json` (a run stopped mid-write used to be able to corrupt the only copy).
 - GitHub is the only home now. The old Claude artifact version is retired: don't update it (Wyatt, Dec 20).
 - The page is one big `tool/index.html`. Before pushing, syntax-check every `<script>` with `new Function(...)`.
 
@@ -20,20 +24,21 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    players use* versus *who their opponents use*. Raw ladder win rates are close to useless: Edgar showed 34% on
    ladder, Vince 72%. Anything built on collected games must remove this: the collector records `aw`/`al` (sampled
    players on the winning / losing side); `train_lw.py` fits it as a covariate; `build.py` corrects Ranked counts once
-   enough tagged games exist; the ladder model (`--ladder`, `lm.json`) fits it out of ladder map fits.
+   enough tagged games exist; the ladder model (`--ladder`, `lm.json`) fits it out of the Push numbers.
 2. **Showdown rows are only the sampled player's own placement** (all "anchors"), so top-half rates are inflated
    uniformly (~67%). Compare brawlers to that mean, never to 50%.
-3. **Streak bonuses.** Sampled players win long streaks, so medians of their trophy gains are inflated. Use the
-   most common value per trophy bin.
+3. **Streak bonuses.** A win pays a base (+10 under 2000) plus 1 per win in a row, up to +20. Sampled players win long
+   streaks, so medians are inflated, and even the most common value was +20 in one bin (doubled Best pushes at 500-599
+   until Dec 22). Use the smallest value with 5%+ of wins.
 4. **New brawlers at low trophies** face weak opponents on ladder. Don't take brawler strength from ladder.
 5. **Small samples.** Personal records are blended with 40 games of "average"; a ladder game counts 0.3 of a Ranked
    game. 1-2 should barely move anything; 12-57 should.
 6. **Test before shipping model changes** on held-out games split by time (newest games as the test set). Team
    comp features were tested and failed, so they're off. Old Worlds data hurt Season 52 predictions, so it's off.
-7. **Modes without a Ranked version** (Search & Destroy, Air Hockey, etc.) have no reliable numbers. Say so. The one
-   exception: once a mode has 3,000+ anchor-tagged ladder games, the ladder model's centred brawler×mode strength
-   (`lm.json` `b`, `mn`) is used at half strength (this is how Duels gets numbers). Duels trophy changes aren't measured,
-   so Duels is left out of per-game trophy maths (Best pushes, Prestige tracker).
+7. **A mode gets numbers only if brawlers improve predictions on players the model has never seen** (`lm.json` `ok`,
+   `gain`). A game count is not proof: Duels passed 3,000 games on Dec 21 while its numbers were worse than nothing.
+   Hold out whole players, never just newer games. Duels trophy changes aren't measured, so Duels is left out of
+   per-game trophy maths (Best pushes, Prestige tracker).
 8. **Rare picks look better than they are**: few games, mostly played by specialists in spots that suit them
    (Jacky 57-28 in Ranked Gem Grab from 85 games). Shrink small samples hard toward average.
 9. Check numbers that look too good (a 65% or 72% win rate is a red flag) against raw counts before trusting them.
@@ -45,25 +50,28 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    from 3v3 records.
 
 12. **The rotation feed can name the wrong mode** (Dec 20: it listed Tag Team where Duels was running). `build.py`
-   relabels an event as Duels when the last 3 hours of games on its map are Duels. Also, the battle log reuses old
-   mode names for newer modes (Air Hockey comes back as brawlBall, Present Plunder as trophyThieves, Brawl Arena as
-   siege, deathmatch as wipeout), so mode-level ladder counts carry some of those games. Map-level numbers don't.
+   relabels an event as Duels when the last 3 hours of games on its map are Duels. The battle log also reuses old mode
+   names for newer modes (Air Hockey = brawlBall, Deathmatch = wipeout, Brawl Arena = siege). `peer_ladder.json` stores
+   the event's real name (`em`), and the ladder model uses it for every map.
 
 13. **The Meta tab was removed (Wyatt, Dec 20).** Its findings, for reference: tier lists from the results model
    distort counter-picks (Piper looked F in Bounty; raw ~50%), so use actual win rates, shrunk hard; Bea really is 55%
    over ~4,000 top-player Ranked games (community rates her low). Also: it declared a second `renderMeta`, which
    silently replaced the Brawlers tab's "Meta movers". Check for name clashes before adding a function to the page.
 
-14. **Players like you** (`peer_collect.py`, every run): snowball sampling from Wyatt's own lobbies, so the sampled
-   players aren't chosen for winning. Stores `peer_ranked.json` (every player's rank: in a Ranked battle, brawler
-   "trophies" is the rank 1-22), `peer_ladder.json`, `peer_pool.json`. `build.py` summarises them as `D.peer` (still collected; nothing on the
-   page uses it since the Meta tab went). It held "Ranked: Legendary" (lobbies with 4+ of 6 Legendary, none outside
-   15-19) and "Ladder" views,
-   comparing each side with its own average to cancel the sampled player's edge. Ladder also uses the last 7 days of
-   top players' anchor-tagged ladder games (`ladder_top`). In both, the sampled player's own pick is left out (their
-   edge is biggest on brawlers they push from low trophies; found via `ap`, or for top players the slot whose trophies
-   match `ct`). Before that fix Vince showed 64.8% in ladder Knockout. If the rank values ever look like
-   trophies instead of 1-22, the Legendary filter breaks: check `pool_legend` in data.json.
+14. **Players like you** (`peer_collect.py`, every run): snowball sampling from Wyatt's own lobbies. Tested Dec 22:
+   - Results model trained on top players + Legendary lobbies: 57.3% of Legendary winners on unseen players (56.4%
+     before). On the page's full draft score that came to better percentages (log loss 0.6824 to 0.6809), not more
+     winners called. Raising the blend weight `k` gave nothing clear, so it stays 3.2.
+   - Ladder model (`ladder_model`) trained on both groups: three times the information of the old Push numbers in
+     ordinary lobbies (log-loss gain 0.030 vs 0.010), also in 1000+ lobbies and on Wyatt's own games. Ranked strength
+     adds nothing on top, so Push doesn't use it where the ladder model covers a mode.
+   - Vince really is 57-60% there, in 1000+ lobbies too. That is not the old low-trophy artifact (lesson 4).
+   - The sampled players still win 68% on ladder. Fit the side out, per group and trophy band.
+15. **Duels**: score only the opponent's three brawlers. The sampled player's own picks mostly identify the player.
+16. **Check a safety gate against a model that knows nothing.** The results-model gate (0.689) could be passed by the
+   sampled player's side alone (0.687). The holdout now hides the side.
+17. **Test on the page, not just the model.** `laTeam(A,B)-laTeam(B,A)` in the real page is what Wyatt sees.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

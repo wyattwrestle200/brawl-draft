@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """train_lw.py - nightly "results model" for the draft helper.
 
-Fits a regularized logistic regression on recent top-player Ranked games:
+Fits a regularized logistic regression on recent Ranked games, from top players and from Legendary lobbies
+(adding those took Legendary winners called from 56.4% to 57.3% on unseen players, Dec 22):
 brawler strength, brawler x map, brawler x mode, head-to-head matchups and
 teammate synergy. It is checked on the newest 15% of games (trained only on
-older ones) and written to lw.json only if it beats a coin flip by a clear
-margin there. The page blends it with its own model (weights fitted in a
+older ones), with the sampled player's side hidden, and written to lw.json only
+if the brawlers alone beat a coin flip by a clear margin there. The page blends it with its own model (weights fitted in a
 backtest: about 55.5% -> 55.9% of winners called on held-out games).
 
 Needs numpy, scipy and scikit-learn. Reads collected.json and tool/index.html.
 """
 import json
-import math
 import os
+import random
 import re
 import sys
 from datetime import datetime, timedelta, timezone
@@ -20,6 +21,8 @@ from datetime import datetime, timedelta, timezone
 import numpy as np
 import scipy.sparse as sp
 from sklearn.linear_model import LogisticRegression
+
+from store import legendary_lobby, load_store, save_json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MC = {"gemGrab": "GG", "brawlBall": "BB", "heist": "HE", "bounty": "BO", "hotZone": "HZ", "knockout": "KO"}
@@ -108,22 +111,34 @@ def main():
     CLS.update({x.split("|")[0]: x.split("|")[1] for x in raw.split(";")})
     nm = lambda n: low.get(n.lower(), n.title())
     since = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y%m%dT%H%M%S")
-    G = []
-    for g in json.load(open(os.path.join(HERE, "collected.json"), encoding="utf-8")).values():
-        if g.get("m") in MC and len(g.get("w", [])) == 3 and len(g.get("l", [])) == 3 and g.get("t", "") >= since:
-            G.append({"t": g["t"], "md": MC[g["m"]], "map": g["map"], "w": [nm(x) for x in g["w"]], "l": [nm(x) for x in g["l"]],
-                      "aw": g.get("aw"), "al": g.get("al")})
+    G, seen = [], set()
+    for fn in ("collected.json", "peer_ranked.json"):
+        for k, g in load_store(os.path.join(HERE, fn)).items():
+            if k in seen or g.get("m") not in MC or len(g.get("w", [])) != 3 or len(g.get("l", [])) != 3 or g.get("t", "") < since:
+                continue  # the same game can be in both files: count it once
+            if fn == "peer_ranked.json" and not legendary_lobby(g):
+                continue
+            seen.add(k)
+            G.append({"t": g["t"], "md": MC[g["m"]], "map": g.get("map") or "", "w": [nm(x) for x in g["w"]], "l": [nm(x) for x in g["l"]],
+                      "aw": g.get("aw"), "al": g.get("al"), "leg": fn == "peer_ranked.json"})
     G.sort(key=lambda g: g["t"])
     if len(G) < 5000:
         print(json.dumps({"lw": "skipped", "reason": f"only {len(G)} games"}))
         return
     cut = int(len(G) * 0.85)
     m, idx = fit(G[:cut])
-    Xv, yv = matrix(G[cut:], idx, False)
+    # Hide which side the sampled player was on: in a real draft nobody tells you, and knowing it alone scores
+    # 0.687, which used to be enough to pass this gate with no brawler knowledge at all.
+    Xv, yv = matrix([dict(g, aw=None) for g in G[cut:]], idx, False)
     p = m.predict_proba(Xv)[:, 1][0::2]
+    leg = np.array([g["leg"] for g in G[cut:]])
     ll = float(-np.mean(np.log(np.clip(p, 1e-9, 1))))
     acc = float((p > 0.5).mean())
-    report = {"games": len(G), "holdout": len(G) - cut, "holdout_logloss": round(ll, 5), "holdout_acc": round(acc, 4)}
+    report = {"games": len(G), "legendary_games": sum(g["leg"] for g in G), "holdout": len(G) - cut,
+              "holdout_logloss": round(ll, 5), "holdout_acc": round(acc, 4)}
+    for k, sel in (("acc_top", ~leg), ("acc_legendary", leg)):
+        if sel.sum() >= 500:
+            report[k] = round(float((p[sel] > 0.5).mean()), 4)
     if ll >= GATE:
         report["lw"] = "not shipped (did not beat the gate)"
         print(json.dumps(report))
@@ -140,59 +155,81 @@ def main():
     report["anchor_effect"] = W["A"].get("x")   # log-odds per sampled top player on a side
     res = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "k": 3.2, "tec": 0.09,
            "check": report, "b": W["B"], "m": W["M"], "d": W["D"], "h": W["H"], "s": W["S"], "ck": W["K"], "cq": W["Q"]}
-    with open(out, "w", encoding="utf-8") as f:
-        json.dump(res, f, separators=(",", ":"))
+    save_json(out, res)
     report["lw"] = "shipped"
     report["weights"] = {k: len(v) for k, v in W.items()}
     report["bytes"] = os.path.getsize(out)
     print(json.dumps(report))
 
 
-def ladder_model(out_path):
-    """Ladder map fit with the sampling bias taken out.
+MINGAIN = 0.003   # a mode gets numbers only if brawlers improve log loss by this much on unseen players
+MAXTOP = 400000   # newest top-player ladder games to train on (keeps the nightly run short)
 
-    Ladder games are found through top players, and on ladder (matched by brawler trophies, not skill) the top
-    player's side wins about 9 games in 10. Raw ladder win rates mostly measure which brawlers top players use
-    versus which ones their opponents use. This fits, per team: anchor count (the bias), brawler x mode and
-    brawler x map. The page uses only the brawler x map part, as each brawler's fit on that map."""
+
+def ladder_model(out_path):
+    """Trophy-ladder strength per brawler, mode and map, with the sampling bias taken out.
+
+    Games come from top players (who win about 7 ladder games in 10 here) and from ordinary players found through
+    Wyatt's lobbies (peer_ladder.json). Which side the sampled player was on is fitted as its own term, separately for
+    the two groups and per lobby trophy band. Both groups matter: on ordinary players' lobbies the old numbers (Ranked
+    strength plus a top-player map fit) gained 0.010 log loss over knowing nothing about brawlers, this gains 0.030, and
+    adding Ranked strength on top gains nothing (Dec 22).
+
+    Modes use the event's real name. The battle log reuses old names (Air Hockey comes back as brawlBall, Deathmatch as
+    wipeout), but peer_ladder.json has both, so each map's real mode is known.
+
+    A mode is listed in "ok" only if brawlers improve predictions on players the model has never seen."""
     page = open(os.path.join(HERE, "tool", "index.html"), encoding="utf-8").read()
     raw = re.search(r'const RAW="([^"]*)"', page).group(1)
     low = {x.split("|")[0].lower(): x.split("|")[0] for x in raw.split(";")}
     nm = lambda n: low.get(n.lower(), n.title())
     since = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y%m%dT%H%M%S")
-    G = []
-    for g in json.load(open(os.path.join(HERE, "collected_trophy.json"), encoding="utf-8")).values():
-        if g.get("sd") or g.get("aw") is None or g.get("t", "") < since:
-            continue
-        w, l = g.get("w", []), g.get("l", [])
-        if not w or len(w) != len(l):
-            continue
-        tt = [x for x in (g.get("wt") or []) + (g.get("lt") or []) if isinstance(x, int)]
-        band = 0 if not tt else min(3, int(sum(tt) / len(tt)) // 500)
-        G.append((g["t"], g["m"], g.get("map", ""), [nm(x) for x in w], [nm(x) for x in l], g["aw"] - g["al"], band))
-    G.sort()
-    rep = {"ladder_games": len(G)}
+    top, peer = (load_store(os.path.join(HERE, f)) for f in ("collected_trophy.json", "peer_ladder.json"))
+    em = {}
+    for g in peer.values():
+        if g.get("map") and g.get("em") and g.get("m") != "duels":
+            em.setdefault(g["map"], {}).setdefault(g["em"], 0)
+            em[g["map"]][g["em"]] += 1
+    em = {mp: max(c, key=c.get) for mp, c in em.items()}
+    G, DU, seen = [], [], set()
+    for src, S in (("t", top), ("p", peer)):
+        for k, g in S.items():
+            w, l = g.get("w", []), g.get("l", [])
+            if k in seen or g.get("sd") or g.get("aw") is None or g.get("t", "") < since or not w or len(w) != len(l):
+                continue
+            seen.add(k)
+            f = lambda T: [x for x in T or [] if isinstance(x, int)]
+            wt, lt = f(g.get("wt")), f(g.get("lt"))
+            band = min(3, int(sum(wt + lt) / len(wt + lt)) // 500) if wt + lt else 0
+            a, who = g["aw"] - g["al"], (g.get("as") or [""])[0]
+            W, L = [nm(x) for x in w], [nm(x) for x in l]
+            if g["m"] == "duels":
+                if abs(a) == 1 and wt and lt:
+                    DU.append((W, L, a, (sum(wt) / len(wt) - sum(lt) / len(lt)) / 100, who))
+                continue
+            mp = g.get("map") or ""
+            G.append((g["t"], em.get(mp, g["m"]), mp, W, L, a, band, src, who))
+    G.sort(key=lambda g: g[0])
+    tops = [g for g in G if g[7] == "t"][-MAXTOP:]
+    G = tops + [g for g in G if g[7] == "p"]
+    rep = {"ladder_games": len(G), "from_ordinary_players": len(G) - len(tops), "duels_games": len(DU)}
     if len(G) < 8000:
         rep["ladder_model"] = "waiting for more games tagged with the sampled player's side"
         return rep
 
-    def fe(g, flip):
-        t, mo, mp, W, L, a, band = g
-        A, B = (L, W) if flip else (W, L)
-        # the top player's edge is bigger in low-trophy lobbies (they bring a new or barely played brawler and face
-        # weak opponents), so it gets its own size per lobby trophy band
-        f = {("A",): -a if flip else a, ("AT", str(band)): -a if flip else a}
-        for s, T in ((1, A), (-1, B)):
-            for n in T:
-                f[("LB", n, mo)] = f.get(("LB", n, mo), 0) + s
-                f[("LM", n, mo + "|" + mp)] = f.get(("LM", n, mo + "|" + mp), 0) + s * 0.5
-        return f
-
-    def mat(games, idx, grow):
+    def mat(games, idx, grow, brawlers=True):
         rows, cols, vals, y = [], [], [], []
-        for r, g in enumerate(games):
-            flip = r % 2 == 1
-            for k, v in fe(g, flip).items():
+        for r, (t, mo, mp, W, L, a, band, src, who) in enumerate(games):
+            flip = r % 2 == 1   # half the rows are seen from the losing side
+            A, B = (L, W) if flip else (W, L)
+            s0 = -a if flip else a
+            f = {("A", src): s0, ("AT", src, band): s0}
+            if brawlers:
+                for s, T in ((1, A), (-1, B)):
+                    for n in T:
+                        f[("LB", n, mo)] = f.get(("LB", n, mo), 0) + s
+                        f[("LM", n, mo, mp)] = f.get(("LM", n, mo, mp), 0) + s * 0.5
+            for k, v in f.items():
                 if k not in idx:
                     if not grow:
                         continue
@@ -203,53 +240,101 @@ def ladder_model(out_path):
             y.append(0 if flip else 1)
         return sp.csr_matrix((vals, (rows, cols)), shape=(len(games), len(idx))), np.array(y)
 
-    cut = int(len(G) * 0.85)
-
-    def fit_eval(use_brawlers):
+    def fit(games, brawlers=True):
         idx = {}
-        tr = G[:cut] if use_brawlers else [(t, mo, mp, [], [], a, b) for t, mo, mp, W, L, a, b in G[:cut]]
-        te = G[cut:] if use_brawlers else [(t, mo, mp, [], [], a, b) for t, mo, mp, W, L, a, b in G[cut:]]
-        X, y = mat(tr, idx, True)
-        m = LogisticRegression(C=0.05, fit_intercept=True, max_iter=3000).fit(X, y)
-        Xv, yv = mat(te, idx, False)
-        p = m.predict_proba(Xv)[:, 1]
-        return float(-np.mean(yv * np.log(np.clip(p, 1e-9, 1)) + (1 - yv) * np.log(np.clip(1 - p, 1e-9, 1))))
+        X, y = mat(games, idx, True, brawlers)
+        return LogisticRegression(C=0.05, fit_intercept=True, max_iter=3000).fit(X, y), idx
 
-    ll0, ll1 = fit_eval(False), fit_eval(True)
-    rep.update({"ladder_ll_anchor_only": round(ll0, 5), "ladder_ll_with_brawlers": round(ll1, 5)})
-    if ll1 > ll0 - 0.001:
-        rep["ladder_model"] = "not shipped (brawlers added nothing beyond the sampling bias)"
-        return rep
-    idx = {}
-    X, y = mat(G, idx, True)
-    m = LogisticRegression(C=0.05, fit_intercept=True, max_iter=3000).fit(X, y)
-    LM, A, LB = {}, None, {}
-    for k, i in idx.items():
-        w = float(m.coef_[0][i])
-        if k[0] == "LM" and abs(w * 0.5) >= 0.01:
-            LM[k[1] + "|" + k[2]] = round(w * 0.5, 4)
-        elif k[0] == "LB":
-            LB[(k[1], k[2])] = w
-        elif k[0] == "A":
-            A = w
-    # Brawler strength per mode (log-odds), centred on the average pick in that mode. Used only for modes with no
-    # Ranked version (Duels and the like), where nothing else measures strength.
+    def loss(p, y):
+        p = np.clip(p, 1e-9, 1 - 1e-9)
+        return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+    # Test on whole players held out, not on newer games from the same players: a model can learn a player's habits
+    # and look good on their next games while knowing nothing about brawlers (that is how Duels fooled the old check).
+    who = sorted({g[8] for g in G})
+    random.Random(7).shuffle(who)
+    fold = {p: i % 3 for i, p in enumerate(who)}
+    gains, modes, tot = [], [], [0.0, 0.0]
+    for k in range(3):   # every game is tested once, by a model that never saw its player
+        tr, te = [g for g in G if fold[g[8]] != k], [g for g in G if fold[g[8]] == k]
+        L = []
+        for b in (False, True):
+            m, idx = fit(tr, b)
+            X, y = mat(te, idx, False, b)
+            L.append(loss(m.predict_proba(X)[:, 1], y))
+            tot[b] += float(L[-1].sum())
+        gains.append(L[0] - L[1])
+        modes += [g[1] for g in te]
+    gains, modes = np.concatenate(gains), np.array(modes)
+    rep["ladder_ll"] = [round(t / len(G), 5) for t in tot]
+    gain = {mo: (round(float(gains[modes == mo].mean()), 4), int((modes == mo).sum())) for mo in sorted(set(modes))}
+    ok = [mo for mo, (g, n) in gain.items() if n >= 800 and g >= MINGAIN]
+    m, idx = fit(G)
+    w = {k: float(m.coef_[0][i]) for k, i in idx.items()}
     use, mn = {}, {}
-    for t, mo, mp, W, L, a, b in G:
-        mn[mo] = mn.get(mo, 0) + 1
-        for x in W + L:
-            use[(x, mo)] = use.get((x, mo), 0) + 1
-    mean = {}
-    for (x, mo), w in LB.items():
-        c = use.get((x, mo), 0)
-        s0, n0 = mean.get(mo, (0.0, 0))
-        mean[mo] = (s0 + w * c, n0 + c)
-    LBc = {x + "|" + mo: round(w - mean[mo][0] / max(1, mean[mo][1]), 4) for (x, mo), w in LB.items()
-           if use.get((x, mo), 0) >= 30}
-    with open(out_path, "w", encoding="utf-8") as f:
-        json.dump({"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "anchor": A, "m": LM,
-                   "b": LBc, "mn": mn}, f, separators=(",", ":"))
-    rep.update({"ladder_model": "shipped", "anchor_logodds": round(A or 0, 3), "map_fits": len(LM)})
+    for g in G:
+        mn[g[1]] = mn.get(g[1], 0) + 1
+        for x in g[3] + g[4]:
+            use[(x, g[1])] = use.get((x, g[1]), 0) + 1
+
+    def centred(W, cnt):
+        """Log-odds against the average pick, so 0 means 50%."""
+        n = sum(cnt[x] for x in W) or 1
+        mean = sum(W[x] * cnt[x] for x in W) / n
+        return {x: W[x] - mean for x in W}
+    B = {}
+    for mo in ok:
+        cnt = {x: c for (x, y), c in use.items() if y == mo}
+        for x, v in centred({x: w.get(("LB", x, mo), 0.0) for x in cnt}, cnt).items():
+            if cnt[x] >= 30:
+                B[x + "|" + mo] = round(v, 4)
+    M = {f"{k[1]}|{k[2]}|{k[3]}": round(v * 0.5, 4) for k, v in w.items() if k[0] == "LM" and k[2] in ok and abs(v * 0.5) >= 0.01}
+
+    # Duels: one player a side, so the sampled player's own three picks say more about the player than the brawlers.
+    # Only the opponent's three are scored.
+    if len(DU) >= 3000:
+        br = {b: i for i, b in enumerate(sorted({x for W, Lo, *_ in DU for x in W + Lo}))}
+
+        def dmat(R, brawlers):
+            X = np.zeros((len(R), 3 + len(br)))
+            for r, (W, Lo, a, gap, who_) in enumerate(R):
+                gap = max(-10.0, min(10.0, gap * a))   # sampled player's trophies minus the opponent's
+                X[r, 0], X[r, 1], X[r, 2] = 1, gap, abs(gap)
+                if brawlers:
+                    for x in (Lo if a > 0 else W):
+                        X[r, 3 + br[x]] -= 1
+            return X
+        y = np.array([1 if r[2] > 0 else 0 for r in DU])
+        ppl = sorted({r[4] for r in DU})
+        g_ = []
+        for k in range(5):
+            h = set(random.Random(k).sample(ppl, len(ppl) // 5))
+            t_ = np.array([r[4] in h for r in DU])
+            ll = []
+            for b in (False, True):
+                X = dmat(DU, b)
+                d = LogisticRegression(C=0.05, fit_intercept=False, max_iter=3000).fit(X[~t_], y[~t_])
+                ll.append(loss(d.predict_proba(X[t_])[:, 1], y[t_]).mean())
+            g_.append(ll[0] - ll[1])
+        gain["duels"] = (round(float(np.mean(g_)), 4), len(DU))
+        mn["duels"] = len(DU)
+        if min(g_) > 0 and np.mean(g_) >= MINGAIN:
+            d = LogisticRegression(C=0.05, fit_intercept=False, max_iter=3000).fit(dmat(DU, True), y)
+            cnt = {b: 0 for b in br}
+            for W, Lo, a, *_ in DU:
+                for x in (Lo if a > 0 else W):
+                    cnt[x] += 1
+            for x, v in centred({b: float(d.coef_[0][3 + i]) for b, i in br.items()}, cnt).items():
+                if cnt[x] >= 60:
+                    B[x + "|duels"] = round(v, 4)
+            ok.append("duels")
+    rep["gain_by_mode"] = gain
+    if not ok or rep["ladder_ll"][1] > rep["ladder_ll"][0] - 0.001:
+        rep["ladder_model"] = "not shipped (brawlers added nothing on unseen players)"
+        return rep
+    save_json(out_path, {"v": 2, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G) + len(DU),
+                         "ok": ok, "gain": gain, "m": M, "b": B, "mn": mn, "em": em})
+    rep.update({"ladder_model": "shipped", "ok": ok, "strengths": len(B), "map_fits": len(M)})
     return rep
 
 

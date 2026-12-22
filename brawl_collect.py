@@ -31,6 +31,8 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 
+from store import gid, load_store, prune, save_json
+
 API = os.environ.get("BS_API_BASE", "https://api.brawlstars.com/v1").rstrip("/")
 HERE = os.path.dirname(os.path.abspath(__file__))
 STORE = os.path.join(HERE, "collected.json")
@@ -113,16 +115,9 @@ def main():
     a = ap.parse_args()
     key = load_key()
 
-    store = {}
-    if os.path.exists(STORE):
-        with open(STORE, encoding="utf-8") as f:
-            store = json.load(f)
+    store = load_store(STORE)
     before = len(store)
-    tstore = {}
-    if os.path.exists(TSTORE):
-        with open(TSTORE, encoding="utf-8") as f:
-            tstore = json.load(f)
-    tbefore = len(tstore)
+    tstore = load_store(TSTORE)
 
     boards = ["global"] + ([] if a.quick else [c.strip().upper() for c in a.countries.split(",") if c.strip()])
     print(f"Reading {len(boards)} leaderboard(s)...")
@@ -142,8 +137,7 @@ def main():
     except (OSError, ValueError):
         B = {}
     B.update({t: b for t, b in tags.items() if b != "global"})
-    with open(bpath, "w", encoding="utf-8") as f:
-        json.dump(B, f, separators=(",", ":"))
+    save_json(bpath, B)
     if a.boards_only:
         print(f"Saved boards for {len(B)} players")
         return
@@ -170,7 +164,7 @@ def main():
                         me = q
             if not me:
                 return
-            bid = "sd|" + it.get("battleTime", "") + "|" + tag
+            bid = gid("sd|" + it.get("battleTime", "") + "|" + tag)
             if bid in tstore:
                 return
             with lock:
@@ -188,7 +182,7 @@ def main():
         if not teams or len(teams) != 2 or bt.get("result") not in ("victory", "defeat"):
             return
         ptags = sorted(q.get("tag", "") for t in teams for q in t)
-        bid = it.get("battleTime", "") + "|" + ",".join(ptags)
+        bid = gid(it.get("battleTime", "") + "|" + ",".join(ptags))
         mine = next((t for t in teams if any(q.get("tag") == tag for q in t)), None)
         if mine is None:
             return
@@ -208,8 +202,6 @@ def main():
                            # each player's trophies on the brawler they used: lets the helper compare like with like
                            "wt": [q.get("brawler", {}).get("trophies") for q in win],
                            "lt": [q.get("brawler", {}).get("trophies") for q in lose],
-                           "wp": [q.get("brawler", {}).get("power") for q in win],
-                           "lp": [q.get("brawler", {}).get("power") for q in lose],
                            # which side the sampled top player was on (they win more than average, which biases stats)
                            "aw": 1 if mine is win else 0, "al": 0 if mine is win else 1, "as": [tag],
                            # the sampled player's own trophy change and their trophies on that brawler before the game:
@@ -249,7 +241,7 @@ def main():
                     if not is_competitive(bt.get("type")) or bt.get("result") not in ("victory", "defeat"):
                         continue
                     ptags = sorted(q.get("tag", "") for t in teams for q in t)
-                    bid = it.get("battleTime", "") + "|" + ",".join(ptags)
+                    bid = gid(it.get("battleTime", "") + "|" + ",".join(ptags))
                     mine = next((t for t in teams if any(q.get("tag") == tag for q in t)), None)
                     if mine is None:
                         continue
@@ -277,13 +269,14 @@ def main():
     except KeyboardInterrupt:
         print("\nStopped early. Saving what was collected...")
 
-    keep = datetime.now(timezone.utc) - timedelta(days=int(os.environ.get("BS_KEEP_DAYS", "40")))
-    store = {k: g for k, g in store.items() if (parse_time(g.get("t", "")) or keep) >= keep}
-    tstore = {k: g for k, g in tstore.items() if (parse_time(g.get("t", "")) or keep) >= keep}
-    with open(STORE, "w", encoding="utf-8") as f:
-        json.dump(store, f)
-    with open(TSTORE, "w", encoding="utf-8") as f:
-        json.dump(tstore, f)
+    store = prune(store, int(os.environ.get("BS_KEEP_DAYS", "40")))
+    # nothing reads ladder games older than 21 days; Duels are rare, so they are never thinned
+    for g in tstore.values():
+        g.pop("wp", None)
+        g.pop("lp", None)
+    tstore = prune(tstore, 21, 45000, always=lambda g: g.get("m") == "duels")
+    save_json(STORE, store)
+    save_json(TSTORE, tstore)
     events = []
     try:
         rot = get("/events/rotation", key) or []
@@ -350,8 +343,7 @@ def main():
         "h2h": {k: v for k, v in h2h.items() if v[0] >= 3},
         "syn": {k: v for k, v in syn.items() if v[0] >= 3},
     }
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, separators=(",", ":"))
+    save_json(OUT, out)
 
     per_map = sorted(((v["n"], k) for k, v in out["maps"].items()), reverse=True)
     print(f"\nBattle types seen in 3v3 modes: {dict(types)}")

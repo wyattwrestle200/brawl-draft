@@ -1,6 +1,6 @@
 # Keeps the Draft Helper fresh with no computer involved.
 # Every 30 minutes: your account + current map rotation, plus a quick top-player pull.
-# Four times a day: the full top-player collection across regions.
+# About every six hours: the full top-player collection across regions.
 # GitHub's own schedule is often late or skipped, so each run also queues the next one about
 # 30 minutes after it started (the "next" job). The cron below stays as a backup to restart the chain.
 # Data between runs lives on the "state" branch (one commit, replaced each run, so history never piles up).
@@ -70,14 +70,17 @@ jobs:
 
       - name: Sync account and rotation
         if: steps.key.outputs.ok == 'true'
-        run: timeout 120 python3 brawl_sync.py
+        # a hiccup here must not stop everything after it: carry on with the last saved account data
+        run: timeout 120 python3 brawl_sync.py || echo "::warning::Account sync failed; keeping the last one"
 
       - name: Collect top-player games
         id: collect
         if: steps.key.outputs.ok == 'true'
         run: |
-          H=$(date -u +%H); M=$(date -u +%M)
-          if [ "${{ inputs.full }}" = "true" ] || { [ $((10#$H % 6)) -eq 2 ] && [ $((10#$M)) -lt 30 ]; }; then
+          # By time since the last one, not by the clock: start times drift, and a clock window got missed (Dec 21).
+          FULL=0; [ $(( $(date -u +%s) - $(cat last_full.json 2>/dev/null || echo 0) )) -ge 21000 ] && FULL=1
+          if [ "${{ inputs.full }}" = "true" ] || [ "$FULL" = 1 ]; then
+            FULL=1
             timeout 600 python3 brawl_collect.py --countries US,KR,BR,MX,CA,AR,CL,CO,PE,GB,FR,DE,ES,IT,PL,TR,RU,JP,ID --workers 6 2>&1 | tee collect.log || true
           else
             timeout 240 python3 brawl_collect.py --quick --workers 6 2>&1 | tee collect.log || true
@@ -85,13 +88,15 @@ jobs:
           # Only trust "no new Ranked games" (a season break) when the collector demonstrably worked:
           # the trophy ladder never pauses, so new ladder games prove the pull went through.
           L=$(grep -oE "Trophy-ladder games: [0-9]+ new" collect.log | grep -oE "[0-9]+" | tail -1)
+          if [ "$FULL" = 1 ] && [ "${L:-0}" -gt 0 ]; then date -u +%s > last_full.json; fi
           if [ "${L:-0}" -gt 0 ]; then echo "fresh=1" >> "$GITHUB_OUTPUT"; else echo "fresh=0" >> "$GITHUB_OUTPUT"; fi
 
       - name: Retrain the results model (nightly)
         if: steps.key.outputs.ok == 'true'
         run: |
-          H=$(date -u +%H); M=$(date -u +%M)
-          if [ "${{ inputs.train }}" = "true" ] || { [ "$H" = "07" ] && [ $((10#$M)) -lt 30 ]; } || [ ! -f lw.json ]; then
+          AGE=$(( $(date -u +%s) - $(cat last_train.json 2>/dev/null || echo 0) ))
+          if [ "${{ inputs.train }}" = "true" ] || [ "$AGE" -ge 84600 ] || [ ! -f lw.json ]; then
+            date -u +%s > last_train.json   # stamped on the attempt, so a failing one isn't repeated every 30 minutes
             pip install --quiet numpy scipy scikit-learn
             timeout 1500 python3 train_lw.py --out lw.json --ladder lm.json || echo "Training failed; keeping the previous model"
           fi
@@ -112,7 +117,7 @@ jobs:
           if [ ! -s collected.json ] || [ ! -s brawl_meta.json ]; then echo "Nothing to save"; exit 0; fi
           mkdir -p /tmp/out
           for f in collected.json collected_trophy.json peer_ranked.json peer_ladder.json peer_pool.json; do [ -f "$f" ] && gzip -c "$f" > "/tmp/out/$f.gz"; done
-          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json boards.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
+          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json boards.json last_full.json last_train.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
           cd /tmp/out
           git init -q -b state && git add -A
           git -c user.name="brawl-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Data $(date -u +%FT%TZ)"
@@ -133,6 +138,12 @@ jobs:
         with:
           path: _site
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      # GitHub's deploy step fails now and then for no reason of ours (7 times in the first 5 days): try once more
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 30
+      - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
 
   next:

@@ -32,8 +32,6 @@ def main():
     data_out = sys.argv[sys.argv.index("--data") + 1] if "--data" in sys.argv else None
     D = {}
     SEEN = {}  # map -> modes seen in the last 3 hours of games
-    TMN = Counter()
-    TOPLAD = {}
     h = open(PAGE, encoding="utf-8").read()
     raw = re.search(r'const RAW="([^"]*)"', h).group(1)
     low = {x.split("|")[0].lower(): x.split("|")[0] for x in raw.split(";")}
@@ -169,35 +167,11 @@ def main():
             comps = {}
             team_modes = {"gemGrab", "brawlBall", "heist", "bounty", "hotZone", "knockout"}
             recent = (datetime.now(timezone.utc) - timedelta(hours=3)).strftime("%Y%m%dT%H%M%S")
-            week = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y%m%dT%H%M%S")
             for g in json.load(open(os.path.join(ROOT, "collected_trophy.json"), encoding="utf-8")).values():
                 if g.get("t", "") >= recent and g.get("map"):
                     SEEN.setdefault(g["map"], Counter())[g.get("m", "")] += 1
                 if g.get("t", "") < since or g.get("sd"):
                     continue
-                if "aw" in g:
-                    TMN[g.get("m", "")] += 1
-                    # top players' ladder games from the last 7 days where we know which side they were on: the Meta
-                    # tab's Ladder view compares each side with its own average, which cancels their ~90% win rate
-                    # Skip the top player's own brawler: their edge is biggest on brawlers they're pushing from low
-                    # trophies (lesson 4), so only their teammates and opponents are counted. Their slot is the one on
-                    # their side whose trophies match theirs ("ct"); games where that's unclear are left out.
-                    side_t = g.get("wt") if g.get("aw") else g.get("lt")
-                    slot = [i for i, x in enumerate(side_t or []) if x == g.get("ct")]
-                    if g.get("t", "") >= week and len(g.get("w", [])) == 3 and len(g.get("l", [])) == 3 \
-                            and g.get("aw", 0) + g.get("al", 0) == 1 and len(slot) == 1:
-                        mine_side = "w" if g.get("aw") else "l"
-                        M = TOPLAD.setdefault(g.get("m", ""), {"n": 0, "b": {}, "maps": {}})
-                        M["n"] += 1
-                        M["maps"][g.get("map", "")] = M["maps"].get(g.get("map", ""), 0) + 1
-                        for key, won in (("w", 1), ("l", 0)):
-                            anch = key == mine_side
-                            for i, x in enumerate(g[key]):
-                                if anch and i == slot[0]:
-                                    continue
-                                v = M["b"].setdefault(m(x), [0, 0, 0, 0])
-                                v[0 if anch else 2] += 1
-                                v[1 if anch else 3] += won
                 ch, ct = g.get("ch"), g.get("ct")
                 if isinstance(ch, int) and isinstance(ct, int) and ct >= 0:
                     (cw if g.get("cw") else cl)[min(NB - 1, ct // 100)].append(ch)
@@ -206,11 +180,13 @@ def main():
                     for side in (g["w"], g["l"]):
                         k = "|".join(sorted(m(x) for x in side))
                         c[k] = c.get(k, 0) + 1
-            # Most common value, not the median: the sampled top players win long streaks, and streak bonuses
-            # would inflate a median win. The mode is the plain gain or loss at that trophy level.
+            # A win pays a base amount plus 1 per win in a row (up to +10), and the sampled players win long streaks, so
+            # both the median and, in some bins, the most common win (+20 at 500-599 on Dec 22) include the bonus.
+            # The bonus only ever adds, so the base is the smallest value that isn't a rare oddity (5% of wins or more).
+            # Losses have no bonus: use the most common one.
             med = lambda a: Counter(a).most_common(1)[0][0] if a else None
-            D["tmn"] = dict(TMN)  # anchor-tagged ladder games per mode (what the ladder model can learn from)
-            D["tcurve"] = {"bin": 100, "w": [med(a) for a in cw], "l": [med(a) for a in cl],
+            base = lambda a: min(v for v, c in Counter(a).items() if c >= 0.05 * len(a)) if a else None
+            D["tcurve"] = {"bin": 100, "w": [base(a) for a in cw], "l": [med(a) for a in cl],
                            "nw": [len(a) for a in cw], "nl": [len(a) for a in cl]}
             for key, c in comps.items():
                 if key in tm and sum(c.values()) >= 100:
@@ -376,58 +352,6 @@ def main():
                 out["lw"] = LWd.get("check")
         except (OSError, ValueError, KeyError):
             pass
-        # Players like you (peer_collect.py): Ranked games where the lobby is Legendary, and trophy-ladder games, from
-        # ordinary players found through Wyatt's own lobbies. Per mode and brawler: [games, wins] on the sampled
-        # player's side and on the other side, so the page can average the two and cancel the sampled player's edge.
-        try:
-            since21 = (datetime.now(timezone.utc) - timedelta(days=21)).strftime("%Y%m%dT%H%M%S")
-            P = {"ranked": {}, "ladder": {}}
-            for kind, fn in (("ranked", "peer_ranked.json"), ("ladder", "peer_ladder.json")):
-                path = os.path.join(ROOT, fn)
-                if not os.path.exists(path):
-                    continue
-                aw = al = 0
-                for g in json.load(open(path, encoding="utf-8")).values():
-                    if g.get("t", "") < since21 or len(g.get("w", [])) != 3 or len(g.get("l", [])) != 3:
-                        continue
-                    if kind == "ranked":
-                        rk = [x for x in g.get("wt", []) + g.get("lt", []) if isinstance(x, int)]
-                        # a Legendary lobby: every rank known, at least 4 of 6 Legendary, nobody outside Mythic III-Masters I
-                        if len(rk) != 6 or sum(16 <= x <= 18 for x in rk) < 4 or min(rk) < 15 or max(rk) > 19:
-                            continue
-                        mo = MC.get(g.get("m"))
-                    else:
-                        mo = g.get("em") or g.get("m")
-                    if not mo:
-                        continue
-                    M = P[kind].setdefault(mo, {"n": 0, "b": {}, "maps": {}})
-                    M["n"] += 1
-                    M["maps"][g.get("map", "")] = M["maps"].get(g.get("map", ""), 0) + 1
-                    aw += 1 if g.get("aw") else 0
-                    al += 1 if g.get("al") else 0
-                    for side, won in ((g["w"], 1), (g["l"], 0)):
-                        anch = bool(g.get("aw") if won else g.get("al"))
-                        for i, x in enumerate(side):
-                            if anch and g.get("ap") == i and len(g.get("as", [])) == 1:
-                                continue  # the sampled player's own pick (see the top-player note above)
-                            v = M["b"].setdefault(m(x), [0, 0, 0, 0])
-                            v[0 if anch else 2] += 1
-                            v[1 if anch else 3] += won
-                P[kind + "_anchor"] = round(aw / (aw + al), 3) if aw + al else None
-            pool = os.path.join(ROOT, "peer_pool.json")
-            if os.path.exists(pool):
-                PP = json.load(open(pool, encoding="utf-8"))
-                P["pool"] = len(PP)
-                P["pool_legend"] = sum(1 for p in PP.values() if p.get("r") in (16, 17, 18))
-            P["ladder_top"] = TOPLAD
-            for kind in ("ranked", "ladder", "ladder_top"):
-                for M in P[kind].values():
-                    M["maps"] = dict(sorted(M["maps"].items(), key=lambda kv: -kv[1])[:8])
-            D["peer"] = P
-            out["peer"] = {k: sum(M["n"] for M in P[k].values()) for k in ("ranked", "ladder")} | {
-                "anchor_ranked": P.get("ranked_anchor"), "anchor_ladder": P.get("ladder_anchor"), "pool": P.get("pool")}
-        except (OSError, ValueError) as e:
-            out["peer_error"] = str(e)
         # Red-flag checks: catch suspicious numbers before they reach the page. Results go in the build log and
         # data.json ("checks"); the page shows a warning only for flags marked serious.
         try:
@@ -447,6 +371,8 @@ def main():
                     # gains shrink near the top of the ladder (+4 at 2800-2999, +2 at 3000+ as of Dec 2026)
                     if nw >= 30 and w is not None and not (3 if i < 25 else 1) <= w <= 25:
                         flags.append(f"Trophy gain {w} at {i * 100}-{i * 100 + 99} looks wrong")
+                    if nw >= 30 and w is not None and i < 20 and not 8 <= w <= 12:
+                        flags.append(f"Trophy gain {w} at {i * 100}-{i * 100 + 99} looks like it includes a streak bonus")
                     if nl >= 30 and l is not None and not -20 <= l <= 0:
                         flags.append(f"Trophy loss {l} at {i * 100}-{i * 100 + 99} looks wrong")
             ck = (D.get("lw") or {}).get("check") or {}
@@ -455,6 +381,11 @@ def main():
             newest = out.get("newest_ranked_game")
             if newest and (datetime.now(timezone.utc) - datetime.fromisoformat(newest)).total_seconds() > 6 * 3600 and D.get("pool_live"):
                 flags.append("No new Ranked games in 6 hours while the pool is live")
+            # GitHub refuses files over 100 MB; warn long before the saved data gets there
+            for fn in ("collected.json", "collected_trophy.json", "peer_ranked.json", "peer_ladder.json"):
+                p = os.path.join(ROOT, fn)
+                if os.path.exists(p) and os.path.getsize(p) > 400e6:
+                    serious.append(f"Saved data file {fn} is getting too big ({os.path.getsize(p) / 1e6:.0f} MB)")
             D["checks"] = {"flags": flags[:40], "serious": serious, "n": len(flags)}
             out["checks"] = {"flags": len(flags), "serious": serious, "sample": flags[:5]}
         except (KeyError, ValueError, TypeError) as e:

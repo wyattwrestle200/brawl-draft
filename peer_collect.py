@@ -1,30 +1,29 @@
 #!/usr/bin/env python3
 """Players like you, not pros.
 
-Every other dataset here comes from top players' battle logs, and top players win most of their games (CLAUDE.md
-lesson 1). This collector samples ordinary players instead, starting from the people in Wyatt's own lobbies and
-spreading out through their lobbies ("snowball" sampling). Nobody is chosen for winning, so the sampled players win
-about half their games and the numbers need almost no correction.
+Every other dataset here comes from top players' battle logs. This collector samples ordinary players instead,
+starting from the people in Wyatt's own lobbies and spreading out through their lobbies ("snowball" sampling).
+What it is for (tested Dec 22 on players the models had never seen):
+  peer_ranked.json  Ranked games in Legendary lobbies. Training the results model on these as well as the top-player
+                    games calls 57.3% of Legendary winners instead of 56.4%. (In a Ranked battle, brawler "trophies"
+                    is the player's rank, 1-22.)
+  peer_ladder.json  trophy-ladder and Duels games. The ladder model needs these: about three times as much
+                    information about ordinary lobbies as the numbers the Push tab used before.
+peer_pool.json is the players it knows about (rank, when last read).
 
-It keeps two stores, apart from the top-player data:
-  peer_ranked.json  Ranked games, with every player's rank (brawler "trophies" in a Ranked battle is the rank, 1-22)
-  peer_ladder.json  trophy-ladder games, with every brawler's trophies
-and peer_pool.json, the players it knows about (rank, when last read).
-
-Each run reads up to --players battle logs: Legendary players first (ranks 16-18, the meta Wyatt plays in), then
-players whose rank isn't known yet, so the pool keeps finding more of them.
+Sampled players still win more than half of their ladder games (68%), so models must fit the sampled side out.
 """
 import argparse
 import json
 import os
 import random
 import sys
-import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timedelta, timezone
 
 from brawl_collect import Fatal, get, is_competitive, load_key
+from store import gid, legendary_lobby, load_store, prune, save_json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 POOL, RANKED, LADDER = (os.path.join(HERE, f) for f in ("peer_pool.json", "peer_ranked.json", "peer_ladder.json"))
@@ -40,13 +39,6 @@ def load(path, default):
         return default
 
 
-def save(path, obj):
-    tmp = path + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(obj, f, separators=(",", ":"))
-    os.replace(tmp, path)
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--players", type=int, default=250)
@@ -56,7 +48,7 @@ def main():
     key = load_key()
     now = datetime.now(timezone.utc)
     nows = now.strftime("%Y%m%dT%H%M%S")
-    pool, R, L = load(POOL, {}), load(RANKED, {}), load(LADDER, {})
+    pool, R, L = load(POOL, {}), load_store(RANKED), load_store(LADDER)
 
     # Seeds: Wyatt himself (his lobbies are Legendary-level by definition)
     me = (load(os.path.join(HERE, "brawl_export.json"), {}).get("player") or {}).get("tag")
@@ -112,7 +104,7 @@ def main():
                     win, lose = (mine, other) if bt["result"] == "victory" else (other, mine)
                     ty = (bt.get("type") or "").lower()
                     t = it.get("battleTime", "")
-                    gid = t + "|" + ",".join(sorted(q.get("tag", "") for s in teams for q in s))
+                    key_ = gid(t + "|" + ",".join(sorted(q.get("tag", "") for s in teams for q in s)))
                     nm = lambda s: [q.get("brawler", {}).get("name", "") for q in s]
                     tr = lambda s: [q.get("brawler", {}).get("trophies") for q in s]
                     rec = {"m": bt.get("mode") or ev.get("mode", ""), "em": ev.get("mode", ""), "map": ev.get("map", ""),
@@ -141,13 +133,13 @@ def main():
                                 pool[q["tag"]] = {"r": None, "last": ""}
                     else:
                         continue
-                    g0 = store.get(gid)
+                    g0 = store.get(key_)
                     if g0:
                         if tag not in g0["as"]:  # seen from another sampled player: note their side too
                             g0["as"].append(tag)
                             g0["aw" if mine is win else "al"] += 1
                         continue
-                    store[gid] = rec
+                    store[key_] = rec
                     if store is R:
                         nr += 1
                     else:
@@ -179,18 +171,17 @@ def main():
             break
 
 
-    keep = (now - timedelta(days=a.days)).strftime("%Y%m%dT%H%M%S")
-    R = {k: g for k, g in R.items() if g["t"] >= keep}
-    L = {k: g for k, g in L.items() if g["t"] >= keep}
+    # Only Legendary lobbies are used, and a daily cap keeps the files (and nightly training) a sensible size.
+    R = prune({k: g for k, g in R.items() if legendary_lobby(g)}, a.days, 30000)
+    L = prune(L, a.days, 40000, always=lambda g: g.get("m") == "duels")
     # drop players we have read and who turned out far from Legendary, so the pool stays useful
     pool = {t: p for t, p in pool.items() if p.get("r") in (None, 0) or p["r"] in NEAR or t == me}
     if len(pool) > 60000:  # keep the Legendary-ish ones and the newest finds
         pool = dict(sorted(pool.items(), key=lambda kv: (kv[1].get("r") not in NEAR, kv[1].get("last", "")))[:60000])
-    save(POOL, pool)
-    save(RANKED, R)
-    save(LADDER, L)
-    legend = sum(1 for g in R.values() if all(x in LEGEND for x in g["wt"] + g["lt"] if isinstance(x, int)))
-    print(f"Peer Ranked games: {nr} new, {len(R)} total ({legend} all-Legendary). "
+    save_json(POOL, pool)
+    save_json(RANKED, R)
+    save_json(LADDER, L)
+    print(f"Peer Ranked games: {nr} new, {len(R)} kept (Legendary lobbies). "
           f"Peer ladder games: {nl} new, {len(L)} total.")
 
 

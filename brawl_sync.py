@@ -165,6 +165,8 @@ def main():
         "hyperCharges": count(b.get("hyperCharges")),
         "trophies": b.get("trophies", 0),
         "highestTrophies": b.get("highestTrophies", 0),
+        "streak": b.get("currentWinStreak"),  # live win streak on this brawler: each win pays 10 + this, up to 20
+        "maxStreak": b.get("maxWinStreak"),
         "gadgetNames": names_of(b.get("gadgets")),
         "starPowerNames": names_of(b.get("starPowers")),
         "hyperChargeNames": names_of(b.get("hyperCharges")),

@@ -352,6 +352,15 @@ def main():
                 out["lw"] = LWd.get("check")
         except (OSError, ValueError, KeyError):
             pass
+        # Balance changes spotted from results (patch_watch.py)
+        try:
+            with open(os.path.join(ROOT, "patch.json"), encoding="utf-8") as f:
+                PW = json.load(f)
+            D["patch"] = {"at": PW["at"], "rounds": PW["rounds"], "since": PW["since"], "from": PW.get("from"),
+                          "changes": [{k: c[k] for k in ("n", "t", "d", "g")} for c in PW["changes"]]}
+            out["patch"] = [c["n"] for c in PW["changes"]]
+        except (OSError, ValueError, KeyError):
+            pass
         # Red-flag checks: catch suspicious numbers before they reach the page. Results go in the build log and
         # data.json ("checks"); the page shows a warning only for flags marked serious.
         try:

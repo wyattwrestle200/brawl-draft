@@ -6,7 +6,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 ## How it runs
 - `.github/workflows/update.yml` runs every 30 min and queues its own next run (GitHub's cron is unreliable).
   Steps: `brawl_sync.py` (his account, rank, rotation) → `brawl_collect.py` (top players' battle logs) →
-  `train_lw.py` once a day → `peer_collect.py` (ordinary players) → `tool/build.py --data data.json` → Pages deploy.
+  `patch_watch.py` (balance changes) → `train_lw.py` once a day, or right after a balance change → `peer_collect.py` (ordinary players) → `tool/build.py --data data.json` → Pages deploy.
   Full collection (every ~6 h) and training go by time since the last one (`last_full.json`, `last_train.json`), not by
   the clock: start times drift ~16 s a run and a clock window got skipped on Dec 21.
 - `.github/workflows/deploy-page.yml` republishes `tool/index.html` + `tool/pwa/*` within a minute of a push.
@@ -94,6 +94,19 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    it said 56%. Results by mode are left out on purpose: Heist looked bad in Ranked (3-6) but he is 10-4 there on ladder. No
    tilt effect in his ladder games either (64% after a loss, 65% after a win).
 25. CSS classes clash too (`.whyl` already existed). Grep for a class name before adding it.
+
+26. **Patch watch** (`patch_watch.py`, every run, ~10 s): finds balance changes from results, since the API doesn't report them. It
+   compares "won minus expected" per brawler before and after each moment in the last 6 days. No patch fell inside the
+   saved data (last ones Nov 3, 11 and 12), so it was tested by planting changes in real games (Dec 22):
+   - no patch, two real weeks: strongest false signal 4.3 standard errors, so the alarm is 5.0. Rounds of one match must be
+     counted together and the two sources compared separately.
+   - 40 planted 12-brawler patches: all caught within 18 h. 40 with 2 brawlers: 30 within 48 h; rare brawlers get missed.
+   - Retraining gives each changed brawler its own strength from that moment (`P` in `train_lw.py`, `LP` in the ladder model). That
+     recovered nearly all the accuracy lost. Training only on newer games was worse than doing nothing; loosening every
+     brawler helped big patches a little and hurt small ones.
+   - The first real patch is the real test: compare what it lists with the official notes.
+   It replaced "Meta movers", which compared raw win rates and mostly showed noise.
+27. The header trophy count-up kept writing the old total over fresh data. Animations must read the current value.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

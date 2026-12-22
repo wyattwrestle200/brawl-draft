@@ -27,11 +27,12 @@ from store import legendary_lobby, load_store, save_json
 HERE = os.path.dirname(os.path.abspath(__file__))
 MC = {"gemGrab": "GG", "brawlBall": "BB", "heist": "HE", "bounty": "BO", "hotZone": "HZ", "knockout": "KO"}
 C = 0.08
-SCALE = {"B": 1.0, "M": 0.15, "D": 0.2, "H": 0.25, "S": 0.05,     # tuned on a time-split backtest
+SCALE = {"B": 1.0, "M": 0.15, "D": 0.2, "H": 0.25, "S": 0.05, "P": 1.0,     # tuned on a time-split backtest
          "A": 1.0, "K": float(os.environ.get("LW_K", "0.3")), "Q": float(os.environ.get("LW_Q", "0.2"))}   # team comp: class counts per mode / per map
 CLS = {}
 COMP = os.environ.get("LW_COMP", "0") == "1"   # off: did not improve held-out accuracy (Dec 19 test)
 DAYS = 21
+CHG = {}    # brawlers whose balance changed (patch_watch.py): name -> moment. Each gets its own strength from then on.
 GATE = 0.6890   # held-out log loss must beat this (coin flip is 0.6931)
 
 
@@ -50,6 +51,8 @@ def feats(g):
             add(("B", n), s)
             add(("M", n, mp), s)
             add(("D", n, md), s)
+            if n in CHG and g["t"] >= CHG[n]:
+                add(("P", n), s)
         if COMP and CLS:
             cnt = {}
             for n in T:
@@ -103,6 +106,16 @@ def fit(games):
     return m, idx
 
 
+def load_changes(since):
+    """Balance changes inside the training window. On 8 planted patches this beat one strength for the whole window every
+    time after a day (log loss 0.0027 better, about all there was to gain); training only on newer games was worse."""
+    try:
+        with open(os.path.join(HERE, "patch.json"), encoding="utf-8") as f:
+            return {c["n"]: c["t"] for c in json.load(f).get("changes", []) if c["t"] > since}
+    except (OSError, ValueError, KeyError):
+        return {}
+
+
 def main():
     out = sys.argv[sys.argv.index("--out") + 1] if "--out" in sys.argv else os.path.join(HERE, "lw.json")
     page = open(os.path.join(HERE, "tool", "index.html"), encoding="utf-8").read()
@@ -111,6 +124,7 @@ def main():
     CLS.update({x.split("|")[0]: x.split("|")[1] for x in raw.split(";")})
     nm = lambda n: low.get(n.lower(), n.title())
     since = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y%m%dT%H%M%S")
+    CHG.update(load_changes(since))
     G, seen = [], set()
     for fn in ("collected.json", "peer_ranked.json"):
         for k, g in load_store(os.path.join(HERE, fn)).items():
@@ -144,7 +158,7 @@ def main():
         print(json.dumps(report))
         return
     m, idx = fit(G)
-    W = {"B": {}, "M": {}, "D": {}, "H": {}, "S": {}, "K": {}, "Q": {}, "A": {}}
+    W = {"B": {}, "M": {}, "D": {}, "H": {}, "S": {}, "K": {}, "Q": {}, "A": {}, "P": {}}
     coef = m.coef_[0]
     for k, i in idx.items():
         w = float(coef[i]) * SCALE[k[0]]
@@ -152,6 +166,10 @@ def main():
             continue
         key = "|".join(k[1:])
         W[k[0]][key] = round(w, 4)
+    for n in CHG:      # what ships is the strength now, after the change
+        W["B"][n] = round(W["B"].get(n, 0) + W["P"].get(n, 0), 4)
+    if CHG:
+        report["changed"] = {n: W["P"].get(n, 0) for n in CHG}
     report["anchor_effect"] = W["A"].get("x")   # log-odds per sampled top player on a side
     # What people at Wyatt's rank pick on each map: the draft look-ahead uses it to guess the other five picks.
     share = {}
@@ -165,7 +183,8 @@ def main():
     report["maps_with_legendary_picks"] = len(share)
     res = {"at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(G), "k": 3.2, "tec": 0.3125,   # tec = 1/k: the page's score is this model plus your own record
            
-           "check": report, "b": W["B"], "m": W["M"], "d": W["D"], "h": W["H"], "s": W["S"], "ck": W["K"], "cq": W["Q"], "leg": share}
+           "check": report, "b": W["B"], "m": W["M"], "d": W["D"], "h": W["H"], "s": W["S"], "ck": W["K"], "cq": W["Q"], "leg": share,
+           "chg": {n: W["P"].get(n, 0) for n in CHG}}
     save_json(out, res)
     report["lw"] = "shipped"
     report["weights"] = {k: len(v) for k, v in W.items()}
@@ -195,6 +214,7 @@ def ladder_model(out_path):
     low = {x.split("|")[0].lower(): x.split("|")[0] for x in raw.split(";")}
     nm = lambda n: low.get(n.lower(), n.title())
     since = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y%m%dT%H%M%S")
+    chg = load_changes(since)
     top, peer = (load_store(os.path.join(HERE, f)) for f in ("collected_trophy.json", "peer_ladder.json"))
     em = {}
     for g in peer.values():
@@ -240,6 +260,8 @@ def ladder_model(out_path):
                     for n in T:
                         f[("LB", n, mo)] = f.get(("LB", n, mo), 0) + s
                         f[("LM", n, mo, mp)] = f.get(("LM", n, mo, mp), 0) + s * 0.5
+                        if n in chg and t >= chg[n]:   # its balance changed: its own strength from then on
+                            f[("LP", n)] = f.get(("LP", n), 0) + s
             for k, v in f.items():
                 if k not in idx:
                     if not grow:
@@ -296,7 +318,7 @@ def ladder_model(out_path):
     B = {}
     for mo in ok:
         cnt = {x: c for (x, y), c in use.items() if y == mo}
-        for x, v in centred({x: w.get(("LB", x, mo), 0.0) for x in cnt}, cnt).items():
+        for x, v in centred({x: w.get(("LB", x, mo), 0.0) + w.get(("LP", x), 0.0) for x in cnt}, cnt).items():
             if cnt[x] >= 30:
                 B[x + "|" + mo] = round(v, 4)
     M = {f"{k[1]}|{k[2]}|{k[3]}": round(v * 0.5, 4) for k, v in w.items() if k[0] == "LM" and k[2] in ok and abs(v * 0.5) >= 0.01}

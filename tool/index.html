@@ -458,6 +458,8 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 .lossl strong{display:block;font-size:15px}.lossl span{font-size:13px;color:var(--mut)}
 .lossl i{display:block;height:8px;border-radius:4px;background:var(--line2);margin:5px 0;min-width:4px}.lossl .pick i{background:var(--yel)}
 .losss{margin:14px 0 6px;max-width:65ch}
+.pwbar{border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:var(--R);background:var(--paper);padding:12px 14px;margin-bottom:12px;display:grid;gap:4px;font-size:14px}.pwbar[hidden]{display:none}
+.pwbar b{font-size:16px}.pwbar span{display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px}.pwbar i{font-style:normal;font-weight:650;margin:0}.pwbar small{color:var(--mut);font-size:12.5px}
 .rgl{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}.rgl li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}.rgl small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}
 #lanes{margin-top:18px}.how{padding-left:18px;display:grid;gap:8px;font-size:15px}[hidden]{display:none!important}
 .vbar:not(.open){left:auto;width:auto;padding:6px;border-radius:16px}.vbar:not(.open) .vtxt{display:none}
@@ -478,7 +480,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 </div></header>
 <nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="mock">Mock draft</button><button data-t="iq">Brawl IQ</button><button data-t="rk">Ranked</button><button data-t="push">Push</button><button data-t="brw">Brawlers</button></div></nav>
 
-<section class="band view-setup" id="vQuick"><div class="in"><div class="qcard">
+<section class="band view-setup" id="vQuick"><div class="in"><div class="pwbar" id="pwbar" hidden></div><div class="qcard">
 <h2>Match found? Tap the map</h2>
 <p class="note" style="margin:2px 0 10px">Your ban, first pick and counters show up right away. Nothing to type.</p>
 <p class="note qoff" id="qoff" hidden><b>Ranked is between seasons.</b> Last season's maps are gone. Season 52's maps appear here on their own once top players start playing them, usually within a few hours of the season opening. Until then, use Other map in any mode.</p>
@@ -511,7 +513,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <h2>Your brawlers</h2>
 <p class="note" id="brwnote"></p>
 <div id="upg"></div>
-<div id="brwmeta"></div>
+<div id="brwpatch"></div>
 <div class="brwtools"><input id="brwq" type="search" placeholder="Search brawlers" autocomplete="off"><div class="seg" id="brwf"><button data-v="own">Owned</button><button data-v="p11">Power 11</button><button data-v="all">All</button></div><select id="brws" aria-label="Sort by"><option value="tr">Sort: trophies</option><option value="pw">Sort: power</option><option value="wr">Sort: Ranked win rate</option><option value="nm">Sort: name</option></select></div>
 <div class="brwgrid"><div id="brwlist" class="brwlist"></div><div id="brwdet" class="brwdet" aria-live="polite"></div></div>
 </div></section>
@@ -756,7 +758,7 @@ const sgn=v=>(v>0?"+":"−")+Math.abs(v).toFixed(2);
 const LWON=()=>!!(LW&&LW.b&&S.hr&&S.hr.n>=5000),pts=v=>v/(LW?LW.k:3.2)*25,ptx=v=>{const p=pts(v);return(p>=0?"+":"\u2212")+Math.abs(p).toFixed(1)+"%"};
 const PERSX=/^(You: |Your |Buffies|You rate)/;
 function modelPick(n,cx){const P=[],k=LW.k,add=(z,t,m)=>{if(Math.abs(z)>=(m||.006))P.push({v:k*z,t})},K=(a,b)=>a<b?a+"|"+b:b+"|"+a,e=ent(n);
-add(LW.b[n]||0,(LW.b[n]||0)>0?"Strong brawler right now":"Weak brawler right now");
+const pc=pwOf(n);add(LW.b[n]||0,((LW.b[n]||0)>0?"Strong brawler right now":"Weak brawler right now")+(pc?` (${pc.d>0?"up":"down"} ${Math.abs(pc.d).toFixed(0)} points since ${pwD(pc.t)})`:""));
 const mz=(LW.m[n+"|"+S.map]||0)+(LW.d[n+"|"+S.md]||0);add(mz,`${mz>0?"Good":"Bad"} on ${S.map||MODES[S.md]}`);
 (cx.en||[]).forEach(x=>{if(!x||x===n)return;const w=LW.h[K(n,x)]||0,z=n<x?w:-w;add(z,`${z>0?"Beats":"Struggles into"} ${x}`,.012)});
 (cx.al||[]).forEach(x=>{if(!x||x===n)return;add(LW.s[K(n,x)]||0,`${(LW.s[K(n,x)]||0)>0?"Works with":"Clashes with"} ${x}`,.012)});
@@ -938,7 +940,7 @@ let T3=null;
 function fillAnim(set,f){if(RM()){set(f);return}const t0=performance.now(),D=1300;const st=x=>{const k=Math.min(1,(x-t0)/D),e=1-Math.pow(1-k,3);set(f*e);if(k<1)requestAnimationFrame(st)};set(0);requestAnimationFrame(st)}
 function renderTroph(){const box=$("tstage");if(!box)return;const N=trophyNums(),first=!renderTroph.done,prev=renderTroph.t;renderTroph.done=true;renderTroph.t=N.t;
 $("tnext").textContent=`${(N.hi-N.t).toLocaleString()} to ${N.hi.toLocaleString()}`;
-if(first&&!RM()){const el=$("tnum"),t0=performance.now();const st=x=>{const k=Math.min(1,(x-t0)/1300),e=1-Math.pow(1-k,3);el.textContent=Math.round(N.t*e).toLocaleString();if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);requestAnimationFrame(()=>requestAnimationFrame(()=>{$("tfill").style.width=(N.f*100).toFixed(1)+"%"}))}else{$("tnum").textContent=N.t.toLocaleString();$("tfill").style.width=(N.f*100).toFixed(1)+"%"}
+if(first&&!RM()){const el=$("tnum"),t0=performance.now();const st=x=>{const k=Math.min(1,(x-t0)/1300),e=1-Math.pow(1-k,3);el.textContent=Math.round((S.ptr||N.t)*e).toLocaleString();if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);requestAnimationFrame(()=>requestAnimationFrame(()=>{$("tfill").style.width=(N.f*100).toFixed(1)+"%"}))}else{$("tnum").textContent=N.t.toLocaleString();$("tfill").style.width=(N.f*100).toFixed(1)+"%"}
 return;
 if(T3){if(prev!==N.t)T3.level(N.f);return}
 if(first)fillAnim(f=>{if(!T3)box.innerHTML=trophySvg(f)},N.f);else box.innerHTML=trophySvg(N.f);if(!trophy3d.tried){trophy3d.tried=true;trophy3d(box,N.f)}}
@@ -989,16 +991,21 @@ function brwRows(){const f=S.brwf||"own",q=(S.brwq||"").toLowerCase().trim(),srt
 let L=names().filter(n=>{const e=ent(n);if(f==="own"&&!e.o)return false;if(f==="p11"&&!(e.o&&e.l>=11))return false;return!q||n.toLowerCase().includes(q)});
 const wr=n=>{const v=S.hr&&S.hr.all[n];return v&&v[0]>=30?v[1]/v[0]:-1};
 L.sort((a,b)=>{const A=ent(a),B=ent(b);if(srt==="nm")return a.localeCompare(b);if(srt==="pw")return(B.o?B.l:0)-(A.o?A.l:0)||(B.tr||0)-(A.tr||0);if(srt==="wr")return wr(b)-wr(a);return(B.tr||0)-(A.tr||0)||a.localeCompare(b)});return L}
-/* ---------- Meta movers: last 3 days vs the 18 before, from top-player Ranked games ---------- */
+/* ---------- Trend per brawler: last 3 days vs the 18 before, from top-player Ranked games ---------- */
 function trStat(n){if(!TR||!TR.b[n])return null;const v=TR.b[n],L=v.length,rec=v[L-1],old=v.slice(0,L-1).reduce((a,x)=>[a[0]+x[0],a[1]+x[1]],[0,0]),tR=TR.tot[L-1],tO=TR.tot.slice(0,L-1).reduce((a,x)=>a+x,0);
 if(!tR||!tO)return null;const K=60,base=old[0]?old[1]/old[0]:.5,wr=(rec[1]+K*base)/(rec[0]+K),wo=(old[1]+K*.5)/(old[0]+K);
 return{g:rec[0],wr,dw:wr-wo,pr:rec[0]/tR,dp:rec[0]/tR-old[0]/tO,ser:v.map(x=>x[0]>=20?x[1]/x[0]:null),pser:v.map((x,i)=>TR.tot[i]?x[0]/TR.tot[i]:null)}}
-function renderMeta(){const box=$("brwmeta");if(!box)return;if(!TR){box.innerHTML="";return}
-const A=Object.keys(TR.b).map(n=>({n,s:trStat(n)})).filter(x=>x.s&&x.s.g>=120);if(A.length<10){box.innerHTML="";return}
-const pc=v=>(v>0?"+":"")+(v*100).toFixed(1);
-const col=(t,arr,f)=>`<div><h4>${t}</h4><ol>${arr.slice(0,5).map(x=>`<li><b>${esc(x.n)}</b> <span class="${f(x)>0?"pos":"neg"}">${pc(f(x))}</span> <span class="s">${(x.s.wr*100).toFixed(1)}% win, ${(x.s.pr*100).toFixed(1)}% picked</span></li>`).join("")}</ol></div>`;
-const up=[...A].sort((a,b)=>b.s.dw-a.s.dw),dn=[...A].sort((a,b)=>a.s.dw-b.s.dw),pk=[...A].sort((a,b)=>b.s.dp-a.s.dp);
-box.innerHTML=`<details class="more"${box.querySelector("details[open]")?" open":""}><summary>Meta movers</summary><div class="meta"><div class="metah"><span class="note">Last 3 days of top-player Ranked games against the 18 days before. Win-rate change in points.</span></div><div class="metag">${col("Winning more",up,x=>x.s.dw)}${col("Winning less",dn,x=>x.s.dw)}${col("Picked more",pk,x=>x.s.dp)}</div></div></details>`}
+/* Patch watch: balance changes spotted from results by patch_watch.py. Changed brawlers already carry their new strength in
+   LW (LW.chg lists them); until the model has retrained the page says so. */
+const pwT=t=>new Date(Date.UTC(+t.slice(0,4),+t.slice(4,6)-1,+t.slice(6,8),+t.slice(9,11),+t.slice(11,13))),pwD=t=>pwT(t).toLocaleDateString([],{month:"short",day:"numeric"});
+function pwOf(n){return PWT&&LW&&LW.chg&&n in LW.chg?(PWT.changes||[]).find(c=>c.n===n):null}
+function renderPatch(){const C=PWT&&PWT.changes?PWT.changes.slice().sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)):null,box=$("brwpatch"),bar=$("pwbar"),mine=n=>ent(n).o&&ent(n).l>=9;
+const wait=C&&C.some(c=>!(LW&&LW.chg&&c.n in LW.chg)),used=wait?"The new numbers reach your picks within about an hour.":"Your picks already use the new numbers.";
+if(bar){const F=(C||[]).filter(c=>Date.now()-pwT(c.t)<7*864e5),nm=L=>L.slice(0,4).map(c=>esc(c.n)).join(", ")+(L.length>4?` and ${L.length-4} more`:""),up=F.filter(c=>c.d>0),dn=F.filter(c=>c.d<0);bar.hidden=!F.length;
+bar.innerHTML=F.length?`<b>Balance change spotted ${pwD(F.map(c=>c.t).sort().pop())}</b>${up.length?`<span><i class="pos">Better</i> ${nm(up)}</span>`:""}${dn.length?`<span><i class="neg">Worse</i> ${nm(dn)}</span>`:""}<small>${used}</small>`:""}
+if(!box)return;if(!C){box.innerHTML="";return}
+if(!C.length){const d=Math.max(1,Math.min(21,Math.round((Date.now()-pwT(PWT.from||PWT.since))/864e5)));box.innerHTML=`<div class="meta"><div class="metah"><b>Patch watch</b><span class="note">No balance change spotted in the last ${d} day${d===1?"":"s"} of Ranked games. When one hits, this lists who got better or worse, usually within a day.</span></div></div>`;return}
+box.innerHTML=`<div class="meta"><div class="metah"><b>Patch watch</b><span class="note">Changes in win rate that chance can't explain, from Ranked rounds. ${used} Brawlers few people play can take longer to show.</span></div><div class="scroll"><table class="amt"><thead><tr><th>Brawler</th><th>Win rate</th><th>Since</th><th>Rounds</th></tr></thead><tbody>${C.map(c=>`<tr><td><b>${esc(c.n)}</b>${mine(c.n)?"":' <span class="note">not ready</span>'}</td><td><span class="${c.d>0?"pos":"neg"}">${c.d>0?"+":"\u2212"}${Math.abs(c.d).toFixed(1)} points</span></td><td>${pwD(c.t)}</td><td>${Number(c.g).toLocaleString()}</td></tr>`).join("")}</tbody></table></div></div>`}
 function trendSvg(n){const s=trStat(n);if(!s)return"";const W=260,H=64,pts=s.ser,ok=pts.filter(v=>v!=null);if(ok.length<2)return"";
 const lo=Math.min(.42,...ok),hi=Math.max(.58,...ok),X=i=>6+(W-12)*i/(pts.length-1),Y=v=>H-8-(H-16)*(v-lo)/(hi-lo);
 const d=pts.map((v,i)=>v==null?"":`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(" ");
@@ -1048,7 +1055,7 @@ function renderBrw(){if(S.view!=="brw")return;const own=names().filter(n=>ent(n)
 $("brwnote").textContent=own.length?`${own.length} owned · ${p11.length} at Power 11 · ${tt.toLocaleString()} trophies across them${S.imp&&S.imp.at?` · synced ${new Date(S.imp.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`:""}. Tap a brawler for maps, matchups and notes.`:"Import your sync file to fill this in.";
 document.querySelectorAll("#brwf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(S.brwf||"own")));$("brws").value=S.brws||"tr";if(document.activeElement!==$("brwq"))$("brwq").value=S.brwq||"";
 const L=brwRows();if(!S.brwSel||!names().includes(S.brwSel))S.brwSel=L[0]||"";
-renderMeta();renderUpg();$("brwlist").innerHTML=L.length?L.map(n=>{const e=ent(n),b=BB[n]||{},bu=(S.buf||{})[n]||{},nb=["g","s","h"].filter(k=>bu[k]).length;
+renderPatch();renderUpg();$("brwlist").innerHTML=L.length?L.map(n=>{const e=ent(n),b=BB[n]||{},bu=(S.buf||{})[n]||{},nb=["g","s","h"].filter(k=>bu[k]).length;
 const kit=e.o?[`P${e.l}`,`${e.gc!=null?e.gc:e.g?1:0}/2 gadgets`,`${e.sc!=null?e.sc:e.s?1:0}/2 star powers`,(e.hc!=null?e.hc:e.h?1:0)?"hypercharge":"",nb?`${nb}/3 buffies`:""].filter(Boolean).join(" · "):"Not owned";
 return`<button class="brow${e.o?"":" no"}" data-n="${esc(n)}" aria-pressed="${n===S.brwSel}"><span class="bn">${esc(n)}</span><span class="bt">${e.o&&e.tr!=null?e.tr.toLocaleString():""}</span><span class="bs">${esc(CN[b.c]||"")}${CN[b.c]?" · ":""}${kit}</span></button>`}).join(""):'<p class="note">No brawlers match.</p>';
 renderBrwDet()}
@@ -1658,7 +1665,7 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var RK=null,LW=null,TR=null,TC=null,LMD=null;
+var RK=null,LW=null,TR=null,PWT=null,TC=null,LMD=null;
 function duRec(){const b=RK&&RK.du&&RK.du.b;if(!b)return"";const a=Object.entries(b).sort((x,y)=>y[1][0]-x[1][0]).slice(0,6);if(!a.length)return"";return` <br><b>Your Duels games:</b> ${a.map(([n,v])=>`${esc(n)} ${v[1]}–${v[0]-v[1]}`).join(", ")} <span class="s">(match results, shared by the three you brought)</span>`}
 const TEC=()=>LW&&LW.k?1/LW.k:.12;
 /* Results model: logistic fit on recent top-player Ranked games (top players plus Legendary lobbies; retrained nightly, shipped only if it passes a held-out check).
@@ -1733,6 +1740,7 @@ if(typeof ResizeObserver==="function"){const rkRO=new ResizeObserver(()=>{if(S.v
 function applyData(D){let ch=false,news=false;if(!D||typeof D!=="object")return;
 if(D.rk&&Array.isArray(D.rk.snaps)){RK=D.rk;renderRk()}
 if(D.lw&&D.lw.b&&(!LW||LW.at!==D.lw.at)){LW=D.lw;LAC={};ch=true}
+if(D.patch&&Array.isArray(D.patch.changes))PWT=D.patch;renderPatch();
 if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
 if(D.tcurve&&D.tcurve.w){TC=D.tcurve;ch=true}
 if(D.lm&&D.lm.m){LMD=D.lm;ch=true}

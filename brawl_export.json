@@ -1,0 +1,4031 @@
+{
+ "source": "brawl_sync.py",
+ "exportedAt": "2026-12-22T06:42:02+00:00",
+ "player": {
+  "name": "\ud835\udc52\ud835\udc54\ud835\udc5c\u4e00\u03b6",
+  "tag": "#9VPP2VC9C"
+ },
+ "trophies": 60458,
+ "brawlers": [
+  {
+   "name": "SHELLY",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 597,
+   "highestTrophies": 614,
+   "gadgetNames": [
+    "Fast Forward",
+    "Clay Pigeons"
+   ],
+   "starPowerNames": [
+    "Shell Shock",
+    "Band-aid"
+   ],
+   "hyperChargeNames": [
+    "Double Barrel"
+   ],
+   "gears": [
+    "Speed (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000122,
+     "name": "WITCH SHELLY"
+    }
+   }
+  },
+  {
+   "name": "COLT",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 666,
+   "highestTrophies": 927,
+   "gadgetNames": [
+    "Speedloader",
+    "Silver Bullet"
+   ],
+   "starPowerNames": [
+    "Slick Boots",
+    "Magnum Special"
+   ],
+   "hyperChargeNames": [
+    "Dual Wielding"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Speed (level 3)"
+   ],
+   "buffies": {
+    "gadget": true,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000069,
+     "name": "ROYAL AGENT COLT"
+    }
+   }
+  },
+  {
+   "name": "BULL",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1001,
+   "highestTrophies": 1001,
+   "gadgetNames": [
+    "T-bone Missile",
+    "Stomper"
+   ],
+   "starPowerNames": [
+    "Berserker",
+    "Tough Guy"
+   ],
+   "hyperChargeNames": [
+    "Jaws Of Steel"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Speed (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000219,
+     "name": "TRUE SILVER BULL"
+    }
+   }
+  },
+  {
+   "name": "BROCK",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1127,
+   "highestTrophies": 1127,
+   "gadgetNames": [
+    "Rocket Laces",
+    "Rocket Fuel"
+   ],
+   "starPowerNames": [
+    "More Rockets!",
+    "Rocket No. 4"
+   ],
+   "hyperChargeNames": [
+    "Rocket Barrage"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": true,
+    "starPower": true,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001685,
+     "name": "CYBERCHAOS BROCK"
+    }
+   }
+  },
+  {
+   "name": "RICO",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 2002,
+   "highestTrophies": 2024,
+   "gadgetNames": [
+    "Multiball Launcher",
+    "Multiball"
+   ],
+   "starPowerNames": [
+    "Super Bouncy",
+    "Robo Retreat"
+   ],
+   "hyperChargeNames": [
+    "Trick Shot King"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Speed (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": true,
+    "starPower": false,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29000223,
+     "name": "TRUE GOLD RICO"
+    }
+   }
+  },
+  {
+   "name": "SPIKE",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 753,
+   "highestTrophies": 754,
+   "gadgetNames": [
+    "Popping Pincushion",
+    "Life Plant"
+   ],
+   "starPowerNames": [
+    "Fertilize",
+    "Curveball"
+   ],
+   "hyperChargeNames": [
+    "Blooming Season"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000096,
+     "name": "ROBO SPIKE"
+    }
+   }
+  },
+  {
+   "name": "BARLEY",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 570,
+   "highestTrophies": 570,
+   "gadgetNames": [
+    "Sticky Syrup Mixer",
+    "Herbal Tonic"
+   ],
+   "starPowerNames": [
+    "Medical Use",
+    "Extra Noxious"
+   ],
+   "hyperChargeNames": [
+    "Bottled-up Rage"
+   ],
+   "gears": [
+    "Damage (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000221,
+     "name": "TRUE SILVER BARLEY"
+    }
+   }
+  },
+  {
+   "name": "JESSIE",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 527,
+   "highestTrophies": 819,
+   "gadgetNames": [
+    "Spark Plug",
+    "Recoil Spring"
+   ],
+   "starPowerNames": [
+    "Energize",
+    "Shocky"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Pet Power (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000047,
+     "name": "SUMMER JESSIE"
+    }
+   }
+  },
+  {
+   "name": "NITA",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 645,
+   "highestTrophies": 651,
+   "gadgetNames": [
+    "Bear Paws",
+    "Faux Fur"
+   ],
+   "starPowerNames": [
+    "Bear With Me",
+    "Hyper Bear"
+   ],
+   "hyperChargeNames": [
+    "Hyperbearing"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": true,
+    "starPower": true,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29000606,
+     "name": "GUMMYBEAR NITA"
+    }
+   }
+  },
+  {
+   "name": "DYNAMIKE",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 654,
+   "highestTrophies": 657,
+   "gadgetNames": [
+    "Fidget Spinner",
+    "Satchel Charge"
+   ],
+   "starPowerNames": [
+    "Dyna-jump",
+    "Demolition"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Gadget Cooldown (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000056,
+     "name": "SANTA MIKE"
+    }
+   }
+  },
+  {
+   "name": "EL PRIMO",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 762,
+   "highestTrophies": 762,
+   "gadgetNames": [
+    "Suplex Supplement",
+    "Asteroid Belt"
+   ],
+   "starPowerNames": [
+    "El Fuego",
+    "Meteor Rush"
+   ],
+   "hyperChargeNames": [
+    "Gravity Leap"
+   ],
+   "gears": [
+    "Speed (level 3)",
+    "Health (level 3)"
+   ],
+   "buffies": {
+    "gadget": true,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000128,
+     "name": "EL BROWN"
+    }
+   }
+  },
+  {
+   "name": "MORTIS",
+   "power": 10,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 683,
+   "highestTrophies": 827,
+   "gadgetNames": [
+    "Combo Spinner",
+    "Creature Of The Night"
+   ],
+   "starPowerNames": [
+    "Creepy Harvest",
+    "Coiled Snake"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Damage (level 3)",
+    "Gadget Cooldown (level 3)"
+   ],
+   "buffies": {
+    "gadget": true,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000228,
+     "name": "TRUE GOLD MORTIS"
+    }
+   }
+  },
+  {
+   "name": "CROW",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 564,
+   "highestTrophies": 669,
+   "gadgetNames": [
+    "Instapoison",
+    "Slowing Toxin"
+   ],
+   "starPowerNames": [
+    "Extra Toxic",
+    "Carrion Crow"
+   ],
+   "hyperChargeNames": [
+    "Utility Knives"
+   ],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000095,
+     "name": "MECHA CROW"
+    }
+   }
+  },
+  {
+   "name": "POCO",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 550,
+   "highestTrophies": 575,
+   "gadgetNames": [
+    "Tuning Fork",
+    "Protective Tunes"
+   ],
+   "starPowerNames": [
+    "Da Capo!",
+    "Screeching Solo"
+   ],
+   "hyperChargeNames": [
+    "Medic's Melody"
+   ],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000214,
+     "name": "POCO STARR"
+    }
+   }
+  },
+  {
+   "name": "BO",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 753,
+   "highestTrophies": 758,
+   "gadgetNames": [
+    "Super Totem",
+    "Tripwire"
+   ],
+   "starPowerNames": [
+    "Circling Eagle",
+    "Snare A Bear"
+   ],
+   "hyperChargeNames": [
+    "Catch A Bear"
+   ],
+   "gears": [
+    "Speed (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000099,
+     "name": "GOLD MECHA BO"
+    }
+   }
+  },
+  {
+   "name": "PIPER",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1223,
+   "highestTrophies": 1223,
+   "gadgetNames": [
+    "Auto Aimer",
+    "Homemade Recipe"
+   ],
+   "starPowerNames": [
+    "Ambush",
+    "Snappy Sniping"
+   ],
+   "hyperChargeNames": [
+    "Boppin'"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Speed (level 3)",
+    "Gadget Cooldown (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000120,
+     "name": "CALAVERA PIPER"
+    }
+   }
+  },
+  {
+   "name": "PAM",
+   "power": 10,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 518,
+   "highestTrophies": 557,
+   "gadgetNames": [
+    "Pulse Modulator",
+    "Scrapsucker"
+   ],
+   "starPowerNames": [
+    "Mama's Hug",
+    "Mama's Squeeze"
+   ],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000179,
+     "name": "HOLIDAY PAM"
+    }
+   }
+  },
+  {
+   "name": "TARA",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 509,
+   "highestTrophies": 605,
+   "gadgetNames": [
+    "Psychic Enhancer",
+    "Support From Beyond"
+   ],
+   "starPowerNames": [
+    "Black Portal",
+    "Healing Shade"
+   ],
+   "hyperChargeNames": [
+    "Supermassive"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Pet Power (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000509,
+     "name": "TEMPEST TARA"
+    }
+   }
+  },
+  {
+   "name": "DARRYL",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 563,
+   "highestTrophies": 958,
+   "gadgetNames": [
+    "Recoiling Rotator",
+    "Tar Barrel"
+   ],
+   "starPowerNames": [
+    "Steel Hoops",
+    "Rolling Reload"
+   ],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000070,
+     "name": "DUMPLING DARRYL"
+    }
+   }
+  },
+  {
+   "name": "PENNY",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 504,
+   "highestTrophies": 554,
+   "gadgetNames": [
+    "Salty Barrel",
+    "Trusty Spyglass"
+   ],
+   "starPowerNames": [
+    "Heavy Coffers",
+    "Master Blaster"
+   ],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000274,
+     "name": "SMUGGLER PENNY"
+    }
+   }
+  },
+  {
+   "name": "FRANK",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 777,
+   "highestTrophies": 777,
+   "gadgetNames": [
+    "Active Noise Canceling",
+    "Irresistible Attraction"
+   ],
+   "starPowerNames": [
+    "Power Grab",
+    "Sponge"
+   ],
+   "hyperChargeNames": [
+    "Seismic Smash"
+   ],
+   "gears": [
+    "Health (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": true,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29000226,
+     "name": "TRUE SILVER FRANK"
+    }
+   }
+  },
+  {
+   "name": "GENE",
+   "power": 10,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 568,
+   "highestTrophies": 864,
+   "gadgetNames": [
+    "Lamp Blowout",
+    "Vengeful Spirits"
+   ],
+   "starPowerNames": [
+    "Magic Puffs",
+    "Spirit Slap"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Damage (level 3)",
+    "Talk To The Hand (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000172,
+     "name": "EVIL GENE"
+    }
+   }
+  },
+  {
+   "name": "TICK",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 548,
+   "highestTrophies": 601,
+   "gadgetNames": [
+    "Mine Mania",
+    "Last Hurrah"
+   ],
+   "starPowerNames": [
+    "Well Oiled",
+    "Automa-tick Reload"
+   ],
+   "hyperChargeNames": [
+    "Headstrong"
+   ],
+   "gears": [
+    "Thicc Head (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000247,
+     "name": "TRUE SILVER TICK"
+    }
+   }
+  },
+  {
+   "name": "LEON",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 671,
+   "highestTrophies": 758,
+   "gadgetNames": [
+    "Clone Projector",
+    "Lollipop Drop"
+   ],
+   "starPowerNames": [
+    "Smoke Trails",
+    "Invisiheal"
+   ],
+   "hyperChargeNames": [
+    "Limbo"
+   ],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000126,
+     "name": "WEREWOLF LEON"
+    }
+   }
+  },
+  {
+   "name": "ROSA",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 585,
+   "highestTrophies": 665,
+   "gadgetNames": [
+    "Grow Light",
+    "Unfriendly Bushes"
+   ],
+   "starPowerNames": [
+    "Plant Life",
+    "Thorny Gloves"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Speed (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000215,
+     "name": "BRAWL-O-WEEN ROSA"
+    }
+   }
+  },
+  {
+   "name": "CARL",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 575,
+   "highestTrophies": 750,
+   "gadgetNames": [
+    "Heat Ejector",
+    "Flying Hook"
+   ],
+   "starPowerNames": [
+    "Power Throw",
+    "Protective Pirouette"
+   ],
+   "hyperChargeNames": [
+    "Flamespin"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000093,
+     "name": "ROAD RAGE CARL"
+    }
+   }
+  },
+  {
+   "name": "BIBI",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1028,
+   "highestTrophies": 1028,
+   "gadgetNames": [
+    "Vitamin Booster",
+    "Extra Sticky"
+   ],
+   "starPowerNames": [
+    "Home Run",
+    "Batting Stance"
+   ],
+   "hyperChargeNames": [
+    "Out Of Bounds"
+   ],
+   "gears": [
+    "Speed (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": true,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001930,
+     "name": "BLACK HOLE BIBI"
+    }
+   }
+  },
+  {
+   "name": "8-BIT",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 782,
+   "highestTrophies": 872,
+   "gadgetNames": [
+    "Cheat Cartridge",
+    "Extra Credits"
+   ],
+   "starPowerNames": [
+    "Boosted Booster",
+    "Plugged In"
+   ],
+   "hyperChargeNames": [
+    "Aimbot"
+   ],
+   "gears": [
+    "Damage (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": true,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000106,
+     "name": "8-BIT"
+    }
+   }
+  },
+  {
+   "name": "SANDY",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 638,
+   "highestTrophies": 935,
+   "gadgetNames": [
+    "Sleep Stimulator",
+    "Sweet Dreams"
+   ],
+   "starPowerNames": [
+    "Rude Sands",
+    "Healing Winds"
+   ],
+   "hyperChargeNames": [
+    "Swift Winds"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Exhausting Storm (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000210,
+     "name": "SUGAR RUSH SANDY"
+    }
+   }
+  },
+  {
+   "name": "BEA",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 532,
+   "highestTrophies": 688,
+   "gadgetNames": [
+    "Honey Molasses",
+    "Rattled Hive"
+   ],
+   "starPowerNames": [
+    "Insta Beaload",
+    "Honeycomb"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Vision (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000188,
+     "name": "MEGA BEETLE BEA"
+    }
+   }
+  },
+  {
+   "name": "EMZ",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 564,
+   "highestTrophies": 609,
+   "gadgetNames": [
+    "Friendzoner",
+    "Acid Spray"
+   ],
+   "starPowerNames": [
+    "Bad Karma",
+    "Hype"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Damage (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000209,
+     "name": "SUPER FAN EMZ"
+    }
+   }
+  },
+  {
+   "name": "MR. P",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1035,
+   "highestTrophies": 1040,
+   "gadgetNames": [
+    "Service Bell",
+    "Porter Reinforcements"
+   ],
+   "starPowerNames": [
+    "Handle With Care",
+    "Revolving Door"
+   ],
+   "hyperChargeNames": [
+    "Super Porters! Assemble!"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": true,
+    "starPower": true,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29000152,
+     "name": "AGENT P"
+    }
+   }
+  },
+  {
+   "name": "MAX",
+   "power": 10,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 603,
+   "highestTrophies": 760,
+   "gadgetNames": [
+    "Phase Shifter",
+    "Sneaky Sneakers"
+   ],
+   "starPowerNames": [
+    "Super Charged",
+    "Run N Gun"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Damage (level 3)",
+    "Vision (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": true,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000202,
+     "name": "STREETWEAR MAX"
+    }
+   }
+  },
+  {
+   "name": "JACKY",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 617,
+   "highestTrophies": 1014,
+   "gadgetNames": [
+    "Pneumatic Booster",
+    "Rebuild"
+   ],
+   "starPowerNames": [
+    "Counter Crush",
+    "Hardy Hard Hat"
+   ],
+   "hyperChargeNames": [
+    "Seismic Event"
+   ],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000846,
+     "name": "WAVE HOPPER JACKY"
+    }
+   }
+  },
+  {
+   "name": "GALE",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 621,
+   "highestTrophies": 625,
+   "gadgetNames": [
+    "North Wind Wall",
+    "Twister"
+   ],
+   "starPowerNames": [
+    "Blustery Blow",
+    "Freezing Snow"
+   ],
+   "hyperChargeNames": [
+    "Raging Blizzard"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Speed (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29000180,
+     "name": "MERCHANT GALE"
+    }
+   }
+  },
+  {
+   "name": "NANI",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 659,
+   "highestTrophies": 659,
+   "gadgetNames": [
+    "Warpin' Time",
+    "Return To Sender"
+   ],
+   "starPowerNames": [
+    "Autofocus",
+    "Tempered Steel"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001416,
+     "name": "SNOW GLOBE NANI"
+    }
+   }
+  },
+  {
+   "name": "SPROUT",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 608,
+   "highestTrophies": 691,
+   "gadgetNames": [
+    "Garden Mulcher",
+    "Transplant"
+   ],
+   "starPowerNames": [
+    "Overgrowth",
+    "Photosynthesis"
+   ],
+   "hyperChargeNames": [
+    "Thorns"
+   ],
+   "gears": [
+    "Super Charge (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000378,
+     "name": "EMERALD PRINCE SPROUT"
+    }
+   }
+  },
+  {
+   "name": "SURGE",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 752,
+   "highestTrophies": 752,
+   "gadgetNames": [
+    "Power Surge",
+    "Power Shield"
+   ],
+   "starPowerNames": [
+    "To The Max!",
+    "Serve Ice Cold"
+   ],
+   "hyperChargeNames": [
+    "Juiced Up!"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Speed (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": true,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000203,
+     "name": "MECHA PALADIN SURGE"
+    }
+   }
+  },
+  {
+   "name": "COLETTE",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 805,
+   "highestTrophies": 805,
+   "gadgetNames": [
+    "Na-ah!",
+    "Gotcha!"
+   ],
+   "starPowerNames": [
+    "Push It",
+    "Mass Tax"
+   ],
+   "hyperChargeNames": [
+    "Teen Spirit"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": true,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000212,
+     "name": "TRIXIE COLETTE"
+    }
+   }
+  },
+  {
+   "name": "AMBER",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 566,
+   "highestTrophies": 854,
+   "gadgetNames": [
+    "Fire Starters",
+    "Dancing Flames"
+   ],
+   "starPowerNames": [
+    "Wild Flames",
+    "Scorchin' Siphon"
+   ],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000597,
+     "name": "FROST QUEEN AMBER"
+    }
+   }
+  },
+  {
+   "name": "LOU",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1027,
+   "highestTrophies": 1031,
+   "gadgetNames": [
+    "Ice Block",
+    "Avalanche"
+   ],
+   "starPowerNames": [
+    "Cold Snap",
+    "Hypothermia"
+   ],
+   "hyperChargeNames": [
+    "Slushie Storm"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": true,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29000237,
+     "name": "KING LOU"
+    }
+   }
+  },
+  {
+   "name": "BYRON",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1005,
+   "highestTrophies": 1026,
+   "gadgetNames": [
+    "Shot In The Arm",
+    "Booster Shots"
+   ],
+   "starPowerNames": [
+    "Malaise",
+    "Injection"
+   ],
+   "hyperChargeNames": [
+    "Unstable Concoction"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000357,
+     "name": "WIZARD BYRON"
+    }
+   }
+  },
+  {
+   "name": "EDGAR",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1946,
+   "highestTrophies": 1956,
+   "gadgetNames": [
+    "Let's Fly",
+    "Hardcore"
+   ],
+   "starPowerNames": [
+    "Hard Landing",
+    "Fisticuffs"
+   ],
+   "hyperChargeNames": [
+    "Outburst"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": true,
+    "starPower": true,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29000240,
+     "name": "EDGAR"
+    }
+   }
+  },
+  {
+   "name": "RUFFS",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 630,
+   "highestTrophies": 630,
+   "gadgetNames": [
+    "Take Cover",
+    "Air Support"
+   ],
+   "starPowerNames": [
+    "Air Superiority",
+    "Field Promotion"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001284,
+     "name": "TEEN RUFFS"
+    }
+   }
+  },
+  {
+   "name": "STU",
+   "power": 10,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 1006,
+   "highestTrophies": 1009,
+   "gadgetNames": [
+    "Speed Zone",
+    "Breakthrough"
+   ],
+   "starPowerNames": [
+    "Zero Drag",
+    "Gaso-heal"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001462,
+     "name": "CRIME LORD STU"
+    }
+   }
+  },
+  {
+   "name": "BELLE",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 538,
+   "highestTrophies": 542,
+   "gadgetNames": [
+    "Nest Egg",
+    "Reverse Polarity"
+   ],
+   "starPowerNames": [
+    "Positive Feedback",
+    "Grounded"
+   ],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000271,
+     "name": "BELLE"
+    }
+   }
+  },
+  {
+   "name": "SQUEAK",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 756,
+   "highestTrophies": 766,
+   "gadgetNames": [
+    "Windup",
+    "Residue"
+   ],
+   "starPowerNames": [
+    "Chain Reaction",
+    "Super Sticky"
+   ],
+   "hyperChargeNames": [
+    "Bouncy Blob"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001107,
+     "name": "SCARAB SQUEAK"
+    }
+   }
+  },
+  {
+   "name": "GROM",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 367,
+   "highestTrophies": 374,
+   "gadgetNames": [
+    "Watchtower",
+    "Radio Check"
+   ],
+   "starPowerNames": [
+    "Foot Patrol",
+    "X-factor"
+   ],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000587,
+     "name": "FRANKENGROM"
+    }
+   }
+  },
+  {
+   "name": "BUZZ",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1000,
+   "highestTrophies": 1002,
+   "gadgetNames": [
+    "Reserve Buoy",
+    "X-ray-shades"
+   ],
+   "starPowerNames": [
+    "Tougher Torpedo",
+    "Eyes Sharp"
+   ],
+   "hyperChargeNames": [
+    "Buzzwatch"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Health (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000824,
+     "name": "GODZILLA BUZZ"
+    }
+   }
+  },
+  {
+   "name": "GRIFF",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 755,
+   "highestTrophies": 755,
+   "gadgetNames": [
+    "Piggy Bank",
+    "Coin Shower"
+   ],
+   "starPowerNames": [
+    "Keep The Change",
+    "Business Resilience"
+   ],
+   "hyperChargeNames": [
+    "Tax Rebate"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29000610,
+     "name": "HIGH SCORE GRIFF"
+    }
+   }
+  },
+  {
+   "name": "ASH",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 323,
+   "highestTrophies": 330,
+   "gadgetNames": [
+    "Chill Pill",
+    "Rotten Banana"
+   ],
+   "starPowerNames": [
+    "First Bash",
+    "Mad As Heck"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000599,
+     "name": "PI\u00d1ATA ASH"
+    }
+   }
+  },
+  {
+   "name": "MEG",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 679,
+   "highestTrophies": 773,
+   "gadgetNames": [
+    "Jolting Volts",
+    "Repurpose"
+   ],
+   "starPowerNames": [
+    "Force Field",
+    "Heavy Metal"
+   ],
+   "hyperChargeNames": [
+    "Tungsten Toughness"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000661,
+     "name": "JAGUAR SPIRIT MEG"
+    }
+   }
+  },
+  {
+   "name": "LOLA",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 355,
+   "highestTrophies": 360,
+   "gadgetNames": [
+    "Freeze Frame",
+    "Stunt Double"
+   ],
+   "starPowerNames": [
+    "Improvise",
+    "Sealed With A Kiss"
+   ],
+   "hyperChargeNames": [
+    "Inflated Ego"
+   ],
+   "gears": [
+    "Reload Speed (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001048,
+     "name": "LOOPY LOLA"
+    }
+   }
+  },
+  {
+   "name": "FANG",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1636,
+   "highestTrophies": 1645,
+   "gadgetNames": [
+    "Corn-fu",
+    "Roundhouse Kick"
+   ],
+   "starPowerNames": [
+    "Fresh Kicks",
+    "Divine Soles"
+   ],
+   "hyperChargeNames": [
+    "Dragon Kick"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Gadget Cooldown (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000418,
+     "name": "FANG"
+    }
+   }
+  },
+  {
+   "name": "EVE",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 757,
+   "highestTrophies": 757,
+   "gadgetNames": [
+    "Gotta Go!",
+    "Motherly Love"
+   ],
+   "starPowerNames": [
+    "Unnatural Order",
+    "Happy Surprise"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Quadruplets (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000478,
+     "name": "SPIKY EVE"
+    }
+   }
+  },
+  {
+   "name": "JANET",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 447,
+   "highestTrophies": 451,
+   "gadgetNames": [
+    "Drop The Bass",
+    "Backstage Pass"
+   ],
+   "starPowerNames": [
+    "Stage View",
+    "Vocal Warm Up"
+   ],
+   "hyperChargeNames": [
+    "Magnum Opus"
+   ],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001055,
+     "name": "JOLLY JANET"
+    }
+   }
+  },
+  {
+   "name": "BONNIE",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 640,
+   "highestTrophies": 645,
+   "gadgetNames": [
+    "Sugar Rush",
+    "Crash Test"
+   ],
+   "starPowerNames": [
+    "Black Powder",
+    "Wisdom Tooth"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Super Charge (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000691,
+     "name": "FOOTBONNIE"
+    }
+   }
+  },
+  {
+   "name": "OTIS",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 563,
+   "highestTrophies": 565,
+   "gadgetNames": [
+    "Dormant Star",
+    "Phat Splatter"
+   ],
+   "starPowerNames": [
+    "Stencil Glue",
+    "Ink Refills"
+   ],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000533,
+     "name": "OTIS"
+    }
+   }
+  },
+  {
+   "name": "SAM",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 322,
+   "highestTrophies": 326,
+   "gadgetNames": [
+    "Magnetic Field",
+    "Pulse Repellent"
+   ],
+   "starPowerNames": [
+    "Hearty Recovery",
+    "Remote Recharge"
+   ],
+   "hyperChargeNames": [
+    "Hyper Fist"
+   ],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000715,
+     "name": "DARK CLOWN SAM"
+    }
+   }
+  },
+  {
+   "name": "GUS",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 544,
+   "highestTrophies": 545,
+   "gadgetNames": [
+    "Kooky Popper",
+    "Knockback Spirit"
+   ],
+   "starPowerNames": [
+    "Health Bonanza",
+    "Spirit Animal"
+   ],
+   "hyperChargeNames": [
+    "Spooky Pop"
+   ],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": true,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29000959,
+     "name": "GRUESOME GUS"
+    }
+   }
+  },
+  {
+   "name": "BUSTER",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 515,
+   "highestTrophies": 537,
+   "gadgetNames": [
+    "Utility Belt",
+    "Slo-mo Replay"
+   ],
+   "starPowerNames": [
+    "Blockbuster",
+    "Kevlar Vest"
+   ],
+   "hyperChargeNames": [
+    "Plot Armor"
+   ],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000594,
+     "name": "CHAINSAW BUSTER"
+    }
+   }
+  },
+  {
+   "name": "CHESTER",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 511,
+   "highestTrophies": 552,
+   "gadgetNames": [
+    "Prankster's Surprise",
+    "Candy Beans"
+   ],
+   "starPowerNames": [
+    "Single Bell'o'mania",
+    "Jester's Privilege"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000609,
+     "name": "DARK CHESTER"
+    }
+   }
+  },
+  {
+   "name": "GRAY",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 509,
+   "highestTrophies": 511,
+   "gadgetNames": [
+    "Walking Cane",
+    "Grand Piano"
+   ],
+   "starPowerNames": [
+    "Fake Injury",
+    "New Perspective"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000614,
+     "name": "RUNAWAY GRAY"
+    }
+   }
+  },
+  {
+   "name": "MANDY",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 508,
+   "highestTrophies": 518,
+   "gadgetNames": [
+    "Caramelize",
+    "Cookie Crumbs"
+   ],
+   "starPowerNames": [
+    "In My Sights",
+    "Gobstopper"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Gadget Cooldown (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000608,
+     "name": "MAGMA MANDY"
+    }
+   }
+  },
+  {
+   "name": "R-T",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 232,
+   "highestTrophies": 233,
+   "gadgetNames": [
+    "Out Of Line",
+    "Hacks!"
+   ],
+   "starPowerNames": [
+    "Quick Maths",
+    "Recording"
+   ],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000627,
+     "name": "R-T"
+    }
+   }
+  },
+  {
+   "name": "WILLOW",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 508,
+   "highestTrophies": 508,
+   "gadgetNames": [
+    "Spellbound",
+    "Dive"
+   ],
+   "starPowerNames": [
+    "Love Is Blind",
+    "Obsession"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000638,
+     "name": "AXL WILLOW"
+    }
+   }
+  },
+  {
+   "name": "MAISIE",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 357,
+   "highestTrophies": 357,
+   "gadgetNames": [
+    "Disengage!",
+    "Finish Them!"
+   ],
+   "starPowerNames": [
+    "Pinpoint Precision",
+    "Tremors"
+   ],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000664,
+     "name": "MAISIE"
+    }
+   }
+  },
+  {
+   "name": "HANK",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1371,
+   "highestTrophies": 1372,
+   "gadgetNames": [
+    "Water Balloons",
+    "Barricade"
+   ],
+   "starPowerNames": [
+    "It's Gonna Blow",
+    "Take Cover!"
+   ],
+   "hyperChargeNames": [
+    "Homing Fish-iles"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000952,
+     "name": "MOON GUARDIAN HANK"
+    }
+   }
+  },
+  {
+   "name": "CORDELIUS",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 586,
+   "highestTrophies": 588,
+   "gadgetNames": [
+    "Replanting",
+    "Poison Mushroom"
+   ],
+   "starPowerNames": [
+    "Comboshrooms",
+    "Mushroom Kingdom"
+   ],
+   "hyperChargeNames": [
+    "Complete Darkness"
+   ],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000792,
+     "name": "ODIN\nCORDELIUS"
+    }
+   }
+  },
+  {
+   "name": "DOUG",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 733,
+   "highestTrophies": 736,
+   "gadgetNames": [
+    "Double Sausage",
+    "Extra Mustard"
+   ],
+   "starPowerNames": [
+    "Fast Food",
+    "Self Service"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Health (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001768,
+     "name": "J\u00d6RMUNGANDR DOUG"
+    }
+   }
+  },
+  {
+   "name": "PEARL",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 600,
+   "highestTrophies": 603,
+   "gadgetNames": [
+    "Overcooked",
+    "Made With Love"
+   ],
+   "starPowerNames": [
+    "Heat Retention",
+    "Heat Shield"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Gadget Cooldown (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000696,
+     "name": "PEARL"
+    }
+   }
+  },
+  {
+   "name": "CHUCK",
+   "power": 8,
+   "gadgets": 2,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 255,
+   "highestTrophies": 255,
+   "gadgetNames": [
+    "Rerouting",
+    "Ghost Train"
+   ],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": true,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000710,
+     "name": "INFERNO CHUCK"
+    }
+   }
+  },
+  {
+   "name": "CHARLIE",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 707,
+   "highestTrophies": 707,
+   "gadgetNames": [
+    "Spiders",
+    "Personal Space"
+   ],
+   "starPowerNames": [
+    "Digestive",
+    "Slimy"
+   ],
+   "hyperChargeNames": [
+    "Pestilence"
+   ],
+   "gears": [
+    "Health (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000815,
+     "name": "VIRUS CHARLIE"
+    }
+   }
+  },
+  {
+   "name": "MICO",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 1000,
+   "highestTrophies": 1008,
+   "gadgetNames": [
+    "Clipping Scream",
+    "Presto"
+   ],
+   "starPowerNames": [
+    "Monkey Business",
+    "Record Smash"
+   ],
+   "hyperChargeNames": [
+    "Sound Check"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000746,
+     "name": "MACARON MICO"
+    }
+   }
+  },
+  {
+   "name": "KIT",
+   "power": 10,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 1006,
+   "highestTrophies": 1011,
+   "gadgetNames": [
+    "Cardboard Box",
+    "Cheeseburger"
+   ],
+   "starPowerNames": [
+    "Power Hungry",
+    "Overly Attached"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Gadget Cooldown (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000756,
+     "name": "KITBOXER"
+    }
+   }
+  },
+  {
+   "name": "LARRY & LAWRIE",
+   "power": 10,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 766,
+   "highestTrophies": 766,
+   "gadgetNames": [
+    "Order: Swap",
+    "Order: Fall Back"
+   ],
+   "starPowerNames": [
+    "Protocol: Protect",
+    "Protocol: Assist"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000819,
+     "name": "GLITCH\nLARRY & LAWRIE"
+    }
+   }
+  },
+  {
+   "name": "MELODIE",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 750,
+   "highestTrophies": 750,
+   "gadgetNames": [
+    "Perfect Pitch",
+    "Interlude"
+   ],
+   "starPowerNames": [
+    "Fast Beats",
+    "Extended Mix"
+   ],
+   "hyperChargeNames": [
+    "Flash Mob"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000810,
+     "name": "SIF MELODIE"
+    }
+   }
+  },
+  {
+   "name": "ANGELO",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 693,
+   "highestTrophies": 695,
+   "gadgetNames": [
+    "Stinging Flight",
+    "Master Fletcher"
+   ],
+   "starPowerNames": [
+    "Empower",
+    "Flow"
+   ],
+   "hyperChargeNames": [
+    "In My Element"
+   ],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000776,
+     "name": "ANGELO"
+    }
+   }
+  },
+  {
+   "name": "DRACO",
+   "power": 8,
+   "gadgets": 2,
+   "starPowers": 0,
+   "hyperCharges": 1,
+   "trophies": 243,
+   "highestTrophies": 243,
+   "gadgetNames": [
+    "Upper Cut",
+    "Last Stand"
+   ],
+   "starPowerNames": [],
+   "hyperChargeNames": [
+    "Fire And Flames"
+   ],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000853,
+     "name": "DRACO"
+    }
+   }
+  },
+  {
+   "name": "LILY",
+   "power": 8,
+   "gadgets": 2,
+   "starPowers": 0,
+   "hyperCharges": 1,
+   "trophies": 231,
+   "highestTrophies": 232,
+   "gadgetNames": [
+    "Vanish",
+    "Repot"
+   ],
+   "starPowerNames": [],
+   "hyperChargeNames": [
+    "Germinate"
+   ],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000854,
+     "name": "LILY"
+    }
+   }
+  },
+  {
+   "name": "BERRY",
+   "power": 8,
+   "gadgets": 1,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 200,
+   "highestTrophies": 201,
+   "gadgetNames": [
+    "Secret Formula"
+   ],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": true,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000918,
+     "name": "BERRY"
+    }
+   }
+  },
+  {
+   "name": "CLANCY",
+   "power": 9,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 0,
+   "trophies": 192,
+   "highestTrophies": 192,
+   "gadgetNames": [
+    "Snappy Shooting",
+    "Tactical Retreat"
+   ],
+   "starPowerNames": [
+    "Recon",
+    "Pumping Up"
+   ],
+   "hyperChargeNames": [],
+   "gears": [
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000921,
+     "name": "HIGH STAKES CLANCY"
+    }
+   }
+  },
+  {
+   "name": "MOE",
+   "power": 1,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 25,
+   "highestTrophies": 25,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000941,
+     "name": "MOE"
+    }
+   }
+  },
+  {
+   "name": "KENJI",
+   "power": 4,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 108,
+   "highestTrophies": 108,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29000968,
+     "name": "KENJI"
+    }
+   }
+  },
+  {
+   "name": "SHADE",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 596,
+   "highestTrophies": 596,
+   "gadgetNames": [
+    "Longarms",
+    "Jump Scare"
+   ],
+   "starPowerNames": [
+    "Spooky Speedster",
+    "Hardened Hoodie"
+   ],
+   "hyperChargeNames": [
+    "The Frightener"
+   ],
+   "gears": [
+    "Health (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": true,
+    "hyperCharge": true
+   },
+   "extra": {
+    "skin": {
+     "id": 29001830,
+     "name": "JOLLY GHOST SHADE"
+    }
+   }
+  },
+  {
+   "name": "JUJU",
+   "power": 6,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 13,
+   "highestTrophies": 13,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001024,
+     "name": "JUJU"
+    }
+   }
+  },
+  {
+   "name": "MEEPLE",
+   "power": 7,
+   "gadgets": 2,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 76,
+   "highestTrophies": 76,
+   "gadgetNames": [
+    "Mansions Of Meeple",
+    "Ragequit"
+   ],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001085,
+     "name": "MEEPLE"
+    }
+   }
+  },
+  {
+   "name": "OLLIE",
+   "power": 1,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 0,
+   "highestTrophies": 0,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001086,
+     "name": "OLLIE"
+    }
+   }
+  },
+  {
+   "name": "LUMI",
+   "power": 11,
+   "gadgets": 1,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 481,
+   "highestTrophies": 483,
+   "gadgetNames": [
+    "Grim And Frostbitten"
+   ],
+   "starPowerNames": [
+    "42% Burnt",
+    "Half-time"
+   ],
+   "hyperChargeNames": [
+    "Drum Solo"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001094,
+     "name": "LUMI"
+    }
+   }
+  },
+  {
+   "name": "FINX",
+   "power": 1,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 91,
+   "highestTrophies": 91,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001095,
+     "name": "FINX"
+    }
+   }
+  },
+  {
+   "name": "JAE-YONG",
+   "power": 1,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 1,
+   "trophies": 48,
+   "highestTrophies": 48,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [
+    "Crowd-pleaser"
+   ],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001155,
+     "name": "JAE-YONG"
+    }
+   }
+  },
+  {
+   "name": "KAZE",
+   "power": 2,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 0,
+   "highestTrophies": 0,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001156,
+     "name": "KAZE"
+    }
+   }
+  },
+  {
+   "name": "ALLI",
+   "power": 7,
+   "gadgets": 2,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 159,
+   "highestTrophies": 159,
+   "gadgetNames": [
+    "Feed The Gators",
+    "Cold-blooded"
+   ],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001246,
+     "name": "ALLI"
+    }
+   }
+  },
+  {
+   "name": "TRUNK",
+   "power": 1,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 66,
+   "highestTrophies": 66,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001249,
+     "name": "TRUNK"
+    }
+   }
+  },
+  {
+   "name": "MINA",
+   "power": 5,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 60,
+   "highestTrophies": 60,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001291,
+     "name": "MINA"
+    }
+   }
+  },
+  {
+   "name": "ZIGGY",
+   "power": 1,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 0,
+   "highestTrophies": 0,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001292,
+     "name": "ZIGGY"
+    }
+   }
+  },
+  {
+   "name": "PIERCE",
+   "power": 6,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 228,
+   "highestTrophies": 228,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001340,
+     "name": "PIERCE"
+    }
+   }
+  },
+  {
+   "name": "GIGI",
+   "power": 3,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 0,
+   "highestTrophies": 0,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001341,
+     "name": "GIGI"
+    }
+   }
+  },
+  {
+   "name": "GLOWY",
+   "power": 5,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 34,
+   "highestTrophies": 34,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001400,
+     "name": "GLOWY"
+    }
+   }
+  },
+  {
+   "name": "SIRIUS",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 392,
+   "highestTrophies": 392,
+   "gadgetNames": [
+    "A Starr Is Born",
+    "Master Of Shadows"
+   ],
+   "starPowerNames": [
+    "Dusk Runners",
+    "The Darkest Starr"
+   ],
+   "hyperChargeNames": [
+    "Unlimited Power!"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001401,
+     "name": "SIRIUS"
+    }
+   }
+  },
+  {
+   "name": "NAJIA",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 746,
+   "highestTrophies": 749,
+   "gadgetNames": [
+    "Poison Puddles",
+    "Najia Jar"
+   ],
+   "starPowerNames": [
+    "Poisonous Protector",
+    "Venomous"
+   ],
+   "hyperChargeNames": [
+    "Twin Snakes"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001510,
+     "name": "NAJIA"
+    }
+   }
+  },
+  {
+   "name": "DAMIAN",
+   "power": 3,
+   "gadgets": 1,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 0,
+   "highestTrophies": 0,
+   "gadgetNames": [
+    "Wall Of Sound"
+   ],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001564,
+     "name": "DAMIAN"
+    }
+   }
+  },
+  {
+   "name": "STARR NOVA",
+   "power": 1,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 42,
+   "highestTrophies": 42,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001599,
+     "name": "STARR NOVA"
+    }
+   }
+  },
+  {
+   "name": "BOLT",
+   "power": 1,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 10,
+   "highestTrophies": 10,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001620,
+     "name": "BOLT"
+    }
+   }
+  },
+  {
+   "name": "NORI",
+   "power": 8,
+   "gadgets": 2,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 174,
+   "highestTrophies": 175,
+   "gadgetNames": [
+    "Sushi Snack",
+    "Gonna Need A Bigger Net"
+   ],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [
+    "Vision (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001640,
+     "name": "NORI"
+    }
+   }
+  },
+  {
+   "name": "WENDY",
+   "power": 2,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 0,
+   "highestTrophies": 0,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001653,
+     "name": "WENDY"
+    }
+   }
+  },
+  {
+   "name": "COSMO",
+   "power": 4,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 10,
+   "highestTrophies": 10,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001756,
+     "name": "COSMO"
+    }
+   }
+  },
+  {
+   "name": "VINCE",
+   "power": 11,
+   "gadgets": 2,
+   "starPowers": 2,
+   "hyperCharges": 1,
+   "trophies": 580,
+   "highestTrophies": 582,
+   "gadgetNames": [
+    "Hot Coffee",
+    "Metamothosis"
+   ],
+   "starPowerNames": [
+    "Come To Papa",
+    "Bug Bandage"
+   ],
+   "hyperChargeNames": [
+    "Bug Swarm"
+   ],
+   "gears": [
+    "Damage (level 3)",
+    "Shield (level 3)"
+   ],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001757,
+     "name": "VINCE"
+    }
+   }
+  },
+  {
+   "name": "THUNDER FROGS",
+   "power": 7,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 45,
+   "highestTrophies": 45,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001883,
+     "name": "THUNDER FROGS"
+    }
+   }
+  },
+  {
+   "name": "RUBY",
+   "power": 1,
+   "gadgets": 0,
+   "starPowers": 0,
+   "hyperCharges": 0,
+   "trophies": 0,
+   "highestTrophies": 0,
+   "gadgetNames": [],
+   "starPowerNames": [],
+   "hyperChargeNames": [],
+   "gears": [],
+   "buffies": {
+    "gadget": false,
+    "starPower": false,
+    "hyperCharge": false
+   },
+   "extra": {
+    "skin": {
+     "id": 29001886,
+     "name": "RUBY"
+    }
+   }
+  }
+ ],
+ "battles": [
+  {
+   "time": "20261222T064130.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "type": "ranked",
+   "result": "defeat",
+   "me": "NAJIA",
+   "allies": [
+    "REY",
+    "LOU"
+   ],
+   "enemies": [
+    "ANGELO",
+    "NAJIA",
+    "BELLE"
+   ],
+   "change": -3,
+   "bt": 749
+  },
+  {
+   "time": "20261222T063852.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "type": "ranked",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "COLT",
+    "REY"
+   ],
+   "enemies": [
+    "NORI",
+    "BYRON",
+    "JAE-YONG"
+   ],
+   "change": 10,
+   "bt": 739
+  },
+  {
+   "time": "20261222T063526.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "type": "ranked",
+   "result": "defeat",
+   "me": "NAJIA",
+   "allies": [
+    "COSMO",
+    "PIERCE"
+   ],
+   "enemies": [
+    "KENJI",
+    "TICK",
+    "NAJIA"
+   ],
+   "change": -3,
+   "bt": 742
+  },
+  {
+   "time": "20261222T063251.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "type": "ranked",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "EDGAR",
+    "PIERCE"
+   ],
+   "enemies": [
+    "RICO",
+    "REY",
+    "MANDY"
+   ],
+   "change": 16,
+   "bt": 726
+  },
+  {
+   "time": "20261222T063128.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "type": "ranked",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "MANDY",
+    "PIERCE"
+   ],
+   "enemies": [
+    "MANDY",
+    "RICO",
+    "MEEPLE"
+   ],
+   "change": 15,
+   "bt": 711
+  },
+  {
+   "time": "20261222T063007.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "type": "ranked",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "MANDY",
+    "REY"
+   ],
+   "enemies": [
+    "THUNDER FROGS",
+    "TICK",
+    "RUBY"
+   ],
+   "change": 14,
+   "bt": 697
+  },
+  {
+   "time": "20261222T062827.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "FANG",
+    "DAMIAN"
+   ],
+   "enemies": [
+    "GIGI",
+    "REY",
+    "COSMO"
+   ],
+   "change": 13,
+   "bt": 684
+  },
+  {
+   "time": "20261222T061225.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "type": "ranked",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "PIERCE",
+    "REY"
+   ],
+   "enemies": [
+    "REY",
+    "SIRIUS",
+    "R-T"
+   ],
+   "change": 12,
+   "bt": 672
+  },
+  {
+   "time": "20261222T060946.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "type": "ranked",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "REY",
+    "RICO"
+   ],
+   "enemies": [
+    "BYRON",
+    "MANDY",
+    "RUBY"
+   ],
+   "change": 11,
+   "bt": 661
+  },
+  {
+   "time": "20261222T060744.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "type": "ranked",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "SHELLY",
+    "PENNY"
+   ],
+   "enemies": [
+    "LILY",
+    "BULL",
+    "JAE-YONG"
+   ],
+   "change": 10,
+   "bt": 651
+  },
+  {
+   "time": "20261222T060626.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "type": "ranked",
+   "result": "defeat",
+   "me": "NITA",
+   "allies": [
+    "DYNAMIKE",
+    "BO"
+   ],
+   "enemies": [
+    "EDGAR",
+    "EMZ",
+    "BIBI"
+   ],
+   "change": -3,
+   "bt": 648
+  },
+  {
+   "time": "20261222T024255.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "JACKY",
+    "KIT"
+   ],
+   "enemies": [
+    "BEA",
+    "COLT",
+    "SURGE"
+   ],
+   "change": -10,
+   "bt": 1956
+  },
+  {
+   "time": "20261222T024054.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "JACKY",
+    "DYNAMIKE"
+   ],
+   "enemies": [
+    "POCO",
+    "MINA",
+    "BYRON"
+   ],
+   "change": 13,
+   "bt": 1943
+  },
+  {
+   "time": "20261222T023847.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "BOLT",
+    "BROCK"
+   ],
+   "enemies": [
+    "MAX",
+    "RICO",
+    "BROCK"
+   ],
+   "change": 12,
+   "bt": 1931
+  },
+  {
+   "time": "20261222T023718.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "JESSIE",
+    "REY"
+   ],
+   "enemies": [
+    "FANG",
+    "TARA",
+    "MORTIS"
+   ],
+   "change": null,
+   "bt": 1931
+  },
+  {
+   "time": "20261222T023252.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "GUS",
+    "GIGI"
+   ],
+   "enemies": [
+    "BIBI",
+    "SPIKE",
+    "EDGAR"
+   ],
+   "change": null,
+   "bt": 1931
+  },
+  {
+   "time": "20261222T022940.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "DYNAMIKE",
+    "BIBI"
+   ],
+   "enemies": [
+    "BUSTER",
+    "REY",
+    "8-BIT"
+   ],
+   "change": 11,
+   "bt": 1920
+  },
+  {
+   "time": "20261222T022720.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "COLT",
+    "STU"
+   ],
+   "enemies": [
+    "COLT",
+    "MICO",
+    "BOLT"
+   ],
+   "change": 10,
+   "bt": 1910
+  },
+  {
+   "time": "20261222T022606.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "CROW",
+    "PIPER"
+   ],
+   "enemies": [
+    "BIBI",
+    "COLETTE",
+    "STU"
+   ],
+   "change": -10,
+   "bt": 1920
+  },
+  {
+   "time": "20261222T022450.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "NORI",
+    "PIPER"
+   ],
+   "enemies": [
+    "MEG",
+    "DYNAMIKE",
+    "STU"
+   ],
+   "change": 11,
+   "bt": 1909
+  },
+  {
+   "time": "20261222T022339.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "type": "ranked",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "RICO",
+    "BO"
+   ],
+   "enemies": [
+    "COLETTE",
+    "BEA",
+    "PIERCE"
+   ],
+   "change": 10,
+   "bt": 1899
+  },
+  {
+   "time": "20261222T022229.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "type": "ranked",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "KENJI",
+    "SURGE"
+   ],
+   "enemies": [
+    "BIBI",
+    "SURGE",
+    "GRIFF"
+   ],
+   "change": -10,
+   "bt": 1909
+  },
+  {
+   "time": "20261222T022035.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "type": "ranked",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "EMZ",
+    "KENJI"
+   ],
+   "enemies": [
+    "CHESTER",
+    "STU",
+    "DYNAMIKE"
+   ],
+   "change": 10,
+   "bt": 1899
+  },
+  {
+   "time": "20261222T021859.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "type": "ranked",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "TICK",
+    "DYNAMIKE"
+   ],
+   "enemies": [
+    "PEARL",
+    "LOU",
+    "EMZ"
+   ],
+   "change": -10,
+   "bt": 1909
+  },
+  {
+   "time": "20261222T021721.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "type": "ranked",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "BIBI",
+    "STARR NOVA"
+   ],
+   "enemies": [
+    "DARRYL",
+    "EDGAR",
+    "SURGE"
+   ],
+   "change": 10,
+   "bt": 1899
+  }
+ ],
+ "events": [
+  {
+   "start": "20261221T080000.000Z",
+   "end": "20261222T080000.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321"
+  },
+  {
+   "start": "20261221T200000.000Z",
+   "end": "20261222T200000.000Z",
+   "mode": "soloShowdown",
+   "map": "Crossing the Coast"
+  },
+  {
+   "start": "20261222T000000.000Z",
+   "end": "20261223T000000.000Z",
+   "mode": "gemGrab",
+   "map": "Don't Leaf Me"
+  },
+  {
+   "start": "20261221T180000.000Z",
+   "end": "20261222T180000.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully"
+  },
+  {
+   "start": "20261221T200000.000Z",
+   "end": "20261222T200000.000Z",
+   "mode": "duoShowdown",
+   "map": "Crossing the Coast"
+  },
+  {
+   "start": "20261222T020000.000Z",
+   "end": "20261223T020000.000Z",
+   "mode": "knockout",
+   "map": "Chivalry"
+  },
+  {
+   "start": "20261221T160000.000Z",
+   "end": "20261222T160000.000Z",
+   "mode": "bounty",
+   "map": "Eye of the Beholder"
+  },
+  {
+   "start": "20261221T100000.000Z",
+   "end": "20261222T100000.000Z",
+   "mode": "airHockey",
+   "map": "Nullscapes"
+  },
+  {
+   "start": "20261221T200000.000Z",
+   "end": "20261222T200000.000Z",
+   "mode": "trioShowdown",
+   "map": "Crossing the Coast"
+  },
+  {
+   "start": "20261221T140000.000Z",
+   "end": "20261222T140000.000Z",
+   "mode": "brawlArena",
+   "map": "Triple Threat"
+  },
+  {
+   "start": "20261221T120000.000Z",
+   "end": "20261222T120000.000Z",
+   "mode": "knockout5V5",
+   "map": "Brawlerverse"
+  },
+  {
+   "start": "20261222T040000.000Z",
+   "end": "20261223T040000.000Z",
+   "mode": "deathmatch",
+   "map": "Time Flies"
+  },
+  {
+   "start": "20261222T060000.000Z",
+   "end": "20261222T080000.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles"
+  }
+ ],
+ "ranked": {
+  "rankedSeasonId": 52,
+  "rankedRank": 16,
+  "rankedRankName": "LEGENDARY I",
+  "rankedElo": 6017,
+  "highestSeasonRankedRank": 16,
+  "highestSeasonRankedRankName": "LEGENDARY I",
+  "highestSeasonRankedElo": 6056,
+  "highestAllTimeRankedRank": 17,
+  "highestAllTimeRankedRankName": "LEGENDARY II",
+  "highestAllTimeRankedElo": 7560
+ }
+}

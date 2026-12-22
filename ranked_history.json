@@ -1,0 +1,4545 @@
+{
+ "snaps": [
+  {
+   "t": "2026-12-17T17:53:39+00:00",
+   "s": 52,
+   "r": 15,
+   "nm": "MYTHIC III",
+   "elo": 5500
+  },
+  {
+   "t": "2026-12-18T06:00:29+00:00",
+   "s": 52,
+   "r": 14,
+   "nm": "MYTHIC II",
+   "elo": 5443
+  },
+  {
+   "t": "2026-12-18T06:30:42+00:00",
+   "s": 52,
+   "r": 15,
+   "nm": "MYTHIC III",
+   "elo": 5513
+  },
+  {
+   "t": "2026-12-18T07:00:57+00:00",
+   "s": 52,
+   "r": 14,
+   "nm": "MYTHIC II",
+   "elo": 5367
+  },
+  {
+   "t": "2026-12-18T07:31:11+00:00",
+   "s": 52,
+   "r": 15,
+   "nm": "MYTHIC III",
+   "elo": 5580
+  },
+  {
+   "t": "2026-12-18T08:01:21+00:00",
+   "s": 52,
+   "r": 14,
+   "nm": "MYTHIC II",
+   "elo": 5422
+  },
+  {
+   "t": "2026-12-18T08:31:34+00:00",
+   "s": 52,
+   "r": 15,
+   "nm": "MYTHIC III",
+   "elo": 5603
+  },
+  {
+   "t": "2026-12-18T09:01:52+00:00",
+   "s": 52,
+   "r": 15,
+   "nm": "MYTHIC III",
+   "elo": 5750
+  },
+  {
+   "t": "2026-12-18T09:32:20+00:00",
+   "s": 52,
+   "r": 15,
+   "nm": "MYTHIC III",
+   "elo": 5764
+  },
+  {
+   "t": "2026-12-18T10:02:33+00:00",
+   "s": 52,
+   "r": 16,
+   "nm": "LEGENDARY I",
+   "elo": 6056
+  },
+  {
+   "t": "2026-12-19T22:22:07+00:00",
+   "s": 52,
+   "r": 15,
+   "nm": "MYTHIC III",
+   "elo": 5931
+  },
+  {
+   "t": "2026-12-19T22:52:21+00:00",
+   "s": 52,
+   "r": 16,
+   "nm": "LEGENDARY I",
+   "elo": 6017
+  }
+ ],
+ "games": [
+  {
+   "time": "20261218T053403.000Z",
+   "mode": "heist",
+   "map": "Kaboom Canyon",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "BIBI",
+    "GRIFF"
+   ],
+   "enemies": [
+    "CHUCK",
+    "AMBER",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T053614.000Z",
+   "mode": "heist",
+   "map": "Kaboom Canyon",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "BIBI",
+    "GRIFF"
+   ],
+   "enemies": [
+    "CHUCK",
+    "AMBER",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T053733.000Z",
+   "mode": "heist",
+   "map": "Kaboom Canyon",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "BIBI",
+    "GRIFF"
+   ],
+   "enemies": [
+    "CHUCK",
+    "AMBER",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T054204.000Z",
+   "mode": "heist",
+   "map": "Kaboom Canyon",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "BEA",
+    "NORI"
+   ],
+   "enemies": [
+    "KAZE",
+    "BIBI",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T054417.000Z",
+   "mode": "heist",
+   "map": "Kaboom Canyon",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "BEA",
+    "NORI"
+   ],
+   "enemies": [
+    "KAZE",
+    "BIBI",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T054908.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "victory",
+   "me": "HANK",
+   "allies": [
+    "BIBI",
+    "BO"
+   ],
+   "enemies": [
+    "EMZ",
+    "EL PRIMO",
+    "THUNDER FROGS"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T055110.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "defeat",
+   "me": "HANK",
+   "allies": [
+    "BIBI",
+    "BO"
+   ],
+   "enemies": [
+    "EMZ",
+    "EL PRIMO",
+    "THUNDER FROGS"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T055311.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "defeat",
+   "me": "HANK",
+   "allies": [
+    "BIBI",
+    "BO"
+   ],
+   "enemies": [
+    "EMZ",
+    "EL PRIMO",
+    "THUNDER FROGS"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T055827.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "SPIKE",
+    "SQUEAK"
+   ],
+   "enemies": [
+    "JESSIE",
+    "GALE",
+    "GRIFF"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T060049.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "SPIKE",
+    "SQUEAK"
+   ],
+   "enemies": [
+    "JESSIE",
+    "GALE",
+    "GRIFF"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T060544.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "victory",
+   "me": "SURGE",
+   "allies": [
+    "SANDY",
+    "CHUCK"
+   ],
+   "enemies": [
+    "VINCE",
+    "MR. P",
+    "BO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T060757.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "defeat",
+   "me": "SURGE",
+   "allies": [
+    "SANDY",
+    "CHUCK"
+   ],
+   "enemies": [
+    "VINCE",
+    "MR. P",
+    "BO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T061015.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "defeat",
+   "me": "SURGE",
+   "allies": [
+    "SANDY",
+    "CHUCK"
+   ],
+   "enemies": [
+    "VINCE",
+    "MR. P",
+    "BO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T061519.000Z",
+   "mode": "brawlBall",
+   "map": "Triple Dribble",
+   "result": "victory",
+   "me": "HANK",
+   "allies": [
+    "ZIGGY",
+    "RICO"
+   ],
+   "enemies": [
+    "PEARL",
+    "SURGE",
+    "CHESTER"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T061808.000Z",
+   "mode": "brawlBall",
+   "map": "Triple Dribble",
+   "result": "victory",
+   "me": "HANK",
+   "allies": [
+    "ZIGGY",
+    "RICO"
+   ],
+   "enemies": [
+    "PEARL",
+    "SURGE",
+    "CHESTER"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T062220.000Z",
+   "mode": "gemGrab",
+   "map": "Double Swoosh",
+   "result": "victory",
+   "me": "MR. P",
+   "allies": [
+    "SPIKE",
+    "EDGAR"
+   ],
+   "enemies": [
+    "SURGE",
+    "GRIFF",
+    "PEARL"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T062405.000Z",
+   "mode": "gemGrab",
+   "map": "Double Swoosh",
+   "result": "defeat",
+   "me": "MR. P",
+   "allies": [
+    "SPIKE",
+    "EDGAR"
+   ],
+   "enemies": [
+    "SURGE",
+    "GRIFF",
+    "PEARL"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T062632.000Z",
+   "mode": "gemGrab",
+   "map": "Double Swoosh",
+   "result": "victory",
+   "me": "MR. P",
+   "allies": [
+    "SPIKE",
+    "EDGAR"
+   ],
+   "enemies": [
+    "SURGE",
+    "GRIFF",
+    "PEARL"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T063126.000Z",
+   "mode": "heist",
+   "map": "Bridge Too Far",
+   "result": "defeat",
+   "me": "RICO",
+   "allies": [
+    "JESSIE",
+    "THUNDER FROGS"
+   ],
+   "enemies": [
+    "PIERCE",
+    "PIPER",
+    "ANGELO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T063347.000Z",
+   "mode": "heist",
+   "map": "Bridge Too Far",
+   "result": "victory",
+   "me": "RICO",
+   "allies": [
+    "JESSIE",
+    "THUNDER FROGS"
+   ],
+   "enemies": [
+    "PIERCE",
+    "PIPER",
+    "ANGELO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T063557.000Z",
+   "mode": "heist",
+   "map": "Bridge Too Far",
+   "result": "defeat",
+   "me": "RICO",
+   "allies": [
+    "JESSIE",
+    "THUNDER FROGS"
+   ],
+   "enemies": [
+    "PIERCE",
+    "PIPER",
+    "ANGELO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T063820.000Z",
+   "mode": "knockout",
+   "map": "Belle's Rock",
+   "result": "defeat",
+   "me": "NAJIA",
+   "allies": [
+    "BO",
+    "SPROUT"
+   ],
+   "enemies": [
+    "MR. P",
+    "NORI",
+    "PIERCE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T063944.000Z",
+   "mode": "knockout",
+   "map": "Belle's Rock",
+   "result": "defeat",
+   "me": "NAJIA",
+   "allies": [
+    "BO",
+    "SPROUT"
+   ],
+   "enemies": [
+    "MR. P",
+    "NORI",
+    "PIERCE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T064601.000Z",
+   "mode": "brawlBall",
+   "map": "Pinball Dreams",
+   "result": "defeat",
+   "me": "VINCE",
+   "allies": [
+    "RICO",
+    "GRIFF"
+   ],
+   "enemies": [
+    "STARR NOVA",
+    "WILLOW",
+    "SURGE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T064844.000Z",
+   "mode": "brawlBall",
+   "map": "Pinball Dreams",
+   "result": "victory",
+   "me": "VINCE",
+   "allies": [
+    "RICO",
+    "GRIFF"
+   ],
+   "enemies": [
+    "STARR NOVA",
+    "WILLOW",
+    "SURGE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T065016.000Z",
+   "mode": "brawlBall",
+   "map": "Pinball Dreams",
+   "result": "defeat",
+   "me": "VINCE",
+   "allies": [
+    "RICO",
+    "GRIFF"
+   ],
+   "enemies": [
+    "STARR NOVA",
+    "WILLOW",
+    "SURGE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T065447.000Z",
+   "mode": "gemGrab",
+   "map": "Gem Fort",
+   "result": "victory",
+   "me": "LOU",
+   "allies": [
+    "BULL",
+    "MINA"
+   ],
+   "enemies": [
+    "ASH",
+    "BROCK",
+    "MICO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T065710.000Z",
+   "mode": "gemGrab",
+   "map": "Gem Fort",
+   "result": "victory",
+   "me": "LOU",
+   "allies": [
+    "BULL",
+    "MINA"
+   ],
+   "enemies": [
+    "ASH",
+    "BROCK",
+    "MICO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T070138.000Z",
+   "mode": "bounty",
+   "map": "Hideout",
+   "result": "victory",
+   "me": "MR. P",
+   "allies": [
+    "LEON",
+    "PIPER"
+   ],
+   "enemies": [
+    "CHARLIE",
+    "GROM",
+    "GRAY"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T070347.000Z",
+   "mode": "bounty",
+   "map": "Hideout",
+   "result": "victory",
+   "me": "MR. P",
+   "allies": [
+    "LEON",
+    "PIPER"
+   ],
+   "enemies": [
+    "CHARLIE",
+    "GROM",
+    "GRAY"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T070848.000Z",
+   "mode": "bounty",
+   "map": "Hideout",
+   "result": "victory",
+   "me": "VINCE",
+   "allies": [
+    "SPROUT",
+    "THUNDER FROGS"
+   ],
+   "enemies": [
+    "GRIFF",
+    "JANET",
+    "BYRON"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T071105.000Z",
+   "mode": "bounty",
+   "map": "Hideout",
+   "result": "victory",
+   "me": "VINCE",
+   "allies": [
+    "SPROUT",
+    "THUNDER FROGS"
+   ],
+   "enemies": [
+    "GRIFF",
+    "JANET",
+    "BYRON"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T071501.000Z",
+   "mode": "heist",
+   "map": "Safe Zone",
+   "result": "defeat",
+   "me": "BROCK",
+   "allies": [
+    "BO",
+    "NORI"
+   ],
+   "enemies": [
+    "RICO",
+    "KAZE",
+    "SPIKE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T071708.000Z",
+   "mode": "heist",
+   "map": "Safe Zone",
+   "result": "defeat",
+   "me": "BROCK",
+   "allies": [
+    "BO",
+    "NORI"
+   ],
+   "enemies": [
+    "RICO",
+    "KAZE",
+    "SPIKE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T072411.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "victory",
+   "me": "VINCE",
+   "allies": [
+    "CHESTER",
+    "AMBER"
+   ],
+   "enemies": [
+    "GRIFF",
+    "BO",
+    "GRAY"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T072613.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "defeat",
+   "me": "VINCE",
+   "allies": [
+    "CHESTER",
+    "AMBER"
+   ],
+   "enemies": [
+    "GRIFF",
+    "BO",
+    "GRAY"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T072826.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "victory",
+   "me": "VINCE",
+   "allies": [
+    "CHESTER",
+    "AMBER"
+   ],
+   "enemies": [
+    "GRIFF",
+    "BO",
+    "GRAY"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T073215.000Z",
+   "mode": "heist",
+   "map": "Bridge Too Far",
+   "result": "defeat",
+   "me": "MELODIE",
+   "allies": [
+    "BYRON",
+    "RICO"
+   ],
+   "enemies": [
+    "JESSIE",
+    "CARL",
+    "BROCK"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T073453.000Z",
+   "mode": "heist",
+   "map": "Bridge Too Far",
+   "result": "defeat",
+   "me": "MELODIE",
+   "allies": [
+    "BYRON",
+    "RICO"
+   ],
+   "enemies": [
+    "JESSIE",
+    "CARL",
+    "BROCK"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T073923.000Z",
+   "mode": "heist",
+   "map": "Bridge Too Far",
+   "result": "victory",
+   "me": "LOU",
+   "allies": [
+    "MANDY",
+    "NORI"
+   ],
+   "enemies": [
+    "R-T",
+    "JESSIE",
+    "FANG"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T074139.000Z",
+   "mode": "heist",
+   "map": "Bridge Too Far",
+   "result": "defeat",
+   "me": "LOU",
+   "allies": [
+    "MANDY",
+    "NORI"
+   ],
+   "enemies": [
+    "R-T",
+    "JESSIE",
+    "FANG"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T074315.000Z",
+   "mode": "heist",
+   "map": "Bridge Too Far",
+   "result": "defeat",
+   "me": "LOU",
+   "allies": [
+    "MANDY",
+    "NORI"
+   ],
+   "enemies": [
+    "R-T",
+    "JESSIE",
+    "FANG"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T074730.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "VINCE",
+   "allies": [
+    "BIBI",
+    "THUNDER FROGS"
+   ],
+   "enemies": [
+    "GROM",
+    "NORI",
+    "BROCK"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T074947.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "defeat",
+   "me": "VINCE",
+   "allies": [
+    "BIBI",
+    "THUNDER FROGS"
+   ],
+   "enemies": [
+    "GROM",
+    "NORI",
+    "BROCK"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T075137.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "VINCE",
+   "allies": [
+    "BIBI",
+    "THUNDER FROGS"
+   ],
+   "enemies": [
+    "GROM",
+    "NORI",
+    "BROCK"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T075525.000Z",
+   "mode": "gemGrab",
+   "map": "Gem Fort",
+   "result": "defeat",
+   "me": "VINCE",
+   "allies": [
+    "MELODIE",
+    "CHESTER"
+   ],
+   "enemies": [
+    "CLANCY",
+    "JANET",
+    "BO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T075751.000Z",
+   "mode": "gemGrab",
+   "map": "Gem Fort",
+   "result": "defeat",
+   "me": "VINCE",
+   "allies": [
+    "MELODIE",
+    "CHESTER"
+   ],
+   "enemies": [
+    "CLANCY",
+    "JANET",
+    "BO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T080329.000Z",
+   "mode": "brawlBall",
+   "map": "Triple Dribble",
+   "result": "victory",
+   "me": "LOU",
+   "allies": [
+    "DYNAMIKE",
+    "RICO"
+   ],
+   "enemies": [
+    "GALE",
+    "TICK",
+    "BIBI"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T080503.000Z",
+   "mode": "brawlBall",
+   "map": "Triple Dribble",
+   "result": "victory",
+   "me": "LOU",
+   "allies": [
+    "DYNAMIKE",
+    "RICO"
+   ],
+   "enemies": [
+    "GALE",
+    "TICK",
+    "BIBI"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T081035.000Z",
+   "mode": "knockout",
+   "map": "Out in the Open",
+   "result": "defeat",
+   "me": "FANG",
+   "allies": [
+    "GUS",
+    "PENNY"
+   ],
+   "enemies": [
+    "DRACO",
+    "GRAY",
+    "GLOWY"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T081302.000Z",
+   "mode": "knockout",
+   "map": "Out in the Open",
+   "result": "victory",
+   "me": "FANG",
+   "allies": [
+    "GUS",
+    "PENNY"
+   ],
+   "enemies": [
+    "DRACO",
+    "GRAY",
+    "GLOWY"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T081526.000Z",
+   "mode": "knockout",
+   "map": "Out in the Open",
+   "result": "victory",
+   "me": "FANG",
+   "allies": [
+    "GUS",
+    "PENNY"
+   ],
+   "enemies": [
+    "DRACO",
+    "GRAY",
+    "GLOWY"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T082224.000Z",
+   "mode": "bounty",
+   "map": "Shooting Star",
+   "result": "victory",
+   "me": "MR. P",
+   "allies": [
+    "GIGI",
+    "NANI"
+   ],
+   "enemies": [
+    "MANDY",
+    "RICO",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T082432.000Z",
+   "mode": "bounty",
+   "map": "Shooting Star",
+   "result": "defeat",
+   "me": "MR. P",
+   "allies": [
+    "GIGI",
+    "NANI"
+   ],
+   "enemies": [
+    "MANDY",
+    "RICO",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T082650.000Z",
+   "mode": "bounty",
+   "map": "Shooting Star",
+   "result": "defeat",
+   "me": "MR. P",
+   "allies": [
+    "GIGI",
+    "NANI"
+   ],
+   "enemies": [
+    "MANDY",
+    "RICO",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T083159.000Z",
+   "mode": "heist",
+   "map": "Safe Zone",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "BROCK",
+    "PIERCE"
+   ],
+   "enemies": [
+    "BO",
+    "BIBI",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T083448.000Z",
+   "mode": "heist",
+   "map": "Safe Zone",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "BROCK",
+    "PIERCE"
+   ],
+   "enemies": [
+    "BO",
+    "BIBI",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T083656.000Z",
+   "mode": "heist",
+   "map": "Safe Zone",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "BROCK",
+    "PIERCE"
+   ],
+   "enemies": [
+    "BO",
+    "BIBI",
+    "COLT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T084140.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "defeat",
+   "me": "MR. P",
+   "allies": [
+    "BIBI",
+    "GRAY"
+   ],
+   "enemies": [
+    "MANDY",
+    "NAJIA",
+    "NORI"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T084346.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "MR. P",
+   "allies": [
+    "BIBI",
+    "GRAY"
+   ],
+   "enemies": [
+    "MANDY",
+    "NAJIA",
+    "NORI"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T084546.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "defeat",
+   "me": "MR. P",
+   "allies": [
+    "BIBI",
+    "GRAY"
+   ],
+   "enemies": [
+    "MANDY",
+    "NAJIA",
+    "NORI"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T084947.000Z",
+   "mode": "brawlBall",
+   "map": "Center Stage",
+   "result": "victory",
+   "me": "RICO",
+   "allies": [
+    "SPIKE",
+    "BIBI"
+   ],
+   "enemies": [
+    "SURGE",
+    "CHESTER",
+    "GRIFF"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T085236.000Z",
+   "mode": "brawlBall",
+   "map": "Center Stage",
+   "result": "victory",
+   "me": "RICO",
+   "allies": [
+    "SPIKE",
+    "BIBI"
+   ],
+   "enemies": [
+    "SURGE",
+    "CHESTER",
+    "GRIFF"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T085715.000Z",
+   "mode": "bounty",
+   "map": "Dry Season",
+   "result": "defeat",
+   "me": "VINCE",
+   "allies": [
+    "BROCK",
+    "DOUG"
+   ],
+   "enemies": [
+    "PAM",
+    "MORTIS",
+    "GRIFF"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T085934.000Z",
+   "mode": "bounty",
+   "map": "Dry Season",
+   "result": "victory",
+   "me": "VINCE",
+   "allies": [
+    "BROCK",
+    "DOUG"
+   ],
+   "enemies": [
+    "PAM",
+    "MORTIS",
+    "GRIFF"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T090152.000Z",
+   "mode": "bounty",
+   "map": "Dry Season",
+   "result": "victory",
+   "me": "VINCE",
+   "allies": [
+    "BROCK",
+    "DOUG"
+   ],
+   "enemies": [
+    "PAM",
+    "MORTIS",
+    "GRIFF"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T090507.000Z",
+   "mode": "heist",
+   "map": "Safe Zone",
+   "result": "defeat",
+   "me": "MICO",
+   "allies": [
+    "NANI",
+    "SQUEAK"
+   ],
+   "enemies": [
+    "EDGAR",
+    "COLETTE",
+    "8-BIT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T090713.000Z",
+   "mode": "heist",
+   "map": "Safe Zone",
+   "result": "defeat",
+   "me": "MICO",
+   "allies": [
+    "NANI",
+    "SQUEAK"
+   ],
+   "enemies": [
+    "EDGAR",
+    "COLETTE",
+    "8-BIT"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T091220.000Z",
+   "mode": "gemGrab",
+   "map": "Double Swoosh",
+   "result": "victory",
+   "me": "JANET",
+   "allies": [
+    "GUS",
+    "COLT"
+   ],
+   "enemies": [
+    "AMBER",
+    "GRIFF",
+    "FANG"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T091405.000Z",
+   "mode": "gemGrab",
+   "map": "Double Swoosh",
+   "result": "victory",
+   "me": "JANET",
+   "allies": [
+    "GUS",
+    "COLT"
+   ],
+   "enemies": [
+    "AMBER",
+    "GRIFF",
+    "FANG"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T092105.000Z",
+   "mode": "bounty",
+   "map": "Shooting Star",
+   "result": "defeat",
+   "me": "VINCE",
+   "allies": [
+    "BIBI",
+    "BROCK"
+   ],
+   "enemies": [
+    "MANDY",
+    "MORTIS",
+    "PIPER"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T092323.000Z",
+   "mode": "bounty",
+   "map": "Shooting Star",
+   "result": "defeat",
+   "me": "VINCE",
+   "allies": [
+    "BIBI",
+    "BROCK"
+   ],
+   "enemies": [
+    "MANDY",
+    "MORTIS",
+    "PIPER"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T092928.000Z",
+   "mode": "heist",
+   "map": "Kaboom Canyon",
+   "result": "defeat",
+   "me": "EDGAR",
+   "allies": [
+    "SURGE",
+    "JESSIE"
+   ],
+   "enemies": [
+    "COLT",
+    "BROCK",
+    "THUNDER FROGS"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T093216.000Z",
+   "mode": "heist",
+   "map": "Kaboom Canyon",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "SURGE",
+    "JESSIE"
+   ],
+   "enemies": [
+    "COLT",
+    "BROCK",
+    "THUNDER FROGS"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T093435.000Z",
+   "mode": "heist",
+   "map": "Kaboom Canyon",
+   "result": "victory",
+   "me": "EDGAR",
+   "allies": [
+    "SURGE",
+    "JESSIE"
+   ],
+   "enemies": [
+    "COLT",
+    "BROCK",
+    "THUNDER FROGS"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T093934.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "BULL",
+    "VINCE"
+   ],
+   "enemies": [
+    "SPIKE",
+    "MANDY",
+    "MORTIS"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261218T094152.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "NAJIA",
+   "allies": [
+    "BULL",
+    "VINCE"
+   ],
+   "enemies": [
+    "SPIKE",
+    "MANDY",
+    "MORTIS"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261219T220035.000Z",
+   "mode": "hotZone",
+   "map": "Ring of Fire",
+   "result": "defeat",
+   "me": "FANG",
+   "allies": [
+    "GIGI",
+    "8-BIT"
+   ],
+   "enemies": [
+    "COSMO",
+    "AMBER",
+    "BELLE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261219T220315.000Z",
+   "mode": "hotZone",
+   "map": "Ring of Fire",
+   "result": "victory",
+   "me": "FANG",
+   "allies": [
+    "GIGI",
+    "8-BIT"
+   ],
+   "enemies": [
+    "COSMO",
+    "AMBER",
+    "BELLE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261219T220505.000Z",
+   "mode": "hotZone",
+   "map": "Ring of Fire",
+   "result": "defeat",
+   "me": "FANG",
+   "allies": [
+    "GIGI",
+    "8-BIT"
+   ],
+   "enemies": [
+    "COSMO",
+    "AMBER",
+    "BELLE"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261219T221030.000Z",
+   "mode": "knockout",
+   "map": "Belle's Rock",
+   "result": "defeat",
+   "me": "NAJIA",
+   "allies": [
+    "OTIS",
+    "SPROUT"
+   ],
+   "enemies": [
+    "MICO",
+    "MANDY",
+    "MINA"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261219T221212.000Z",
+   "mode": "knockout",
+   "map": "Belle's Rock",
+   "result": "defeat",
+   "me": "NAJIA",
+   "allies": [
+    "OTIS",
+    "SPROUT"
+   ],
+   "enemies": [
+    "MICO",
+    "MANDY",
+    "MINA"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261219T221756.000Z",
+   "mode": "hotZone",
+   "map": "Open Business",
+   "result": "defeat",
+   "me": "MR. P",
+   "allies": [
+    "SURGE",
+    "SANDY"
+   ],
+   "enemies": [
+    "GRIFF",
+    "EMZ",
+    "BO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261219T222019.000Z",
+   "mode": "hotZone",
+   "map": "Open Business",
+   "result": "victory",
+   "me": "MR. P",
+   "allies": [
+    "SURGE",
+    "SANDY"
+   ],
+   "enemies": [
+    "GRIFF",
+    "EMZ",
+    "BO"
+   ],
+   "change": null,
+   "s": 52
+  },
+  {
+   "time": "20261219T222227.000Z",
+   "mode": "hotZone",
+   "map": "Open Business",
+   "result": "victory",
+   "me": "MR. P",
+   "allies": [
+    "SURGE",
+    "SANDY"
+   ],
+   "enemies": [
+    "GRIFF",
+    "EMZ",
+    "BO"
+   ],
+   "change": null,
+   "s": 52
+  }
+ ],
+ "ladder": [
+  {
+   "time": "20261219T230955.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "FANG",
+   "change": 12
+  },
+  {
+   "time": "20261219T231231.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "FANG",
+   "change": 13
+  },
+  {
+   "time": "20261219T231600.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "FANG",
+   "change": 14
+  },
+  {
+   "time": "20261219T231845.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "FANG",
+   "change": -9
+  },
+  {
+   "time": "20261219T232105.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "FANG",
+   "change": 10
+  },
+  {
+   "time": "20261219T232410.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "FANG",
+   "change": -9
+  },
+  {
+   "time": "20261219T232703.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "FANG",
+   "change": -9
+  },
+  {
+   "time": "20261219T232946.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "FANG",
+   "change": -9
+  },
+  {
+   "time": "20261219T233154.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "FANG",
+   "change": 10
+  },
+  {
+   "time": "20261219T233411.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "FANG",
+   "change": -9
+  },
+  {
+   "time": "20261219T233643.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 10
+  },
+  {
+   "time": "20261219T233913.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 11
+  },
+  {
+   "time": "20261219T234104.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 17
+  },
+  {
+   "time": "20261219T234323.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "HANK",
+   "change": -7
+  },
+  {
+   "time": "20261219T234546.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "TARA",
+   "change": -2
+  },
+  {
+   "time": "20261220T002123.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "CARL",
+   "change": -2
+  },
+  {
+   "time": "20261220T021055.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "GRIFF",
+   "change": 10
+  },
+  {
+   "time": "20261220T050257.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "GRIFF",
+   "change": -3
+  },
+  {
+   "time": "20261220T051102.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 10
+  },
+  {
+   "time": "20261220T051333.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 11
+  },
+  {
+   "time": "20261220T051553.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 12
+  },
+  {
+   "time": "20261220T051826.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 13
+  },
+  {
+   "time": "20261220T052057.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 14
+  },
+  {
+   "time": "20261220T052328.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 15
+  },
+  {
+   "time": "20261220T052609.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "HANK",
+   "change": -7
+  },
+  {
+   "time": "20261220T053211.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 10,
+   "bt": 1281
+  },
+  {
+   "time": "20261220T053512.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 11,
+   "bt": 1291
+  },
+  {
+   "time": "20261220T053806.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 12,
+   "bt": 1302
+  },
+  {
+   "time": "20261220T054120.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 13,
+   "bt": 1314
+  },
+  {
+   "time": "20261220T054330.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 14,
+   "bt": 1327
+  },
+  {
+   "time": "20261220T054553.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 15,
+   "bt": 1341
+  },
+  {
+   "time": "20261220T054906.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "HANK",
+   "change": 16,
+   "bt": 1356
+  },
+  {
+   "time": "20261220T055254.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "HANK",
+   "change": -8,
+   "bt": 1372
+  },
+  {
+   "time": "20261220T055759.000Z",
+   "mode": "brawlBall",
+   "map": "In Demand",
+   "result": "victory",
+   "me": "VINCE",
+   "change": 10,
+   "bt": 572
+  },
+  {
+   "time": "20261220T060043.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "VINCE",
+   "change": -2,
+   "bt": 582
+  },
+  {
+   "time": "20261220T060847.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1668
+  },
+  {
+   "time": "20261220T061051.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 16,
+   "bt": 1678
+  },
+  {
+   "time": "20261220T061306.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 12,
+   "bt": 1694
+  },
+  {
+   "time": "20261220T061547.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 13,
+   "bt": 1706
+  },
+  {
+   "time": "20261220T061717.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 19,
+   "bt": 1719
+  },
+  {
+   "time": "20261220T061917.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": null,
+   "bt": 1738
+  },
+  {
+   "time": "20261220T062153.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 20,
+   "bt": 1738
+  },
+  {
+   "time": "20261220T062435.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -9,
+   "bt": 1758
+  },
+  {
+   "time": "20261220T063443.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "SIRIUS",
+   "change": 14,
+   "bt": 378
+  },
+  {
+   "time": "20261220T063639.000Z",
+   "mode": "brawlBall",
+   "map": "In Demand",
+   "result": "victory",
+   "me": "CARL",
+   "change": 10,
+   "bt": 560
+  },
+  {
+   "time": "20261220T064002.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "victory",
+   "me": "FANG",
+   "change": 10,
+   "bt": 1583
+  },
+  {
+   "time": "20261220T064235.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "FANG",
+   "change": -9,
+   "bt": 1593
+  },
+  {
+   "time": "20261220T172139.000Z",
+   "mode": "hotZone",
+   "map": "Framework",
+   "result": "defeat",
+   "me": "SQUEAK",
+   "change": -3,
+   "bt": 763
+  },
+  {
+   "time": "20261220T172540.000Z",
+   "mode": "brawlBall",
+   "map": "Passing Through",
+   "result": "victory",
+   "me": "NITA",
+   "change": 10,
+   "bt": 618
+  },
+  {
+   "time": "20261220T173543.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    174,
+    221,
+    164
+   ],
+   "lineup": [
+    "CLANCY",
+    "R-T",
+    "NORI"
+   ],
+   "enemies": [
+    "MANDY",
+    "NAJIA",
+    "CHESTER"
+   ]
+  },
+  {
+   "time": "20261220T173913.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    180,
+    227,
+    169
+   ],
+   "lineup": [
+    "CLANCY",
+    "R-T",
+    "NORI"
+   ],
+   "enemies": [
+    "MAISIE",
+    "KIT",
+    "CHESTER"
+   ]
+  },
+  {
+   "time": "20261220T174121.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    186,
+    233,
+    175
+   ],
+   "lineup": [
+    "CLANCY",
+    "R-T",
+    "NORI"
+   ],
+   "enemies": [
+    "THUNDER FROGS",
+    "VINCE",
+    "LEON"
+   ]
+  },
+  {
+   "time": "20261220T174439.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    185,
+    236,
+    228
+   ],
+   "lineup": [
+    "CLANCY",
+    "DRACO",
+    "LILY"
+   ],
+   "enemies": [
+    "PIPER",
+    "MANDY",
+    "PIERCE"
+   ]
+  },
+  {
+   "time": "20261220T174800.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    189,
+    240,
+    232
+   ],
+   "lineup": [
+    "CLANCY",
+    "DRACO",
+    "LILY"
+   ],
+   "enemies": [
+    "REY",
+    "THUNDER FROGS",
+    "VINCE"
+   ]
+  },
+  {
+   "time": "20261220T174916.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    188,
+    239,
+    18
+   ],
+   "lineup": [
+    "CLANCY",
+    "DRACO",
+    "THUNDER FROGS"
+   ],
+   "enemies": [
+    "DYNAMIKE",
+    "MR. P",
+    "EDGAR"
+   ]
+  },
+  {
+   "time": "20261220T183214.000Z",
+   "mode": "brawlBall",
+   "map": "Passing Through",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1749
+  },
+  {
+   "time": "20261220T183341.000Z",
+   "mode": "brawlBall",
+   "map": "Passing Through",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 11,
+   "bt": 1759
+  },
+  {
+   "time": "20261220T183757.000Z",
+   "mode": "gemGrab",
+   "map": "Emotional Detachment",
+   "result": "defeat",
+   "me": "TARA",
+   "change": -2,
+   "bt": 511
+  },
+  {
+   "time": "20261220T184125.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "defeat",
+   "me": "COLETTE",
+   "change": -3,
+   "bt": 798
+  },
+  {
+   "time": "20261220T184312.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "MELODIE",
+   "change": 14,
+   "bt": 653
+  },
+  {
+   "time": "20261220T184547.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "MELODIE",
+   "change": 15,
+   "bt": 667
+  },
+  {
+   "time": "20261220T184707.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "MELODIE",
+   "change": 16,
+   "bt": 682
+  },
+  {
+   "time": "20261220T184842.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "MELODIE",
+   "change": 17,
+   "bt": 698
+  },
+  {
+   "time": "20261220T185059.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "MELODIE",
+   "change": 18,
+   "bt": 715
+  },
+  {
+   "time": "20261220T185246.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "defeat",
+   "me": "MELODIE",
+   "change": -3,
+   "bt": 733
+  },
+  {
+   "time": "20261220T185424.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "defeat",
+   "me": "MELODIE",
+   "change": -3,
+   "bt": 730
+  },
+  {
+   "time": "20261220T185704.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "MELODIE",
+   "change": 10,
+   "bt": 727
+  },
+  {
+   "time": "20261220T185916.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "MELODIE",
+   "change": 11,
+   "bt": 737
+  },
+  {
+   "time": "20261220T190411.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    748,
+    665,
+    658
+   ],
+   "lineup": [
+    "MELODIE",
+    "CHARLIE",
+    "FRANK"
+   ],
+   "enemies": [
+    "BULL",
+    "MOE",
+    "BROCK"
+   ]
+  },
+  {
+   "time": "20261220T190734.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    747,
+    664,
+    627
+   ],
+   "lineup": [
+    "MELODIE",
+    "CHARLIE",
+    "RUFFS"
+   ],
+   "enemies": [
+    "GLOWY",
+    "MICO",
+    "COLT"
+   ]
+  },
+  {
+   "time": "20261220T190845.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    746,
+    663,
+    626
+   ],
+   "lineup": [
+    "MELODIE",
+    "CHARLIE",
+    "RUFFS"
+   ],
+   "enemies": [
+    "NANI",
+    "EL PRIMO",
+    "POCO"
+   ]
+  },
+  {
+   "time": "20261220T191024.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    689,
+    667,
+    678
+   ],
+   "lineup": [
+    "ANGELO",
+    "CHARLIE",
+    "MORTIS"
+   ],
+   "enemies": [
+    "GLOWY",
+    "GROM",
+    "ALLI"
+   ]
+  },
+  {
+   "time": "20261220T192557.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "defeat",
+   "me": "MR. P",
+   "bt": 1030
+  },
+  {
+   "time": "20261220T193430.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "MR. P",
+   "change": 10,
+   "bt": 1030
+  },
+  {
+   "time": "20261220T194333.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "defeat",
+   "me": "MR. P",
+   "change": -5,
+   "bt": 1040
+  },
+  {
+   "time": "20261220T194928.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -9,
+   "bt": 1770
+  },
+  {
+   "time": "20261220T195110.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1761
+  },
+  {
+   "time": "20261220T195229.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -9,
+   "bt": 1771
+  },
+  {
+   "time": "20261220T195434.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "defeat",
+   "me": "FANG",
+   "change": -9,
+   "bt": 1584
+  },
+  {
+   "time": "20261220T200502.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "GLOWY",
+   "change": 12,
+   "bt": 9
+  },
+  {
+   "time": "20261220T200605.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "GLOWY",
+   "change": 13,
+   "bt": 21
+  },
+  {
+   "time": "20261220T201618.000Z",
+   "mode": "wipeout",
+   "map": "Attrition",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 11,
+   "bt": 344
+  },
+  {
+   "time": "20261220T202517.000Z",
+   "mode": "wipeout",
+   "map": "Attrition",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 12,
+   "bt": 355
+  },
+  {
+   "time": "20261220T202740.000Z",
+   "mode": "wipeout",
+   "map": "Attrition",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 13,
+   "bt": 367
+  },
+  {
+   "time": "20261220T203103.000Z",
+   "mode": "wipeout",
+   "map": "Attrition",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -2,
+   "bt": 380
+  },
+  {
+   "time": "20261220T212311.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 11,
+   "bt": 388
+  },
+  {
+   "time": "20261220T212425.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 12,
+   "bt": 399
+  },
+  {
+   "time": "20261220T212558.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 13,
+   "bt": 411
+  },
+  {
+   "time": "20261220T212927.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 14,
+   "bt": 424
+  },
+  {
+   "time": "20261220T213145.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 15,
+   "bt": 438
+  },
+  {
+   "time": "20261220T213356.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 16,
+   "bt": 453
+  },
+  {
+   "time": "20261220T213547.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 17,
+   "bt": 469
+  },
+  {
+   "time": "20261220T213828.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 18,
+   "bt": 486
+  },
+  {
+   "time": "20261220T214012.000Z",
+   "mode": "knockout",
+   "map": "Pincer Movement",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -2,
+   "bt": 504
+  },
+  {
+   "time": "20261220T214437.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    502,
+    1762,
+    577
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "PEARL"
+   ],
+   "enemies": [
+    "REY",
+    "CHESTER",
+    "EDGAR"
+   ]
+  },
+  {
+   "time": "20261220T214621.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    506,
+    1766,
+    581
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "PEARL"
+   ],
+   "enemies": [
+    "DYNAMIKE",
+    "EDGAR",
+    "SURGE"
+   ]
+  },
+  {
+   "time": "20261220T214816.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    511,
+    1770,
+    585
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "PEARL"
+   ],
+   "enemies": [
+    "LOU",
+    "MOE",
+    "LEON"
+   ]
+  },
+  {
+   "time": "20261220T214932.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    516,
+    1775,
+    589
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "PEARL"
+   ],
+   "enemies": [
+    "OTIS",
+    "FRANK",
+    "NORI"
+   ]
+  },
+  {
+   "time": "20261220T215128.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    521,
+    1780,
+    594
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "PEARL"
+   ],
+   "enemies": [
+    "SAM",
+    "GALE",
+    "GLOWY"
+   ]
+  },
+  {
+   "time": "20261220T215349.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    527,
+    1786,
+    598
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "PEARL"
+   ],
+   "enemies": [
+    "EDGAR",
+    "GUS",
+    "SPROUT"
+   ]
+  },
+  {
+   "time": "20261220T215722.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    533,
+    1792,
+    1364
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "HANK"
+   ],
+   "enemies": [
+    "DARRYL",
+    "COSMO",
+    "LOLA"
+   ]
+  },
+  {
+   "time": "20261220T220209.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    1789,
+    530,
+    570
+   ],
+   "lineup": [
+    "EDGAR",
+    "NAJIA",
+    "CARL"
+   ],
+   "enemies": [
+    "LILY",
+    "NANI",
+    "SURGE"
+   ]
+  },
+  {
+   "time": "20261220T220337.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    1793,
+    534,
+    574
+   ],
+   "lineup": [
+    "EDGAR",
+    "NAJIA",
+    "CARL"
+   ],
+   "enemies": [
+    "MICO",
+    "MANDY",
+    "BEA"
+   ]
+  },
+  {
+   "time": "20261220T220633.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    1798,
+    538,
+    578
+   ],
+   "lineup": [
+    "EDGAR",
+    "NAJIA",
+    "CARL"
+   ],
+   "enemies": [
+    "EL PRIMO",
+    "PENNY",
+    "LOU"
+   ]
+  },
+  {
+   "time": "20261220T220915.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    535,
+    1795,
+    1011
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "DYNAMIKE",
+    "MICO",
+    "MORTIS"
+   ]
+  },
+  {
+   "time": "20261220T221133.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    539,
+    1799,
+    1015
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "BIBI",
+    "MORTIS",
+    "EDGAR"
+   ]
+  },
+  {
+   "time": "20261220T221428.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    544,
+    1803,
+    1019
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "COLT",
+    "SURGE",
+    "CHESTER"
+   ]
+  },
+  {
+   "time": "20261220T221551.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    540,
+    1799,
+    1015
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "EDGAR",
+    "COLETTE",
+    "PIPER"
+   ]
+  },
+  {
+   "time": "20261220T221902.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    544,
+    1803,
+    1019
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "RICO",
+    "PIPER",
+    "BELLE"
+   ]
+  },
+  {
+   "time": "20261220T222117.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    549,
+    1807,
+    1023
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "THUNDER FROGS",
+    "TICK",
+    "CHESTER"
+   ]
+  },
+  {
+   "time": "20261220T222452.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    554,
+    1812,
+    1575
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "FANG"
+   ],
+   "enemies": [
+    "MINA",
+    "BUZZ",
+    "GENE"
+   ]
+  },
+  {
+   "time": "20261220T222639.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    559,
+    1817,
+    1580
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "FANG"
+   ],
+   "enemies": [
+    "GALE",
+    "GRAY",
+    "LOU"
+   ]
+  },
+  {
+   "time": "20261220T222834.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    565,
+    1823,
+    1584
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "FANG"
+   ],
+   "enemies": [
+    "STARR NOVA",
+    "GALE",
+    "SHELLY"
+   ]
+  },
+  {
+   "time": "20261220T223026.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    561,
+    1819,
+    625
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "GALE"
+   ],
+   "enemies": [
+    "REY",
+    "R-T",
+    "CHARLIE"
+   ]
+  },
+  {
+   "time": "20261220T223348.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    557,
+    1815,
+    671
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "CHARLIE"
+   ],
+   "enemies": [
+    "GRIFF",
+    "DYNAMIKE",
+    "MICO"
+   ]
+  },
+  {
+   "time": "20261220T223626.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    561,
+    1819,
+    675
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "CHARLIE"
+   ],
+   "enemies": [
+    "LEON",
+    "BROCK",
+    "CORDELIUS"
+   ]
+  },
+  {
+   "time": "20261220T223838.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    566,
+    1823,
+    679
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "CHARLIE"
+   ],
+   "enemies": [
+    "BYRON",
+    "BO",
+    "EL PRIMO"
+   ]
+  },
+  {
+   "time": "20261220T223958.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    571,
+    1828,
+    683
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "CHARLIE"
+   ],
+   "enemies": [
+    "BROCK",
+    "VINCE",
+    "CHESTER"
+   ]
+  },
+  {
+   "time": "20261220T224158.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    576,
+    1833,
+    688
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "CHARLIE"
+   ],
+   "enemies": [
+    "BELLE",
+    "COLT",
+    "KIT"
+   ]
+  },
+  {
+   "time": "20261220T224457.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    572,
+    1829,
+    684
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "CHARLIE"
+   ],
+   "enemies": [
+    "GLOWY",
+    "MELODIE",
+    "LOU"
+   ]
+  },
+  {
+   "time": "20261220T224808.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    568,
+    1825,
+    1027
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "CROW",
+    "SPIKE",
+    "KIT"
+   ]
+  },
+  {
+   "time": "20261220T225009.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    572,
+    1829,
+    1031
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "GLOWY",
+    "PAM",
+    "HANK"
+   ]
+  },
+  {
+   "time": "20261220T225512.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    568,
+    1825,
+    1027
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "NAJIA",
+    "RICO",
+    "GLOWY"
+   ]
+  },
+  {
+   "time": "20261220T225722.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    564,
+    1821,
+    1023
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "REY",
+    "TARA",
+    "LUMI"
+   ]
+  },
+  {
+   "time": "20261220T225945.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    568,
+    1825,
+    1027
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "BUZZ",
+    "LOLA",
+    "STU"
+   ]
+  },
+  {
+   "time": "20261220T230202.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    573,
+    1829,
+    1031
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "LOU"
+   ],
+   "enemies": [
+    "BYRON",
+    "MORTIS",
+    "MINA"
+   ]
+  },
+  {
+   "time": "20261220T230807.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    569,
+    1825,
+    1009
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "BYRON"
+   ],
+   "enemies": [
+    "JANET",
+    "GENE",
+    "FRANK"
+   ]
+  },
+  {
+   "time": "20261220T231027.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    573,
+    1829,
+    1013
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "BYRON"
+   ],
+   "enemies": [
+    "LEON",
+    "GLOWY",
+    "COLT"
+   ]
+  },
+  {
+   "time": "20261220T231243.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    569,
+    1825,
+    1009
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "BYRON"
+   ],
+   "enemies": [
+    "CROW",
+    "CHESTER",
+    "BIBI"
+   ]
+  },
+  {
+   "time": "20261220T231520.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "defeat",
+   "me": "",
+   "bt": [
+    565,
+    1821,
+    760
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "SQUEAK"
+   ],
+   "enemies": [
+    "BULL",
+    "MINA",
+    "REY"
+   ]
+  },
+  {
+   "time": "20261220T231649.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    561,
+    1817,
+    1020
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "BIBI"
+   ],
+   "enemies": [
+    "PIERCE",
+    "MR. P",
+    "BEA"
+   ]
+  },
+  {
+   "time": "20261220T231820.000Z",
+   "mode": "duels",
+   "map": "False Sense Of Security",
+   "result": "victory",
+   "me": "",
+   "bt": [
+    565,
+    1821,
+    1024
+   ],
+   "lineup": [
+    "NAJIA",
+    "EDGAR",
+    "BIBI"
+   ],
+   "enemies": [
+    "MORTIS",
+    "PIPER",
+    "SHELLY"
+   ]
+  },
+  {
+   "time": "20261220T232430.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "COLETTE",
+   "change": 10,
+   "bt": 795
+  },
+  {
+   "time": "20261220T232637.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "GRIFF",
+   "change": 10,
+   "bt": 734
+  },
+  {
+   "time": "20261220T232918.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "victory",
+   "me": "GRIFF",
+   "change": 11,
+   "bt": 744
+  },
+  {
+   "time": "20261221T012149.000Z",
+   "mode": "heist",
+   "map": "Fires Across",
+   "result": "defeat",
+   "me": "EDGAR",
+   "bt": 1825
+  },
+  {
+   "time": "20261221T012712.000Z",
+   "mode": "brawlBall",
+   "map": "Passing Through",
+   "result": "victory",
+   "me": "HANK",
+   "change": 10,
+   "bt": 1361
+  },
+  {
+   "time": "20261221T020703.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "BROCK",
+   "change": 10,
+   "bt": 1117
+  },
+  {
+   "time": "20261221T020901.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 12,
+   "bt": 570
+  },
+  {
+   "time": "20261221T163558.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "SHELLY",
+   "change": -3,
+   "bt": 600
+  },
+  {
+   "time": "20261221T164419.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "LUMI",
+   "change": 10,
+   "bt": 473
+  },
+  {
+   "time": "20261221T164657.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "LUMI",
+   "change": -2,
+   "bt": 483
+  },
+  {
+   "time": "20261221T164823.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "BEA",
+   "change": -2,
+   "bt": 526
+  },
+  {
+   "time": "20261221T165149.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "PEARL",
+   "change": -3,
+   "bt": 603
+  },
+  {
+   "time": "20261221T165755.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "NITA",
+   "change": 11,
+   "bt": 628
+  },
+  {
+   "time": "20261221T165917.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "THUNDER FROGS",
+   "change": 11,
+   "bt": 22
+  },
+  {
+   "time": "20261221T170000.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "THUNDER FROGS",
+   "change": 12,
+   "bt": 33
+  },
+  {
+   "time": "20261221T170201.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "MORTIS",
+   "change": -3,
+   "bt": 682
+  },
+  {
+   "time": "20261221T175748.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "MORTIS",
+   "change": 10,
+   "bt": 679
+  },
+  {
+   "time": "20261221T180112.000Z",
+   "mode": "gemGrab",
+   "map": "Bottom Two",
+   "result": "defeat",
+   "me": "MORTIS",
+   "change": -3,
+   "bt": 689
+  },
+  {
+   "time": "20261221T180302.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "MORTIS",
+   "change": -3,
+   "bt": 686
+  },
+  {
+   "time": "20261221T180545.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "NAJIA",
+   "bt": 582
+  },
+  {
+   "time": "20261221T180851.000Z",
+   "mode": "bounty",
+   "map": "Shooting Star",
+   "result": "defeat",
+   "me": "NAJIA",
+   "bt": 582
+  },
+  {
+   "time": "20261221T181104.000Z",
+   "mode": "gemGrab",
+   "map": "Double Swoosh",
+   "result": "victory",
+   "me": "JANET",
+   "bt": 449
+  },
+  {
+   "time": "20261221T181340.000Z",
+   "mode": "knockout",
+   "map": "New Horizons",
+   "result": "victory",
+   "me": "NAJIA",
+   "bt": 582
+  },
+  {
+   "time": "20261221T181542.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "victory",
+   "me": "NAJIA",
+   "bt": 582
+  },
+  {
+   "time": "20261221T181811.000Z",
+   "mode": "knockout",
+   "map": "Flaring Phoenix",
+   "result": "victory",
+   "me": "NAJIA",
+   "bt": 582
+  },
+  {
+   "time": "20261221T182107.000Z",
+   "mode": "brawlBall",
+   "map": "Sneaky Fields",
+   "result": "defeat",
+   "me": "HANK",
+   "bt": 1371
+  },
+  {
+   "time": "20261221T182326.000Z",
+   "mode": "gemGrab",
+   "map": "Hard Rock Mine",
+   "result": "defeat",
+   "me": "NITA",
+   "bt": 639
+  },
+  {
+   "time": "20261221T182621.000Z",
+   "mode": "hotZone",
+   "map": "Dueling Beetles",
+   "result": "defeat",
+   "me": "LOU",
+   "bt": 1027
+  },
+  {
+   "time": "20261221T182744.000Z",
+   "mode": "brawlBall",
+   "map": "Pinhole Punt",
+   "result": "victory",
+   "me": "GALE",
+   "bt": 621
+  },
+  {
+   "time": "20261221T183041.000Z",
+   "mode": "hotZone",
+   "map": "Open Business",
+   "result": "defeat",
+   "me": "LOU",
+   "bt": 1027
+  },
+  {
+   "time": "20261221T183251.000Z",
+   "mode": "bounty",
+   "map": "Layer Cake",
+   "result": "defeat",
+   "me": "NAJIA",
+   "bt": 582
+  },
+  {
+   "time": "20261221T195611.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 13,
+   "bt": 582
+  },
+  {
+   "time": "20261221T195744.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 14,
+   "bt": 595
+  },
+  {
+   "time": "20261221T200417.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 15,
+   "bt": 609
+  },
+  {
+   "time": "20261221T200605.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 624
+  },
+  {
+   "time": "20261221T200742.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 10,
+   "bt": 621
+  },
+  {
+   "time": "20261221T200944.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 631
+  },
+  {
+   "time": "20261221T201232.000Z",
+   "mode": "bounty",
+   "map": "Eye of the Beholder",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 628
+  },
+  {
+   "time": "20261221T201437.000Z",
+   "mode": "bounty",
+   "map": "Eye of the Beholder",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 10,
+   "bt": 625
+  },
+  {
+   "time": "20261221T201641.000Z",
+   "mode": "bounty",
+   "map": "Eye of the Beholder",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 635
+  },
+  {
+   "time": "20261221T201831.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 10,
+   "bt": 632
+  },
+  {
+   "time": "20261221T201958.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 642
+  },
+  {
+   "time": "20261221T202221.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 639
+  },
+  {
+   "time": "20261221T202339.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 10,
+   "bt": 636
+  },
+  {
+   "time": "20261221T202508.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 11,
+   "bt": 646
+  },
+  {
+   "time": "20261221T202718.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 657
+  },
+  {
+   "time": "20261221T204324.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "CHARLIE",
+   "change": 11,
+   "bt": 680
+  },
+  {
+   "time": "20261221T211448.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "CHARLIE",
+   "change": 12,
+   "bt": 691
+  },
+  {
+   "time": "20261221T211748.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "CHARLIE",
+   "change": -3,
+   "bt": 703
+  },
+  {
+   "time": "20261221T211928.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "BEA",
+   "change": 10,
+   "bt": 524
+  },
+  {
+   "time": "20261221T212155.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "BEA",
+   "change": -2,
+   "bt": 534
+  },
+  {
+   "time": "20261221T212326.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 15,
+   "bt": 657
+  },
+  {
+   "time": "20261221T212545.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 11,
+   "bt": 672
+  },
+  {
+   "time": "20261221T212711.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 12,
+   "bt": 683
+  },
+  {
+   "time": "20261221T212846.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 13,
+   "bt": 695
+  },
+  {
+   "time": "20261221T213139.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 14,
+   "bt": 708
+  },
+  {
+   "time": "20261221T213259.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 15,
+   "bt": 722
+  },
+  {
+   "time": "20261221T213457.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "FRANK",
+   "change": -3,
+   "bt": 737
+  },
+  {
+   "time": "20261221T214253.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "FRANK",
+   "change": -3,
+   "bt": 734
+  },
+  {
+   "time": "20261221T214345.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 10,
+   "bt": 731
+  },
+  {
+   "time": "20261221T214511.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 11,
+   "bt": 741
+  },
+  {
+   "time": "20261221T214731.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "MEG",
+   "change": 11,
+   "bt": 656
+  },
+  {
+   "time": "20261221T220116.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "MEG",
+   "change": 12,
+   "bt": 667
+  },
+  {
+   "time": "20261221T220412.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "DOUG",
+   "change": 10,
+   "bt": 715
+  },
+  {
+   "time": "20261221T220622.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "DOUG",
+   "change": 11,
+   "bt": 725
+  },
+  {
+   "time": "20261221T220843.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "DOUG",
+   "change": -3,
+   "bt": 736
+  },
+  {
+   "time": "20261221T221339.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "CHARLIE",
+   "change": -3,
+   "bt": 700
+  },
+  {
+   "time": "20261221T221503.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 12,
+   "bt": 752
+  },
+  {
+   "time": "20261221T221901.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "FRANK",
+   "change": 13,
+   "bt": 764
+  },
+  {
+   "time": "20261221T222206.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "FANG",
+   "change": 10,
+   "bt": 1580
+  },
+  {
+   "time": "20261221T222420.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "FANG",
+   "change": 11,
+   "bt": 1590
+  },
+  {
+   "time": "20261221T222638.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "FANG",
+   "change": 12,
+   "bt": 1601
+  },
+  {
+   "time": "20261221T222858.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "FANG",
+   "change": 18,
+   "bt": 1613
+  },
+  {
+   "time": "20261221T223141.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "FANG",
+   "change": 14,
+   "bt": 1631
+  },
+  {
+   "time": "20261221T223454.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "8-BIT",
+   "change": 10,
+   "bt": 761
+  },
+  {
+   "time": "20261221T223812.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "8-BIT",
+   "change": 11,
+   "bt": 771
+  },
+  {
+   "time": "20261221T233100.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "NITA",
+   "change": 12,
+   "bt": 639
+  },
+  {
+   "time": "20261221T233223.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "NITA",
+   "change": -3,
+   "bt": 651
+  },
+  {
+   "time": "20261221T233648.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 654
+  },
+  {
+   "time": "20261221T234311.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "FANG",
+   "change": -9,
+   "bt": 1645
+  },
+  {
+   "time": "20261221T234648.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "CHARLIE",
+   "change": 10,
+   "bt": 697
+  },
+  {
+   "time": "20261221T234937.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "JANET",
+   "change": -2,
+   "bt": 449
+  },
+  {
+   "time": "20261221T235303.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "LOLA",
+   "change": 10,
+   "bt": 345
+  },
+  {
+   "time": "20261222T001843.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 12,
+   "bt": 1849
+  },
+  {
+   "time": "20261222T002019.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 13,
+   "bt": 1861
+  },
+  {
+   "time": "20261222T002311.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 14,
+   "bt": 1874
+  },
+  {
+   "time": "20261222T002436.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1888
+  },
+  {
+   "time": "20261222T002626.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1878
+  },
+  {
+   "time": "20261222T002919.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 11,
+   "bt": 1888
+  },
+  {
+   "time": "20261222T003202.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1899
+  },
+  {
+   "time": "20261222T003550.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1889
+  },
+  {
+   "time": "20261222T003747.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1899
+  },
+  {
+   "time": "20261222T012330.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1893
+  },
+  {
+   "time": "20261222T012647.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 16,
+   "bt": 1903
+  },
+  {
+   "time": "20261222T013035.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 12,
+   "bt": 1919
+  },
+  {
+   "time": "20261222T013422.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1931
+  },
+  {
+   "time": "20261222T013742.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1921
+  },
+  {
+   "time": "20261222T014008.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1911
+  },
+  {
+   "time": "20261222T014151.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1921
+  },
+  {
+   "time": "20261222T014400.000Z",
+   "mode": "knockout",
+   "map": "Stroke of Luck",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1911
+  },
+  {
+   "time": "20261222T021118.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1909
+  },
+  {
+   "time": "20261222T021311.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1919
+  },
+  {
+   "time": "20261222T021517.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1909
+  },
+  {
+   "time": "20261222T021721.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1899
+  },
+  {
+   "time": "20261222T021859.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1909
+  },
+  {
+   "time": "20261222T022035.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1899
+  },
+  {
+   "time": "20261222T022229.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1909
+  },
+  {
+   "time": "20261222T022339.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1899
+  },
+  {
+   "time": "20261222T022450.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 11,
+   "bt": 1909
+  },
+  {
+   "time": "20261222T022606.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1920
+  },
+  {
+   "time": "20261222T022720.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 10,
+   "bt": 1910
+  },
+  {
+   "time": "20261222T022940.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 11,
+   "bt": 1920
+  },
+  {
+   "time": "20261222T023252.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "EDGAR",
+   "bt": 1931
+  },
+  {
+   "time": "20261222T023718.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "EDGAR",
+   "bt": 1931
+  },
+  {
+   "time": "20261222T023847.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 12,
+   "bt": 1931
+  },
+  {
+   "time": "20261222T024054.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "EDGAR",
+   "change": 13,
+   "bt": 1943
+  },
+  {
+   "time": "20261222T024255.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "defeat",
+   "me": "EDGAR",
+   "change": -10,
+   "bt": 1956
+  },
+  {
+   "time": "20261222T060626.000Z",
+   "mode": "hotZone",
+   "map": "Tread Carefully",
+   "result": "defeat",
+   "me": "NITA",
+   "change": -3,
+   "bt": 648
+  },
+  {
+   "time": "20261222T060744.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 10,
+   "bt": 651
+  },
+  {
+   "time": "20261222T060946.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 11,
+   "bt": 661
+  },
+  {
+   "time": "20261222T061225.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 12,
+   "bt": 672
+  },
+  {
+   "time": "20261222T062827.000Z",
+   "mode": "brawlBall",
+   "map": "Match 1123581321",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 13,
+   "bt": 684
+  },
+  {
+   "time": "20261222T063007.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 14,
+   "bt": 697
+  },
+  {
+   "time": "20261222T063128.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 15,
+   "bt": 711
+  },
+  {
+   "time": "20261222T063251.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 16,
+   "bt": 726
+  },
+  {
+   "time": "20261222T063526.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 742
+  },
+  {
+   "time": "20261222T063852.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "result": "victory",
+   "me": "NAJIA",
+   "change": 10,
+   "bt": 739
+  },
+  {
+   "time": "20261222T064130.000Z",
+   "mode": "knockout",
+   "map": "Chivalry",
+   "result": "defeat",
+   "me": "NAJIA",
+   "change": -3,
+   "bt": 749
+  }
+ ]
+}

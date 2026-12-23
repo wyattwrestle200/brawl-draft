@@ -22,9 +22,11 @@ import json
 import os
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 API = os.environ.get("BS_API_BASE", "https://api.brawlstars.com/v1").rstrip("/")
@@ -127,14 +129,57 @@ def track_ranked(ranked, battles):
     lseen = {g["time"] for g in lad}
     for b in battles:
         if (b.get("type") or "").lower() == "ranked" and b["time"] not in lseen and b.get("result") in ("victory", "defeat"):
-            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change", "bt", "lineup", "enemies")
+            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change", "bt", "lineup", "enemies", "eb", "en")
                         if b.get(k) is not None and (k != "enemies" or b.get("lineup"))})
+    now_eb = {b["time"]: b for b in battles if b.get("eb") is not None}
+    for g in lad:                                   # games saved before the bot check existed
+        if g.get("eb") is None and g["time"] in now_eb:
+            g["eb"], g["en"] = now_eb[g["time"]]["eb"], now_eb[g["time"]]["en"]
     lad.sort(key=lambda g: g["time"])
     H["ladder"] = lad[-5000:]
     H["games"].sort(key=lambda g: g["time"])
     H["snaps"], H["games"] = H["snaps"][-2000:], H["games"][-3000:]
     with open(RANKED_LOG, "w", encoding="utf-8") as f:
         json.dump(H, f, indent=1)
+
+
+CTX = ssl.create_default_context()
+
+
+def count_bots(battles, key):
+    """How many of the enemies in each ladder game don't exist as accounts: that's what bots look like (Dec 23: they come as a
+    whole enemy team). Adds eb = missing, en = enemies looked up. Games checked on an earlier run are skipped."""
+    try:
+        with open(RANKED_LOG, encoding="utf-8") as f:
+            had = {g["time"] for g in json.load(f).get("ladder", []) if g.get("eb") is not None}
+    except (OSError, ValueError):
+        had = set()
+    todo = [b for b in battles if (b.get("type") or "").lower() == "ranked" and b["time"] not in had and b.get("_e")]
+
+    def missing(tag):
+        req = urllib.request.Request(API + "/players/" + urllib.parse.quote(tag), headers={"Authorization": "Bearer " + key})
+        for _ in range(3):
+            try:
+                with urllib.request.urlopen(req, timeout=12, context=CTX) as f:
+                    f.read()
+                return 0
+            except urllib.error.HTTPError as e:
+                if e.code == 404:
+                    return 1
+            except Exception:
+                pass
+            time.sleep(1)
+        return None
+
+    tags = sorted({t for b in todo for t in b["_e"]})
+    with ThreadPoolExecutor(6) as ex:
+        G = dict(zip(tags, ex.map(missing, tags)))
+    for b in todo:
+        v = [G[t] for t in b["_e"]]
+        if None not in v:
+            b["eb"], b["en"] = sum(v), len(v)
+    if todo:
+        print(f"Bot check: {sum(1 for b in todo if b.get('eb') and b['eb'] == b['en'])} of {len(todo)} new ladder games were against bots")
 
 
 def main():
@@ -194,7 +239,8 @@ def main():
                 continue
             opp = P[1] if mine1 is P[0] else P[0]
             nm = lambda p: [b.get("name", "") for b in (p.get("brawlers") or [])]
-            battles.append({"time": item.get("battleTime", ""), "mode": mode, "map": item.get("event", {}).get("map", ""),
+            battles.append({"_e": [opp.get("tag")] if opp.get("tag") else [],
+                            "time": item.get("battleTime", ""), "mode": mode, "map": item.get("event", {}).get("map", ""),
                             "type": bt.get("type", ""), "result": bt.get("result", ""), "me": "",
                             "lineup": nm(mine1), "enemies": nm(opp), "change": bt.get("trophyChange"),
                             "bt": [b.get("trophies") for b in (mine1.get("brawlers") or [])]})
@@ -207,6 +253,7 @@ def main():
         theirs = teams[1] if mine is teams[0] else teams[0]
         me = next(p for p in mine if p.get("tag") == tag)
         battles.append({
+            "_e": [p["tag"] for p in theirs if p.get("tag")],
             "time": item.get("battleTime", ""),
             "mode": bt.get("mode") or item.get("event", {}).get("mode", ""),
             "map": item.get("event", {}).get("map", ""),
@@ -222,6 +269,12 @@ def main():
     ranked = {k: player.get(k) for k in ("rankedSeasonId", "rankedRank", "rankedRankName", "rankedElo",
               "highestSeasonRankedRank", "highestSeasonRankedRankName", "highestSeasonRankedElo",
               "highestAllTimeRankedRank", "highestAllTimeRankedRankName", "highestAllTimeRankedElo")}
+    try:
+        count_bots(battles, key)
+    except Exception as e:                          # a nice-to-have: never let it stop the account sync
+        print("Bot check skipped:", type(e).__name__)
+    for b in battles:
+        b.pop("_e", None)                           # other players' tags are never saved
     track_ranked(ranked, battles)
 
     out = {

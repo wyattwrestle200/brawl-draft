@@ -129,6 +129,17 @@ jobs:
           if [ -n "$TIP" ] && git fetch --depth 1 origin duels-data; then mkdir -p /tmp/duels && git archive FETCH_HEAD | tar -x -C /tmp/duels && for f in duels_big duels_who; do gunzip -c "/tmp/duels/$f.json.gz" > "$f.json"; done; fi
           timeout 500 python3 duels_model.py duels.json || echo "Duels training failed; keeping the previous model"
 
+      - name: Bot chances (a fresh ladder check every 5 days)
+        if: steps.key.outputs.ok == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          NOW=$(date -u +%s)
+          if [ $(( NOW - $(cat last_bots.json 2>/dev/null || echo 0) )) -ge 432000 ]; then
+            gh workflow run ladder-scrape.yml --repo "${{ github.repository }}" --ref main -f minutes=20 -f players=40000 && echo "$NOW" > last_bots.json || echo "::warning::Could not start the ladder check"
+          fi
+          git fetch -q --depth 1 origin ladder-data && git show FETCH_HEAD:bots.json > bots.new && mv bots.new bots.json || echo "::warning::No bot chances to fetch; keeping the last ones"
+
       - name: Collect games from players like you (Legendary lobbies and ladder)
         if: steps.key.outputs.ok == 'true'
         run: timeout 420 python3 peer_collect.py --players 400 --workers 6 || echo "Peer collection failed; keeping what we had"
@@ -145,7 +156,7 @@ jobs:
           if [ ! -s collected.json ] || [ ! -s brawl_meta.json ]; then echo "Nothing to save"; exit 0; fi
           mkdir -p /tmp/out
           for f in collected.json collected_trophy.json peer_ranked.json peer_ladder.json peer_pool.json; do [ -f "$f" ] && gzip -c "$f" > "/tmp/out/$f.gz"; done
-          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json duels.json patch.json boards.json last_full.json last_train.json last_scrape.json last_duels.json duels_tip.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
+          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json duels.json patch.json boards.json last_full.json last_train.json last_scrape.json last_duels.json duels_tip.json bots.json last_bots.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
           cd /tmp/out
           git init -q -b state && git add -A
           git -c user.name="brawl-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Data $(date -u +%FT%TZ)"

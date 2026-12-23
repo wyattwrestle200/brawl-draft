@@ -136,6 +136,15 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    Fallback: the keyboard button, which uses the phone's own dictation.
 31. Patch watch's first alarm (Dec 23: Bea, Pierce, z 5.1) had no official notes behind it and Pierce slid gradually. The page only says
    "balance change" when 3+ brawlers move together.
+32. **Bot games on ladder** (Dec 23: `ladder_scrape.py`, workflow "Ladder scrape", every 5 days, data on the `ladder-data` branch; `bot_model.py` →
+   `bots.json`; `renderBg`, `bgNext` in Push). 18,628 ladder games with every player looked up; accounts that return 404 are counted as bots.
+   - They come as a whole enemy team (3 of 3 missing, almost never 1). Real players beat them 93.5%, each other ~52%.
+   - What decides it: losses in a row on ANY brawler (2 in a row: 47-58% up to 2000 trophies; right after a win: 8-21%) and trophies (56% under
+     250, ~2% from 2000). Same on a second pull of 7,000 new games. Time of day: nothing. First game after 12 h+: 31% vs 13%.
+   - Never test a player with the game they were found through (it is known to hold a real player).
+   - Replay of his 396 ladder games: next-game chance 0.6344 log loss vs 0.6373 for the flat average. He won 37 of 48 after 2+ losses.
+   - `brawl_sync.py` looks up his own opponents (`eb`/`en` in the ladder history) from Dec 23 on. Other players' tags are never saved.
+   - Open: bots favour some brawlers (Nita, Rico, Shelly, Bull, El Primo), so the ladder model may rate those too low.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

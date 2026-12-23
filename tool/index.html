@@ -332,6 +332,8 @@ i.spark{display:none}
 .rtcols li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:5px}
 .rtcols li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:760px){.rtf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rtf label:first-child{grid-column:1/-1}.rtcols{grid-template-columns:minmax(0,1fr)}}
+.bgn{margin:0 0 10px;font-size:15px}.bgn b{font:800 26px/1 var(--disp)}
+.bgt td,.bgt th{padding:7px 6px}.bgt .on{background:var(--yel);color:#111;font-weight:700;border-radius:4px}
 .grrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .grrow b{display:block;font:700 26px/1.1 var(--disp);font-variant-numeric:tabular-nums}.grrow span{font-size:12px;color:var(--mut)}
 /* brawlers */
@@ -542,6 +544,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <section class="band view-push" id="vPush"><div class="in">
 <h2>Push trophies</h2>
 <div id="pauto"></div>
+<div id="pbots"></div>
 <p class="note" id="pushnote" style="margin-top:12px"></p>
 
 <div id="pprest"></div>
@@ -1187,10 +1190,10 @@ function renderAP(){const box=$("pauto");if(!box)return;const Q=apPick();if(!Q){
 const seg=`<div class="seg" id="apgoal">${[["p2","Prestige 2"],["p1","Prestige 1"],["all","Most trophies"]].map(([k,l])=>`<button data-v="${k}" aria-pressed="${A.goal===k}">${l}</button>`).join("")}</div>`;
 if(!cur){box.innerHTML=`<div class="ap"><div class="aph"><h3>Autopilot</h3>${seg}</div><p class="note">None of your brawlers are on the way to this one. Pick another goal.</p></div>`}else{
 const c=tChange(cur.t),win=c.w+(cur.t<2000?Math.min(cur.s,10):0),b=cur.b,o=cur.o,to=cur.goal?cur.goal-cur.t:0,today=(A.taps||[]).filter(x=>Date.now()-x.at<6*36e5),tw=today.filter(x=>x.w).length;
-const tip=cur.s>=3&&cur.t<2000?`You're on a ${cur.s}-win streak, so the next win pays +${win}. A loss resets it, so only play ${esc(cur.n)} on this map.`:b.p<.5?`These are weak maps for ${esc(cur.n)} today. Waiting for the next rotation is the better play.`:A.goal==="all"?"Switch when this map ends, or when a loss resets the streak.":`Stay on ${esc(cur.n)} until ${cur.goal.toLocaleString()}. Switching brawlers is what slows a push down.`;
+const{n:run,cold}=bgRun(),np=bgNext(b.p,cur.t,run,cold),tip=BGM&&(run===2||run===3)&&cur.t<2000?`You've lost ${run} in a row, so there's about a ${Math.round(bgP(cur.t,run)*100)}% chance the next game is against bots. A good one to play.`:cur.s>=3&&cur.t<2000?`You're on a ${cur.s}-win streak, so the next win pays +${win}. A loss resets it, so only play ${esc(cur.n)} on this map.`:b.p<.5?`These are weak maps for ${esc(cur.n)} today. Waiting for the next rotation is the better play.`:A.goal==="all"?"Switch when this map ends, or when a loss resets the streak.":`Stay on ${esc(cur.n)} until ${cur.goal.toLocaleString()}. Switching brawlers is what slows a push down.`;
 box.innerHTML=`<div class="ap"><div class="aph"><h3>Autopilot</h3>${seg}</div>
 <div class="apm"><div><p class="apn">${esc(cur.n)}</p><p class="apw">${esc(b.e.map)}, ${esc(modeName(b.e.mode))}<br><span class="note">until ${hm(b.e.endT)}</span></p></div>${mapSvg(b.e.map,MC[b.e.mode]||"")}</div>
-<div class="aps"><div><b>${wpc(b.p)}</b><span>win chance</span></div><div><b class="pos">+${win}</b><span>next win</span></div><div><b class="neg">${c.l}</b><span>if you lose</span></div><div><b>${cur.s}</b><span>streak</span></div></div>
+<div class="aps"><div><b>${wpc(np)}</b><span>to win next</span></div><div><b class="pos">+${win}</b><span>next win</span></div><div><b class="neg">${c.l}</b><span>if you lose</span></div><div><b>${cur.s}</b><span>streak</span></div></div>
 ${cur.goal?`<div class="apbar"><i style="width:${Math.max(2,Math.min(100,(cur.t-(cur.goal-1000))/10)).toFixed(1)}%"></i></div><p class="apg"><b>${cur.t.toLocaleString()}</b> trophies, ${to.toLocaleString()} to go${cur.games?`, about <b>${cur.games} games</b>`:""}</p>`:""}
 <p class="apt">${tip}</p>
 <div class="apb"><button class="btn go" data-r="1">Won</button><button class="btn go lose" data-r="0">Lost</button>${today.length?`<button class="btn" data-r="u">Undo</button>`:""}</div>
@@ -1199,6 +1202,21 @@ ${o?`<p class="apo"><b>When this map ends:</b> ${esc(o.e.map)}, ${esc(modeName(o
 ${A.goal==="all"?`<ol class="apl">${list.slice(1,8).map(x=>`<li><b>${esc(x.n)}</b> on ${esc(x.b.e.map)} <span class="s">${wpc(x.b.p)}, +${x.E.toFixed(1)} a game${x.s>1?`, ${x.s}-win streak`:""}</span></li>`).join("")}</ol>`:`<label class="f">Target<select id="aptgt">${list.map(x=>`<option value="${esc(x.n)}"${x.n===cur.n?" selected":""}>${esc(x.n)}: ${x.t.toLocaleString()} trophies, about ${x.games} games</option>`).join("")}</select></label>`}</div>`}
 $("apgoal").onclick=e=>{const v=e.target.dataset.v;if(!v)return;A.goal=v;save();renderPush()};const sl=$("aptgt");if(sl)sl.onchange=()=>{A["t_"+A.goal]=sl.value;save();renderPush()};
 box.querySelectorAll(".apb button").forEach(x=>x.onclick=()=>{const r=x.dataset.r;A.taps=(A.taps||[]).filter(y=>Date.now()-y.at<864e5);if(r==="u")A.taps.pop();else{const before=nowOf(cur.n);A.taps.push({n:cur.n,w:+r,at:Date.now()});const af=nowOf(cur.n);if(cur.goal&&af.t>=cur.goal){delete A["t_"+A.goal];tst(`${cur.n} hit ${cur.goal.toLocaleString()}!`)}}save();renderPush()})}
+/* ---------- Bot games (Dec 23) ----------
+   Bots come as a whole enemy team and real players beat them ~94% of the time. How likely the next game is one depends on
+   trophies and on how many ladder games in a row you just lost, on any brawler (bot_model.py). The usual win chance is an
+   average over both kinds of game, so for the next game it is split and weighted again. */
+const bgCol=t=>{let c=0;BGM.edge.forEach((e,i)=>{if(t>=e)c=i});return c};
+function bgRun(){const at=Date.parse((S.imp&&S.imp.at)||0)||0,L=((RK&&RK.lg)||[]).map(g=>[apiTime(g[0]),g[4]]).concat(((S.ap&&S.ap.taps)||[]).filter(x=>x.at>at).map(x=>[x.at,x.w])).sort((a,b)=>a[0]-b[0]);
+let n=0;for(let i=L.length-1;i>=0&&!L[i][1];i--)n++;const last=L.length?L[L.length-1][0]:0;return{n,cold:!!last&&Date.now()-last>(BGM&&BGM.away||720)*6e4}}
+const bgP=(t,run,cold)=>{const c=bgCol(t),q=BGM.q[c][Math.min(run,4)];return cold&&!run&&(c===1||c===2)?Math.min(.5,q*(BGM.rest||1)):q};
+function bgNext(p,t,run,cold){if(!BGM)return p;const c=bgCol(t),k=BGM.cnt[c],N=k.reduce((a,b)=>a+b,0),q0=k.reduce((a,b,i)=>a+b*BGM.q[c][i],0)/N,q=bgP(t,run,cold),real=Math.max(.05,Math.min(.93,(p-BGM.wb*q0)/(1-q0)));return q*BGM.wb+(1-q)*real}
+function renderBg(){const box=$("pbots");if(!box)return;if(!BGM){box.innerHTML="";return}const{n:run,cold}=bgRun(),Q=apPick(),t=Q&&Q.cur?Q.cur.t:1000,c=bgCol(t),pc=x=>Math.round(x*100)+"%",H=["0","250","1,000","2,000"].map(x=>x+"+"),R=["After a win","1 loss","2 in a row","3 in a row","4 or more"];
+const C=((RK&&RK.lg)||[]).filter(g=>g[6]!=null),b=C.filter(g=>g[6]),h=C.filter(g=>!g[6]),wl=X=>`${X.filter(g=>g[4]).length}\u2013${X.filter(g=>!g[4]).length}`;
+box.innerHTML=`<div class="prest"><div class="prh"><h3>Bot games</h3></div>
+<p class="bgn"><b>${pc(bgP(t,run,cold))}</b> chance your next game is against bots${Q&&Q.cur?` on ${esc(Q.cur.n)}`:""}. ${run>=4?`You've lost ${run} in a row. The chance peaks after two or three losses, then drops again.`:run>=2&&t<2000?`You've lost ${run} in a row, and that's when the game hands them out.`:run>=2?`You've lost ${run} in a row, but bots are rare from 2,000 trophies up.`:run===1?"Your last game was a loss.":cold?"The first game after a long break is bots more often than usual.":"You won your last game, so expect real players."}</p>
+<table class="amt bgt"><thead><tr><th>Trophies</th>${H.map((x,i)=>`<th class="n${i===c?" on":""}">${x}</th>`).join("")}</tr></thead><tbody>${R.map((x,i)=>`<tr><td>${x}</td>${H.map((_,j)=>`<td class="n${j===c&&i===Math.min(run,4)?" on":""}">${pc(BGM.q[j][i])}</td>`).join("")}</tr>`).join("")}</tbody></table>
+<p class="note" style="margin:10px 0 0">${C.length>=5?`Your last ${C.length} checked games: ${b.length} against bots (${wl(b)}), ${h.length} against real players (${wl(h)}). `:""}Bots come as a full team of three, and players beat them ${pc(BGM.wb)} of the time. Losing on purpose doesn't pay: you gain more by playing all three games to win, and it costs your teammates. From ${BGM.n.toLocaleString()} ladder games where every player was looked up; accounts that don't exist are counted as bots.</p></div>`}
 function renderPrestige(){const box=$("pprest");if(!box)return;const L=liveEvents();if(!L.length){box.innerHTML="";return}
 const own=names().filter(n=>{const x=ent(n);return x.o&&(x.tr||0)>=700&&(x.tr||0)<PRESTIGE[PRESTIGE.length-1]});
 const grp=S.prT||(own.some(n=>(ent(n).tr||0)>=1000&&(ent(n).tr||0)<2000)?2000:1000);
@@ -1313,8 +1331,8 @@ Q("#dzlks").onclick=e=>{const x=e.target.dataset.x;if(x){S.dzk=lock.filter(n=>n!
 function renderPush(){if(S.view!=="push")return;renderPick();const ev=(S.ev&&S.ev.list)||[],now=Date.now(),own=names().filter(n=>ent(n).o&&ent(n).l>=9);
 const at=S.ev&&S.ev.at?new Date(S.ev.at):null;
 $("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${LMD&&LMD.v>=2?`Win rates come from ${LMD.n.toLocaleString()} trophy-ladder games, from top players and from ordinary players found through your lobbies. `:""}${myEdge()?`You beat those numbers, so your own edge is added in (about ${myEdge()>0?"+":""}${Math.round(25*myEdge())} points). `:""}Brawlers below Power 11 lose about 1.5 points per level.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
-if(!ev.length){$("pushev").innerHTML="";$("pauto").innerHTML="";$("pprest").innerHTML="";$("prate").innerHTML="";return}
-renderAP();renderPrestige();renderRate();renderGrade();
+if(!ev.length){$("pushev").innerHTML="";$("pauto").innerHTML="";$("pbots").innerHTML="";$("pprest").innerHTML="";$("prate").innerHTML="";return}
+renderAP();renderBg();renderPrestige();renderRate();renderGrade();
 const live=ev.map(e=>({...e,endT:apiTime(e.end)})).filter(e=>e.map&&e.mode);const cur=live.filter(e=>!(e.endT<now));
 const rows=cur.map(e=>({e,r:own.map(n=>({n,...tpg(n,e)})).sort((a,b)=>b.p-a.p)}));const nodata=r=>r.every(x=>x.src==="no data yet"||x.none);
 const pct=x=>`${(x.p*100).toFixed(0)}%${x.sd?" top-half":" win"}`;
@@ -1795,7 +1813,7 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var RK=null,LW=null,TR=null,PWT=null,DZ=null,TC=null,LMD=null;
+var RK=null,LW=null,TR=null,PWT=null,DZ=null,BGM=null,TC=null,LMD=null;
 function duRec(){const b=RK&&RK.du&&RK.du.b;if(!b)return"";const a=Object.entries(b).sort((x,y)=>y[1][0]-x[1][0]).slice(0,6);if(!a.length)return"";return` <br><b>Your Duels games:</b> ${a.map(([n,v])=>`${esc(n)} ${v[1]}–${v[0]-v[1]}`).join(", ")} <span class="s">(match results, shared by the three you brought)</span>`}
 const TEC=()=>LW&&LW.k?1/LW.k:.12;
 /* Results model: logistic fit on recent top-player Ranked games (top players plus Legendary lobbies; retrained nightly, shipped only if it passes a held-out check).
@@ -1872,6 +1890,7 @@ if(D.rk&&Array.isArray(D.rk.snaps)){RK=D.rk;renderRk()}
 if(D.lw&&D.lw.b&&(!LW||LW.at!==D.lw.at)){LW=D.lw;LAC={};ch=true}
 if(D.patch&&Array.isArray(D.patch.changes))PWT=D.patch;renderPatch();
 if(D.duel&&D.duel.b){DZ=D.duel;ch=true}
+if(D.bots&&D.bots.q){BGM=D.bots;ch=true}
 if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
 if(D.tcurve&&D.tcurve.w){TC=D.tcurve;ch=true}
 if(D.lm&&D.lm.m){LMD=D.lm;ch=true}

@@ -311,7 +311,9 @@ def main():
                                     1 if g.get("result") == "victory" else 0, g.get("bt") or []]
                                    for g in RK.get("ladder", []) if g.get("lineup")][-500:]}
             D["rk"]["lg"] = [[g.get("time", ""), g.get("mode", ""), g.get("map", ""), m(g.get("me", "")),
-                              1 if g.get("result") == "victory" else 0] for g in LAD[-600:]]
+                              1 if g.get("result") == "victory" else 0, g.get("bt"),
+                              # against bots? 1 / 0, or None when that game wasn't checked (before Dec 23)
+                              None if g.get("eb") is None else int(g["eb"] == g["en"])] for g in LAD[-600:]]
             if isinstance(D.get("me"), dict) and D["me"].get("ranked"):
                 D["rk"]["acct"] = D["me"]["ranked"]
         except (OSError, ValueError):
@@ -361,6 +363,14 @@ def main():
                 DU = json.load(f)
             if (datetime.now(timezone.utc) - datetime.fromisoformat(DU["at"])).days <= 4:
                 D["duel"] = DU
+        except (OSError, ValueError, KeyError):
+            pass
+        # Chance that the next ladder game is against bots (bot_model.py, on the ladder-data branch)
+        try:
+            with open(os.path.join(ROOT, "bots.json"), encoding="utf-8") as f:
+                BT = json.load(f)
+            if BT.get("ok") and BT.get("v") == 1:
+                D["bots"] = BT
         except (OSError, ValueError, KeyError):
             pass
         # Balance changes spotted from results (patch_watch.py)

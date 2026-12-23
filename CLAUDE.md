@@ -118,6 +118,16 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Replay of his own Duels: said 65%, won 68% over 41, but it did not rank his trios. Recheck once he has 100+.
    - Power level cost (0.1 log-odds a level) is a guess: battle logs aren't stored with power levels.
 
+29. **The big Duels scrape** (Dec 23: `duels_scrape.py`, workflow "Duels scrape", started by hand, data on the `duels-data` branch:
+   144,993 Duels, 88,457 players, 40k logs in 25 min at 12 workers with one failed call). `big_model` in `duels_model.py` uses it while it has
+   15,000+ real games under 21 days old, else falls back to lesson 28's way. It replaces parts of lesson 28:
+   - **Bots.** A third of opponents' accounts return 404. Real players beat them 88.9%, each other 50.0%. Share by trio trophies: 44% under
+     500, 26% at 500-700, 1% at 1800+. Rank brawlers on real-against-real games only. The same may be true of the ladder: not checked.
+   - With both players' skill, power and trophies fitted, brawler slope is 0.83 +- 0.04 on unseen players (was 0.6 +- 0.09). Sprout fell to average.
+   - Power 9 instead of 11 costs 0.40 log-odds (10 points) per brawler, not 0.2. The "trophy gap" cost was mostly missing power: now 0.
+   - Play order again nothing (slots worth 0.88, 0.94, 0.80 +- 0.04). Map terms nothing measurable (90% of games are one map).
+   - Duels pays about +4.7 per brawler for a win and -1.6 for a loss at 500-1000, median 83 seconds a match.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

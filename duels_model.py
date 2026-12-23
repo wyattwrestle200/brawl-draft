@@ -126,8 +126,133 @@ def within(A, y, u, n):
     return t[:K], np.sqrt(np.diag(np.linalg.inv(B.T @ (w[:, None] * A))))
 
 
+# ---------- The big scrape (duels_scrape.py, duels-data branch) ----------
+def big_model(out_path):
+    """Preferred when the scrape is fresh: only games where BOTH players really exist.
+
+    A quarter to a half of low-trophy opponents have no account behind them (the API answers 404): real players beat those
+    89% of the time and each other exactly 50%, so they behave like bots. Leaving them in makes whatever bots carry look bad.
+    With both players known, skill is fitted on both sides, and power levels and trophies are controlled for.
+    Dec 23, 42,101 real games, unseen players: brawlers' slope 0.83 +- 0.04 (20 standard errors; the old way got 6.5)."""
+    try:
+        with open(os.path.join(HERE, "duels_who.json"), encoding="utf-8") as f:
+            who = json.load(f)
+        G = load_store(os.path.join(HERE, "duels_big.json"))
+    except (OSError, ValueError):
+        return False
+    nm, read, gone = names(), who["read"], who["gone"]
+    since = (datetime.now(timezone.utc) - timedelta(days=DAYS)).strftime("%Y%m%dT%H%M%S")
+    chg = load_changes(since)
+    A = []
+    for g in G.values():
+        if g["t"] < since or g["wo"] == g["lo"] or any(not isinstance(x, int) for c in ("wt", "lt", "wp", "lp") for x in g[c]):
+            continue
+        g["w"], g["l"] = [nm(x) for x in g["w"]], [nm(x) for x in g["l"]]
+        A.append(g)
+    A.sort(key=lambda g: g["t"])
+    real = [g for g in A if g["wo"] in read and g["lo"] in read]
+    if len(real) < 15000:
+        return False
+    ix, rr, cc, vv = {}, [], [], []
+    for i, g in enumerate(real):
+        f = {}
+
+        def add(k, v):
+            f[k] = f.get(k, 0) + v
+        for c, s in (("w", 1), ("l", -1)):
+            m = sum(g[c + "t"]) / 3
+            add(("U", g[c + "o"]), 2 * s)
+            add(("c", "mean"), s * m / 500)
+            add(("c", "low"), s * min(m, 600) / 300)
+            add(("c", "top"), s * min(900, max(g[c + "t"]) - m) / 300)
+            add(("c", "samp"), s * ((g["s"] == c) - (len(g["s"]) == 1 and g["s"] != c)) * 0.5)
+            for x, p in zip(g[c], g[c + "p"]):
+                add(("c", "pw"), s * (p - 9) / 2)
+                add(("c", "p11"), s * (p >= 11) * 0.5)
+                add(("B", x), s)
+                if x in chg and g["t"] >= chg[x]:
+                    add(("X", x), s)
+        for x in g["w"]:
+            for z in g["l"]:
+                if x != z:
+                    add(("H",) + tuple(sorted((x, z))), 0.25 * (1 if x < z else -1))
+        for k, v in f.items():
+            if v:
+                rr.append(i)
+                cc.append(ix.setdefault(k, len(ix)))
+                vv.append(v)
+    X = sp.csr_matrix((vv, (rr, cc)), shape=(len(real), len(ix)))
+
+    def fit1(X):       # one row a game, written from the winner's side; every other row is flipped so both labels exist
+        k = np.arange(X.shape[0]) % 2 == 1
+        return LogisticRegression(C=0.16, fit_intercept=False, max_iter=3000).fit(sp.diags(np.where(k, -1.0, 1.0)) @ X, np.where(k, 0, 1)).coef_[0]
+    # Test: hide a sixth of the players, then see how much the brawler part is worth on their games.
+    ppl = sorted({o for g in real for o in (g["wo"], g["lo"])})
+    random.Random(0).shuffle(ppl)
+    hold = set(ppl[:len(ppl) // 6])
+    te = np.array([g["wo"] in hold or g["lo"] in hold for g in real])
+    w = fit1(X[~te])
+    br = np.zeros(len(ix))
+    for k, i in ix.items():
+        if k[0] in "BXH":
+            br[i] = w[i]
+    z1 = X[te] @ br
+    D = np.c_[X[te] @ w - z1, z1]
+    k = np.arange(len(D)) % 2 == 1
+    m = LogisticRegression(C=1e6, fit_intercept=False).fit(np.where(k, -1, 1)[:, None] * D, np.where(k, 0, 1)).coef_[0]
+    p = 1 / (1 + np.exp(-(D @ m)))
+    se = float(np.sqrt(np.diag(np.linalg.pinv((D * (p * (1 - p))[:, None]).T @ D)))[1])
+    sl = float(m[1])
+    rep = {"duels": "big scrape", "n": len(A), "real": len(real), "players": len(ppl), "slope": [round(sl, 2), round(se, 2)]}
+    if sl < 8 * se or sl < 0.4:
+        print(json.dumps({**rep, "duels": "big scrape failed its test; using the regular games"}))
+        return False
+    w, sl = fit1(X), min(1.0, sl)
+    W = {k: float(w[i]) for k, i in ix.items() if k[0] != "U"}
+    use = {}
+    for g in real:
+        for x in g["w"] + g["l"]:
+            use[x] = use.get(x, 0) + 1
+    B = {x: sl * (W.get(("B", x), 0) + W.get(("X", x), 0)) for x in use}
+    mid = sum(B[x] * use[x] for x in B) / sum(use.values())
+    lvl = {str(p): round(W[("c", "pw")] * (11 - p) / 2 + W[("c", "p11")] * 0.5, 3) if p < 11 else 0 for p in range(1, 12)}
+    maps, face, bot = {}, {}, [0, 0]
+    for g in A:
+        for c, o in (("w", "l"), ("l", "w")):          # c = the player whose log was read, o = who they met
+            if g[c + "o"] not in read or not (g[o + "o"] in read or g[o + "o"] in gone):
+                continue
+            band = next(i for i in range(len(BANDS) - 1) if sum(g[c + "t"]) / 3 < BANDS[i + 1])
+            f = face.setdefault(band, {"n": 0, "b": {}, "ot": 0, "bots": 0, "all": 0, "lv": 0})
+            f["all"] += 1
+            if g[o + "o"] in gone:
+                f["bots"] += 1
+                bot[0] += 1
+                bot[1] += c == "w"
+                continue
+            f["n"] += 1
+            f["ot"] += sum(g[o + "t"]) / 3
+            f["lv"] += sum(lvl[str(p)] for p in g[o + "p"])
+            M = maps.setdefault(g["map"], {"n": 0, "b": {}})
+            M["n"] += 1
+            for x in g[o]:
+                f["b"][x] = f["b"].get(x, 0) + 1
+                M["b"][x] = M["b"].get(x, 0) + 1
+    for f in face.values():
+        f["ot"], f["lv"], f["bots"] = round(f["ot"] / f["n"]), round(f["lv"] / f["n"], 3), round(f["bots"] / f["all"], 3)
+    save_json(out_path, {
+        "v": 2, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(A), "real": len(real), "players": len(ppl),
+        "check": rep["slope"], "own": 1, "opp": 1, "top": 0, "lv": lvl, "botwin": round(bot[1] / bot[0], 3) if bot[0] else 0.9,
+        "b": {x: round(B[x] - mid, 4) for x in B if use[x] >= 300}, "c": use, "m": {},
+        "h": {f"{k[1]}|{k[2]}": round(v * 0.25 * sl, 4) for k, v in W.items() if k[0] == "H" and abs(v * 0.25 * sl) >= 0.01},
+        "maps": {m: v for m, v in maps.items() if v["n"] >= 100}, "bands": BANDS, "face": face})
+    print(json.dumps({**rep, "bytes": os.path.getsize(out_path), "level_9_cost": lvl["9"]}))
+    return True
+
+
 def main():
     out_path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "duels.json")
+    if big_model(out_path):
+        return
     R, chg = load()
     if len(R) < 5000:
         print(json.dumps({"duels": "waiting for more games", "n": len(R)}))

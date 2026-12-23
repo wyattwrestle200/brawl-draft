@@ -109,7 +109,9 @@ jobs:
             date -u +%s > last_train.json   # stamped on the attempt, so a failing one isn't repeated every 30 minutes
             pip install --quiet numpy scipy scikit-learn
             timeout 1500 python3 train_lw.py --out lw.json --ladder lm.json || echo "Training failed; keeping the previous model"
-            timeout 300 python3 duels_model.py duels.json || echo "Duels training failed; keeping the previous model"
+            # the big Duels scrape lives on its own branch
+            if git fetch --depth 1 origin duels-data 2>/dev/null; then mkdir -p /tmp/duels && git archive FETCH_HEAD | tar -x -C /tmp/duels && for f in duels_big duels_who; do gunzip -c "/tmp/duels/$f.json.gz" > "$f.json"; done; fi
+            timeout 400 python3 duels_model.py duels.json || echo "Duels training failed; keeping the previous model"
           fi
 
       - name: Collect games from players like you (Legendary lobbies and ladder)

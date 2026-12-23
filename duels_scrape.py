@@ -14,11 +14,13 @@ import os
 import random
 import sys
 import time
+import urllib.error
 import urllib.parse
+import urllib.request
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import datetime, timedelta, timezone
 
-from brawl_collect import Fatal, get, load_key
+from brawl_collect import API, CTX, Fatal, get, load_key
 from store import gid, load_store, prune, save_json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -35,6 +37,9 @@ def main():
     G = load_store(OUT)
     old = len(G)
     heap, known, rng = [], set(), random.Random()
+    WHO = os.path.join(HERE, "duels_who.json")      # hashed players: which had a log, which don't exist
+    who = json.load(open(WHO)) if os.path.exists(WHO) else {"read": {}, "gone": {}}
+    read, gone = who["read"], who["gone"]
 
     def push(tag, when):
         """Newest Duel first (their log still holds it), shuffled within the hour."""
@@ -48,17 +53,31 @@ def main():
                 for t in g.get("as") or []:
                     push(t, g["t"])
     print(f"Seeds: {len(heap)} Duels players. Holding {old} games.", flush=True)
-    st = {"read": 0, "empty": 0, "none": 0, "duels": 0, "new": 0}
+    st = {"read": 0, "empty": 0, "none": 0, "gone": 0, "duels": 0, "new": 0}
     shown = [False]
 
     def one(tag):
-        return tag, get(f"/players/{urllib.parse.quote(tag)}/battlelog", key)
+        """Battle log, or False when the API says this player doesn't exist (404): that is what bots look like."""
+        path = f"/players/{urllib.parse.quote(tag)}/battlelog"
+        try:
+            req = urllib.request.Request(API + path, headers={"Authorization": "Bearer " + key})
+            with urllib.request.urlopen(req, timeout=25, context=CTX) as f:
+                return tag, json.load(f)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return tag, False
+        except Exception:
+            pass
+        return tag, get(path, key)
 
     def take(tag, log):
         st["read"] += 1
-        if log is None:
-            st["none"] += 1
+        if not log:
+            st["gone" if log is False else "none"] += 1
+            if log is False:
+                gone[gid(tag)] = 1
             return
+        read[gid(tag)] = 1
         n = 0
         for it in log.get("items", []):
             bt, ev = it.get("battle", {}), it.get("event", {})
@@ -80,18 +99,20 @@ def main():
             side = "w" if wi == me else "l"
             push(P[1 - me].get("tag"), t)
             g = G.get(k)
-            if g:
+            if g and "wc" in g:
                 if side not in g["s"]:
                     g["s"] += side
                 continue
             st["new"] += 1
-            r = {"map": ev.get("map", ""), "t": t, "s": side}
+            r = {"map": ev.get("map", ""), "t": t, "s": side if not g or side in g["s"] else g["s"] + side,
+                 "d": bt.get("duration"), "ty": bt.get("type")}
             for c, i in (("w", wi), ("l", 1 - wi)):
                 B = P[i]["brawlers"]
                 r[c] = [b.get("name", "") for b in B]
                 r[c + "t"] = [b.get("trophies") for b in B]
                 r[c + "p"] = [b.get("power") for b in B]
                 r[c + "o"] = gid(P[i].get("tag", ""))
+                r[c + "c"] = [b.get("trophyChange") for b in B]
             G[k] = r
         st["duels"] += n
         st["empty"] += n == 0
@@ -117,6 +138,7 @@ def main():
         print(str(e))
     G = prune(G, 21)
     save_json(OUT, G)
+    save_json(WHO, who)
     print(json.dumps({"duels_scrape": st, "games": len(G), "was": old, "players": len({g[c] for g in G.values() for c in ("wo", "lo")}),
                       "both_logs_read": sum(len(g["s"]) == 2 for g in G.values()), "seconds": int(time.time() - t0)}))
 

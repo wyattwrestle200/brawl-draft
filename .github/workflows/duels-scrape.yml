@@ -34,7 +34,7 @@ jobs:
           mkdir -p /tmp/state /tmp/duels
           git fetch --depth 1 origin state && git archive FETCH_HEAD | tar -x -C /tmp/state
           for f in peer_ladder collected_trophy; do gunzip -c "/tmp/state/$f.json.gz" > "$f.json"; done
-          if git fetch --depth 1 origin duels-data 2>/dev/null; then git archive FETCH_HEAD | tar -x -C /tmp/duels && gunzip -c /tmp/duels/duels_big.json.gz > duels_big.json; fi
+          if git fetch --depth 1 origin duels-data 2>/dev/null; then git archive FETCH_HEAD | tar -x -C /tmp/duels && for f in duels_big duels_who; do [ -f "/tmp/duels/$f.json.gz" ] && gunzip -c "/tmp/duels/$f.json.gz" > "$f.json"; done; true; fi
       - name: Collect
         env:
           MINUTES: ${{ inputs.minutes }}
@@ -42,7 +42,7 @@ jobs:
         run: python3 duels_scrape.py --minutes "$MINUTES" --players "$PLAYERS" --workers 12
       - name: Save
         run: |
-          rm -rf /tmp/out && mkdir -p /tmp/out && gzip -c duels_big.json > /tmp/out/duels_big.json.gz && ls -la /tmp/out
+          rm -rf /tmp/out && mkdir -p /tmp/out && for f in duels_big duels_who; do gzip -c "$f.json" > "/tmp/out/$f.json.gz"; done && ls -la /tmp/out
           cd /tmp/out && git init -q -b duels-data && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Duels data"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" duels-data

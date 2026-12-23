@@ -144,7 +144,10 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Never test a player with the game they were found through (it is known to hold a real player).
    - Replay of his 396 ladder games: next-game chance 0.6344 log loss vs 0.6373 for the flat average. He won 37 of 48 after 2+ losses.
    - `brawl_sync.py` looks up his own opponents (`eb`/`en` in the ladder history) from Dec 23 on. Other players' tags are never saved.
-   - Open: bots favour some brawlers (Nita, Rico, Shelly, Bull, El Primo), so the ladder model may rate those too low.
+   - Bots pick some brawlers more (Rosa, Shelly, El Primo, Nita), so raw opponent win rates lie: Rosa 23% overall, 50% when a real player has her.
+     Tested taking bot games out of the ladder model (they can be spotted from trophies alone: enemy spread under 25% and the same average as
+     your team, not at 2000+; 97% caught). Ratings move up to 4 points (Brock, Shelly, Piper up), top list the same, unseen real games
+     0.6322 vs 0.6327 log loss, slightly worse under 500 trophies. Not worth it, so it's off.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

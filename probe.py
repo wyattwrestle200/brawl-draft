@@ -34,17 +34,19 @@ print("HIS GAMES: party size, losses before, looks like bots by trophies, spread
 bots = []
 for r in mine:
     print(r["t"][4:13], "party", r["party"], "run", r["run"], r["bot"], r["et"], r["mt"], [st(f"/players/{q(x)}")[0] for x in r["foes"]])
-seeds = list(json.load(open("peer_pool.json"))); random.Random(3).shuffle(seeds)
-with ThreadPoolExecutor(12) as ex: L = list(ex.map(lambda t: (t, games(t, get(f"/players/{q(t)}/battlelog", key))), seeds[:9000]))
+
+print("HIS, by battle log:")
+for r in mine: print(r["t"][4:13], r["run"], r["bot"], r["et"], [st(f"/players/{q(x)}/battlelog")[0] for x in r["foes"]])
+seeds = list(json.load(open("peer_pool.json"))); random.Random(5).shuffle(seeds)
+with ThreadPoolExecutor(12) as ex: L = list(ex.map(lambda t: (t, games(t, get(f"/players/{q(t)}/battlelog", key))), seeds[:1500]))
 A = [r for _, R in L for r in R]
-print("logs", len(L), "games", len(A))
-s = [f for r in A if r["bot"] for f in r["foes"][:1]][:150]
-with ThreadPoolExecutor(12) as ex: z = list(ex.map(lambda t: (st(f"/players/{q(t)}")[0], st(f"/players/{q(t)}/battlelog")[0]), s))
-print("(player page, battle log) status for likely bots", C.Counter(z))
-for lab, f in (("solo", lambda r: r["party"] == 1 and r["once"]), ("duo", lambda r: r["party"] == 2), ("trio", lambda r: r["party"] == 3)):
-    for lo, hi in ((250, 1000), (1000, 2000)):
-        out = []
-        for k in range(5):
-            x = [r for r in A if f(r) and lo <= r["me"] < hi and min(r["run"], 4) == k]
-            out.append(f"{len(x)}: {sum(r['bot'] for r in x) / max(1, len(x)):.3f}")
-        print(lab, lo, out)
+import statistics as S
+fo = [r["foes"][0] for r in A if r["bot"]][:260] + [r["foes"][0] for r in A if not r["bot"]][:260]
+with ThreadPoolExecutor(12) as ex: Z = list(ex.map(lambda t: (st(f"/players/{q(t)}/battlelog")[0], *st(f"/players/{q(t)}")), fo))
+for lab, code in (("no battle log", 404), ("has a log", 200)):
+    P = [p for c, s_, p in Z if c == code and p]
+    print(lab, len([1 for z in Z if z[0] == code]), "profiles", len(P))
+    if P:
+        for k in ("trophies", "highestTrophies", "expLevel", "3vs3Victories", "soloVictories"):
+            v = sorted(p.get(k) or 0 for p in P); print("  ", k, [v[int(len(v) * f)] for f in (.05, .25, .5, .75, .95)])
+        print("   in a club", round(sum(bool((p.get("club") or {}).get("tag")) for p in P) / len(P), 2), "brawlers", S.median(len(p.get("brawlers") or []) for p in P))

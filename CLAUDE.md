@@ -118,7 +118,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Replay of his own Duels: said 65%, won 68% over 41, but it did not rank his trios. Recheck once he has 100+.
    - Power level cost (0.1 log-odds a level) is a guess: battle logs aren't stored with power levels.
 
-29. **The big Duels scrape** (Dec 23: `duels_scrape.py`, workflow "Duels scrape", started by hand, data on the `duels-data` branch:
+29. **The big Duels scrape** (Dec 23: `duels_scrape.py`, workflow "Duels scrape", started once a day by `update.yml` about 3 h after the map changes, or by hand; data on the `duels-data` branch:
    144,993 Duels, 88,457 players, 40k logs in 25 min at 12 workers with one failed call). `big_model` in `duels_model.py` uses it while it has
    15,000+ real games under 21 days old, else falls back to lesson 28's way. It replaces parts of lesson 28:
    - **Bots.** A third of opponents' accounts return 404. Real players beat them 88.9%, each other 50.0%. Share by trio trophies: 44% under

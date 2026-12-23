@@ -1,4 +1,4 @@
-# A big pull of Duels games, started by hand. Keeps its data on its own "duels-data" branch (one commit, replaced each time),
+# A big pull of Duels games. update.yml starts one a day (12 minutes); it can also be started by hand. Keeps its data on its own "duels-data" branch (one commit, replaced each time),
 # so it never collides with the half-hourly update.
 name: Duels scrape
 

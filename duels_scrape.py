@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""duels_scrape.py - a big one-off pull of Duels games (run by .github/workflows/duels-scrape.yml, started by hand).
+"""duels_scrape.py - a big pull of Duels games (.github/workflows/duels-scrape.yml: once a day, or by hand).
 
 Snowball: read a Duels player's battle log, then read the logs of everyone they just met in Duels. Someone met in Duels
 a minute ago has a log full of Duels, so nearly every call pays off. Unlike the regular collectors this keeps both
@@ -136,7 +136,13 @@ def main():
                 f.cancel()
     except Fatal as e:
         print(str(e))
-    G = prune(G, 21)
+    G = prune(G, 21, 60000)
+    if len(G) > 500000:      # GitHub refuses files over 100 MB; 145,000 games are 10 MB packed
+        G = dict(sorted(G.items(), key=lambda kv: kv[1]["t"])[-500000:])
+    alive = {g[c] for g in G.values() for c in ("wo", "lo")}
+    for d in (read, gone):
+        for k in [k for k in d if k not in alive]:
+            del d[k]
     save_json(OUT, G)
     save_json(WHO, who)
     print(json.dumps({"duels_scrape": st, "games": len(G), "was": old, "players": len({g[c] for g in G.values() for c in ("wo", "lo")}),

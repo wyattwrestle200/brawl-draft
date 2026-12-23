@@ -413,12 +413,12 @@ i.spark{display:none}
 .vmic svg{width:22px;height:22px}
 .vmic[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
 .vtxt{min-width:0;font-size:13px;line-height:1.35}.vtxt b{font-size:12px}#vlog{color:var(--mut)}#vlog.ok{color:var(--ink)}
-body.hasv{padding-bottom:100px}body[data-view=iq] .vbar,body[data-view=push] .vbar,body[data-view=rk] .vbar,body[data-view=brw] .vbar{display:none}
+body.hasv{padding-bottom:100px}body[data-view=iq] .vbar,body[data-view=push] .vbar,body[data-view=rk] .vbar,body[data-view=brw] .vbar,body[data-view=dz] .vbar{display:none}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(520px,92vw);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 
 /* views */
-.view-setup,.view-draft,.view-mock,.view-iq,.view-push,.view-brw,.view-rk,.home{display:none}
-body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=draft] .view-draft,body[data-view=mocksetup] .view-mock,body[data-view=iq] .view-iq,body[data-view=push] .view-push,body[data-view=brw] .view-brw,body[data-view=rk] .view-rk{display:block}
+.view-setup,.view-draft,.view-mock,.view-iq,.view-push,.view-brw,.view-rk,.view-dz,.home{display:none}
+body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=draft] .view-draft,body[data-view=mocksetup] .view-mock,body[data-view=iq] .view-iq,body[data-view=push] .view-push,body[data-view=brw] .view-brw,body[data-view=rk] .view-rk,body[data-view=dz] .view-dz{display:block}
 .view-setup+.view-setup{padding-top:0}
 
 /* motion: answers an action only */
@@ -460,6 +460,17 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 .losss{margin:14px 0 6px;max-width:65ch}
 .pwbar{border:1px solid var(--line);border-left:4px solid var(--yel);border-radius:var(--R);background:var(--paper);padding:12px 14px;margin-bottom:12px;display:grid;gap:4px;font-size:14px}.pwbar[hidden]{display:none}
 .pwbar b{font-size:16px}.pwbar span{display:grid;grid-template-columns:54px minmax(0,1fr);gap:4px}.pwbar i{font-style:normal;font-weight:650;margin:0}.pwbar small{color:var(--mut);font-size:12.5px}
+.dzset{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin:10px 0 14px}.dzset .lb{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:5px}
+.dzch{display:flex;flex-wrap:wrap;gap:6px}.dzch button{font:500 13px/1.2 Inter,sans-serif;min-height:40px;padding:6px 12px;border-radius:var(--r);border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer}
+.dzch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dzrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;}.dzrow button{flex:none}.dzmo summary{font-size:13px;color:var(--mut);cursor:pointer;min-height:28px}
+.dzrg{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:14px}.dzrg input{width:84px;min-height:40px;font-size:16px;padding:0 10px;border:1px solid var(--line2);border-radius:var(--r);background:var(--paper);color:var(--ink)}
+.dzset select{min-height:40px;font-size:16px;max-width:100%}
+.dzt{list-style:none;margin:0;padding:0;display:grid;gap:12px}.dzt>li{background:var(--paper);border:1px solid var(--line);border-radius:var(--R);padding:14px 16px}
+.dzt>li:first-child{border:2px solid var(--ink)}
+.dzhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.dzhd strong{font:700 19px/1.2 var(--disp)}.dzhd b{font:700 26px/1 var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dzbr{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}.dzbr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.dzbr small{grid-column:1/-1;color:var(--mut);font-size:13px}.dzbr em{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}
+.dzsw{margin:10px 0 0;font-size:13px;color:var(--mut)}
 .rgl{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}.rgl li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}.rgl small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}
 #lanes{margin-top:18px}.how{padding-left:18px;display:grid;gap:8px;font-size:15px}[hidden]{display:none!important}
 .vbar:not(.open){left:auto;width:auto;padding:6px;border-radius:16px}.vbar:not(.open) .vtxt{display:none}
@@ -478,7 +489,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <p>Picks, bans and counters from <span id="hrn">77,844</span> top-player Ranked games and <span id="trn">325,929</span> ladder games, tuned against real results. Updates itself every 30 minutes. <span id="dage"></span></p></div>
 <div class="troph" id="troph" aria-label="Trophy progress"><div class="tstage" id="tstage"></div><div class="tcount"><b id="tnum">0</b><span id="tnext"></span><div class="tbar"><i id="tfill" style="width:0"></i></div></div></div>
 </div></header>
-<nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="mock">Mock draft</button><button data-t="iq">Brawl IQ</button><button data-t="rk">Ranked</button><button data-t="push">Push</button><button data-t="brw">Brawlers</button></div></nav>
+<nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="dz">Duels</button><button data-t="mock">Mock draft</button><button data-t="iq">Brawl IQ</button><button data-t="rk">Ranked</button><button data-t="push">Push</button><button data-t="brw">Brawlers</button></div></nav>
 
 <section class="band view-setup" id="vQuick"><div class="in"><div class="pwbar" id="pwbar" hidden></div><div class="qcard">
 <h2>Match found? Tap the map</h2>
@@ -520,6 +531,10 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <section class="band view-rk" id="vRk"><div class="in">
 <h2>Ranked progress</h2>
 <div id="rkbox"><p class="note">Loading your Ranked record…</p></div>
+</div></section>
+<section class="band view-dz" id="vDz"><div class="in">
+<h2>Duels</h2>
+<div id="dzbox"></div>
 </div></section>
 <section class="band view-push" id="vPush"><div class="in">
 <h2>Push trophies</h2>
@@ -1238,6 +1253,58 @@ const pc=x=>(x*100).toFixed(0)+"%",gap=(sw-sp)/n;
 box.innerHTML=`<div class="prest"><div class="prh"><h3>How these numbers have done for you</h3><span class="note">Your last ${n} ladder games in supported modes, compared with what the Push tab expected (before adding your own edge and record).</span></div>
 <div class="grrow"><div><b>${pc(sp/n)}</b><span>expected</span></div><div><b>${pc(sw/n)}</b><span>you won</span></div><div><b class="${Math.abs(gap)<.05?"":gap>0?"pos":"neg"}">${gap>=0?"+":""}${(gap*100).toFixed(1)}</b><span>points vs expected</span></div></div>
 <p class="note" style="margin:8px 0 0">${["Expected under 50%","50–55%","Over 55%"].map((l,i)=>bins[i][0]?`${l}: you won ${pc(bins[i][2]/bins[i][0])} of ${bins[i][0]}`:"").filter(Boolean).join(". ")}. ${n<60?"Small sample so far, so expect noise.":Math.abs(gap)<.05?"Within normal range.":gap>0?"You're beating the average player, and the win rates on this tab now include that edge.":"You're below the numbers. If it lasts, I'll recheck the estimates."}</p></div>`}
+/* ---------- Duels tab ----------
+   duels_model.py (daily) gives each brawler's Duels strength, small map fits, brawler-against-brawler numbers and what people
+   bring by map and trophies. All were tested on players the model had never seen; play order wasn't worth anything, so it isn't scored.
+   A trio's chance = your level + the three brawlers + how they match up with what people bring there - a cost when the top
+   brawler sits far above the trio's average (it pulls in stronger opponents). */
+const DZR=[[0,9999,"Any"],[0,499,"Under 500"],[500,700,"500–700"],[700,1000,"700–1000"],[1000,1400,"1000–1400"],[1400,9999,"1400+"]];
+const dzH=(x,z)=>x===z?0:x<z?(DZ.h[x+"|"+z]||0):-(DZ.h[z+"|"+x]||0),dzB=(x,mp)=>(DZ.b[x]||0)+(DZ.m[x+"|"+mp]||0);
+const dzTop=t=>{const a=(t[0]+t[1]+t[2])/3;return.5*DZ.top*Math.min(3,(Math.max(...t)-a)/300)},dzBand=a=>{for(let i=0;i<DZ.bands.length-1;i++)if(a<DZ.bands[i+1])return i;return DZ.bands.length-2};
+/* What opponents bring: shares at this trophy level, tilted toward what shows up on this map (as far as its games allow). */
+let DZF={};function dzField(mp,bd){const k=DZ.at+mp+bd;if(DZF[k])return DZF[k];const F=DZ.face[bd]||{n:0,b:{}},M=DZ.maps[mp]||{n:0,b:{}},A={};let n=0;for(const i in DZ.face){n+=DZ.face[i].n;for(const x in DZ.face[i].b)A[x]=(A[x]||0)+DZ.face[i].b[x]}
+const q={};let t=0;for(const x in A){const a=A[x]/n,f=((F.b[x]||0)+300*a)/(F.n+300),m=((M.b[x]||0)+500*a)/(M.n+500);q[x]=f*m/a;t+=q[x]}for(const x in q)q[x]/=t;
+let opp=0;for(const x in q)opp+=3*q[x]*DZ.opp*dzB(x,mp);return DZF[k]={q,opp}}
+/* Your level and your own record per brawler, from your synced Duels: how you did against what those boards predicted.
+   The trophy-gap cost counts half for you: 25-13 with a big gap, 7-4 without (Dec 22). A match result is credited mostly to the
+   first two brawlers: he went 6-0 with Pearl third and never reached her. */
+const DZW=[1,.7,.25];
+let DZM=null;function dzMe(){const G=(RK&&RK.du&&RK.du.g)||[],k=DZ.at+G.length+(G.length?G[G.length-1][0]:"");if(DZM&&DZM.k===k)return DZM;
+const Q=G.filter(g=>g[2].length===3&&g[3].length===3).map(g=>{let z=g[5].length===3?dzTop(g[5]):0;g[2].forEach(x=>{z+=DZ.own*dzB(x,g[1]);g[3].forEach(y=>z+=dzH(x,y))});g[3].forEach(y=>z-=DZ.opp*dzB(y,g[1]));return{z,g}});
+let u=0;for(let i=0;i<30;i++){let a=-u/.36,h=1/.36;Q.forEach(o=>{const p=sg(u+o.z);a+=o.g[4]-p;h+=p*(1-p)});u+=a/h}
+const R={},T={};Q.forEach(o=>{const d=o.g[4]-sg(u+o.z);o.g[2].forEach((x,i)=>{const r=R[x]||(R[x]=[0,0,0,0]);if(i<2){r[0]++;r[1]+=o.g[4]}r[2]+=DZW[i]*d;r[3]+=DZW[i]})});G.forEach(g=>{const t=T[[...g[2]].sort().join("|")]||(T[[...g[2]].sort().join("|")]=[0,0]);t[0]++;t[1]+=g[4]});
+return DZM={k,u,R,T,n:G.length,w:G.reduce((a,g)=>a+g[4],0)}}
+function dzVal(n,mp,bd){const F=dzField(mp,bd),r=dzMe().R[n];let v=DZ.own*dzB(n,mp);for(const z in F.q)v+=3*F.q[z]*dzH(n,z);if(r)v+=2*r[2]/(r[3]+25);return v-.1*(11-Math.min(11,ent(n).l||9))}
+function dzTrios(mp,lo,hi,lock){const pool=names().filter(n=>{const e=ent(n);return e.o&&e.l>=9&&(lock.includes(n)||(e.tr||0)>=lo&&(e.tr||0)<=hi)}),N=pool.length,me=dzMe();if(N<3)return{pool,list:[]};
+const tr=pool.map(n=>nowOf(n).t),V=DZ.bands.slice(1).map((_,b)=>pool.map(n=>dzVal(n,mp,b))),O=DZ.bands.slice(1).map((_,b)=>dzField(mp,b).opp),L=pool.map(n=>lock.includes(n)),nl=lock.length,all=[];
+for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)for(let k=j+1;k<N;k++){if(nl&&L[i]+L[j]+L[k]<nl)continue;const t=[tr[i],tr[j],tr[k]],b=dzBand((t[0]+t[1]+t[2])/3),z=me.u+V[b][i]+V[b][j]+V[b][k]-O[b]+dzTop(t);all.push([z,i,j,k,b])}
+all.sort((a,b)=>b[0]-a[0]);const out=[],free=Math.max(0,1-nl);for(const a of all){const T=[a[1],a[2],a[3]];if(out.some(o=>o.T.filter(i=>!L[i]&&T.includes(i)).length>free))continue;out.push({T,z:a[0],b:a[4]});if(out.length===3)break}
+out.forEach(o=>{const v=V[o.b];o.n=o.T.slice().sort((a,b)=>v[b]-v[a]).map(i=>pool[i]);o.p=sg(o.z);o.top=dzTop(o.T.map(i=>tr[i]));const wk=o.T.filter(i=>!L[i]).sort((a,b)=>v[a]-v[b])[0];
+if(wk!=null){const rest=o.T.filter(i=>i!==wk);const s=all.find(a=>{const T=[a[1],a[2],a[3]];return rest.every(i=>T.includes(i))&&!T.includes(wk)});if(s)o.sw={out:pool[wk],in:pool[[s[1],s[2],s[3]].find(i=>!rest.includes(i))],p:sg(s[0])}}});
+return{pool,list:out}}
+function renderDz(){if(S.view!=="dz")return;const box=$("dzbox");if(!box)return;if(!DZ){box.innerHTML='<p class="note">Duels numbers are loading. They come with the next update.</p>';return}
+const now=Date.now(),live=((S.ev&&S.ev.list)||[]).filter(e=>/^duels$/i.test(e.mode)&&apiTime(e.end)>now)[0],maps=[...new Set([live&&live.map,...Object.keys(DZ.maps).sort((a,b)=>DZ.maps[b].n-DZ.maps[a].n)].filter(Boolean))];
+if(!maps.length)return;const mp=maps.includes(S.dzm)&&S.dzmL===(live?live.map:"")?S.dzm:maps[0],[lo,hi]=S.dzr||[500,700],lock=(S.dzk||[]).filter(n=>ent(n).o).slice(0,2),me=dzMe(),X=dzTrios(mp,lo,hi,lock),inR=((RK&&RK.du&&RK.du.g)||[]).filter(g=>g[5].length===3&&g[5].every(t=>t>=lo&&t<=hi)).length,mn=(DZ.maps[mp]||{n:0}).n;
+const tag=(n,b)=>{const s=dzB(n,mp),F=dzField(mp,b).q,r=me.R[n],g=Object.keys(F).filter(z=>dzH(n,z)>=.04&&F[z]>=.012).sort((a,c)=>F[c]*dzH(n,c)-F[a]*dzH(n,a)).slice(0,2),a=[];
+a.push(s>=.15?"Strong in Duels":s<=-.15?"Below average in Duels":"About average in Duels");if(g.length)a.push(`good into ${g.map(esc).join(" and ")}`);if(r&&r[0]>=3)a.push(`you're ${r[1]}\u2013${r[0]-r[1]} playing it 1st or 2nd`);if(ent(n).l<11)a.push(`only Power ${ent(n).l}`);return a.join(", ")};
+const bAv=dzBand(X.list.length?X.list[0].n.reduce((a,n)=>a+nowOf(n).t,0)/3:(lo+Math.min(hi,2000))/2),F=dzField(mp,bAv),top=Object.keys(F.q).sort((a,b)=>F.q[b]-F.q[a]).slice(0,8);
+const TR3=Object.entries(me.T).sort((a,b)=>b[1][0]-a[1][0]).filter(x=>x[1][0]>=2).slice(0,6);
+box.innerHTML=`<p class="dzl" style="margin:0"><b>${esc(mp)}</b> ${live&&live.map===mp?`<span class="pos" style="margin:0;display:inline;width:auto">live now</span>, ${left(apiTime(live.end)-now)}`:live?"":"No Duels map is live right now."}</p>
+<div class="dzset">${maps.length>1?`<div><div class="lb">Map</div><div class="dzch dzrow" id="dzmaps">${maps.map(m=>`<button data-m="${esc(m)}" aria-pressed="${m===mp}">${esc(m)}</button>`).join("")}</div></div>`:""}
+<div><div class="lb">Trophy range of the brawlers you're bringing</div><div class="dzch dzrow" id="dzrs">${DZR.map(([a,b,t])=>`<button data-a="${a}" data-b="${b}" aria-pressed="${a===lo&&b===hi}">${t}</button>`).join("")}</div></div>
+<details class="dzmo" id="dzmo"${S.dzo||lock.length?" open":""}><summary>Set your own range, or keep a brawler</summary><div class="dzrg"><label for="dzlo">From</label><input id="dzlo" type="number" inputmode="numeric" min="0" max="9999" value="${lo}"><label for="dzhi">to</label><input id="dzhi" type="number" inputmode="numeric" min="0" max="9999" value="${hi>=9999?"":hi}" placeholder="any"></div>
+<div style="margin-top:10px"><label class="lb" for="dzlk" style="display:block">Always include (optional)</label><div class="dzch" id="dzlks">${lock.map(n=>`<button data-x="${esc(n)}" aria-pressed="true" aria-label="Stop including ${esc(n)}">${esc(n)} \u00d7</button>`).join("")}${lock.length<2?`<select id="dzlk"><option value="">Pick a brawler</option>${names().filter(n=>ent(n).o&&ent(n).l>=9&&!lock.includes(n)).sort((a,b)=>a.localeCompare(b)).map(n=>`<option>${esc(n)}</option>`).join("")}</select>`:""}</div></div></details></div>
+<h3 class="ph3">Best trios for this map</h3>
+${X.list.length?`<ol class="dzt">${X.list.map(o=>{const rc=me.T[[...o.n].sort().join("|")];return`<li><div class="dzhd"><strong>${o.n.map(esc).join(", ")}</strong><b>${(o.p*100).toFixed(0)}%</b></div><ul class="dzbr">${o.n.map(n=>`<li><b>${esc(n)}</b><em>${nowOf(n).t.toLocaleString()} trophies</em><small>${tag(n,o.b)}</small></li>`).join("")}</ul>${rc?`<p class="dzsw">You're ${rc[1]}\u2013${rc[0]-rc[1]} with this exact trio.</p>`:""}${o.top<-.12?`<p class="dzsw">Costs about ${Math.round(-o.top*24)} points because one brawler is far above the others.</p>`:""}${o.sw?`<p class="dzsw">Swap: <b>${esc(o.sw.in)}</b> for ${esc(o.sw.out)} (${(o.sw.p*100).toFixed(0)}%)</p>`:""}</li>`}).join("")}</ol>`:`<p class="note">You have ${X.pool.length} brawler${X.pool.length===1?"":"s"} at Power 9+ in that range. Widen it to get a full trio.</p>`}
+<p class="note">Win chances for you against what people bring at that level. ${inR<20?`You've played ${inR===0?"no Duels":inR===1?"one Duel":inR+" Duels"} with a whole trio in this range, so trust the ranking more than the exact number. `:""}${X.pool.length} of your brawlers fit. Play them in whatever order you like: order made no measurable difference.</p>
+<h3 class="ph3">What you'll face here</h3><div class="prest"><div class="scroll"><table class="amt"><thead><tr><th>Brawler</th><th>How often</th><th>How tough</th></tr></thead><tbody>${top.map(n=>{const s=dzB(n,mp);return`<tr><td><b>${esc(n)}</b></td><td>1 in ${Math.max(1,Math.round(1/Math.min(1,3*F.q[n])))}</td><td>${s>=.15?'<span class="neg">Tough</span>':s<=-.15?'<span class="pos" style="margin:0;width:auto">Easier</span>':"Average"}</td></tr>`}).join("")}</tbody></table></div></div>
+${me.n?`<h3 class="ph3">Your Duels: ${me.w}\u2013${me.n-me.w}</h3><div class="prest"><div class="scroll"><table class="amt"><thead><tr><th>Trio</th><th>W\u2013L</th></tr></thead><tbody>${TR3.map(([k,v])=>`<tr><td>${k.split("|").map(esc).join(", ")}</td><td>${v[1]}\u2013${v[0]-v[1]}</td></tr>`).join("")}</tbody></table></div></div>`:""}
+<details class="more"><summary>Where these numbers come from</summary><p class="note">${DZ.n.toLocaleString()} Duels from ${DZ.players.toLocaleString()} players, ${mn.toLocaleString()} of them on ${esc(mp)}. ${mn<500?"That's thin, so this map leans on the other Duels maps. ":""}Strength is measured on opponents, because the players we follow win most of their games whatever they bring. Map differences are small and less certain than overall strength.</p><p class="note">A win pays each of your three brawlers about 4 trophies, up to 8 on a streak. A loss costs each one 1 to 4.</p><p class="note">Bringing one brawler far above the other two costs most players about 7 points of win chance per 300 trophies above the trio's average. Your own games don't show that cost, so it counts half here.</p></details>`;
+const go=()=>{save();renderDz()},Q=q=>box.querySelector(q);const set=(a,b)=>{S.dzr=[Math.max(0,a|0),b>0?b:9999];if(S.dzr[1]<S.dzr[0])S.dzr.reverse();go()};
+if(Q("#dzmaps"))Q("#dzmaps").onclick=e=>{const m=e.target.dataset.m;if(m){S.dzm=m;S.dzmL=live?live.map:"";go()}};
+Q("#dzmo").ontoggle=e=>{S.dzo=e.target.open};box.querySelectorAll(".dzrow").forEach(w=>{const b=w.querySelector("[aria-pressed=true]");if(b)w.scrollLeft=Math.max(0,b.offsetLeft-w.offsetLeft-60)});
+Q("#dzrs").onclick=e=>{const d=e.target.dataset;if(d.a!=null)set(+d.a,+d.b)};["dzlo","dzhi"].forEach(i=>Q("#"+i).onchange=()=>set(+Q("#dzlo").value||0,+Q("#dzhi").value||9999));
+Q("#dzlks").onclick=e=>{const x=e.target.dataset.x;if(x){S.dzk=lock.filter(n=>n!==x);go()}};if(Q("#dzlk"))Q("#dzlk").onchange=e=>{if(e.target.value){S.dzk=[...lock,e.target.value];go()}}}
 function renderPush(){if(S.view!=="push")return;renderPick();const ev=(S.ev&&S.ev.list)||[],now=Date.now(),own=names().filter(n=>ent(n).o&&ent(n).l>=9);
 const at=S.ev&&S.ev.at?new Date(S.ev.at):null;
 $("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${LMD&&LMD.v>=2?`Win rates come from ${LMD.n.toLocaleString()} trophy-ladder games, from top players and from ordinary players found through your lobbies. `:""}${myEdge()?`You beat those numbers, so your own edge is added in (about ${myEdge()>0?"+":""}${Math.round(25*myEdge())} points). `:""}Brawlers below Power 11 lose about 1.5 points per level.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
@@ -1547,7 +1614,7 @@ if(ph==="pick"){const nx=nextSlot(),my=ctx().my;if(nx>=0&&nx!==my)BT=setTimeout(
 const snap=()=>{S.hist=(S.hist||[]).slice(-29);S.hist.push(JSON.stringify({p:S.picks,b:S.bans,t:S.tgt,ph:S.phase}))};
 let TOPP="",TOPB="",LASTK="";
 function renderFlow(){document.body.dataset.view=S.view;document.body.classList.toggle("mock",!!S.mock);if(!S.mock&&(S.view==="setup"||S.view==="draft"))S.lvView=S.view;
-document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===(S.view==="iq"||S.view==="push"||S.view==="brw"||S.view==="rk"?S.view:S.mock?"mock":"live")));const ph=phase(),cx=ctx(),nx=nextSlot(),mine=ph==="pick"&&nx===cx.my,busy=S.picks.some(Boolean)||S.bans.length>0;
+document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===(S.view==="iq"||S.view==="push"||S.view==="brw"||S.view==="rk"||S.view==="dz"?S.view:S.mock?"mock":"live")));const ph=phase(),cx=ctx(),nx=nextSlot(),mine=ph==="pick"&&nx===cx.my,busy=S.picks.some(Boolean)||S.bans.length>0;
 S.tap=ph==="ban"?"ban":"pick";
 $("flow").className="flow "+ph+(mine?" mine":"");
 $("recwrap").hidden=!!S.mock;$("logbar").hidden=!!S.mock;$("mkdone").hidden=!S.mock;$("undo").hidden=!!S.mock;$("pickcol").hidden=ph!=="pick";$("bancol").hidden=ph!=="ban";$("done").hidden=ph!=="done";$("picker").hidden=ph==="done";
@@ -1565,7 +1632,7 @@ else msg=`<span class="msg"><b>${ORDER[nx]===S.side?"Your teammate":"The enemy"}
 $("turn").className="turn"+(mine?" mine":ph==="ban"?" ban":"");$("turn").innerHTML=msg;
 renderLanes();if(ph==="done")renderIQcard();
 const k=S.view+ph+(mine?"m":"");if(k!==LASTK){const was=LASTK;LASTK=k;if(was&&S.view==="draft"&&(mine||ph==="done")){try{$("turn").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}}}
-function all(){S.tap=phase()==="ban"?"ban":"pick";renderSetup();renderQuick();renderPush();renderBoard();renderRecs();renderBob();renderPro();renderHr();renderGames();renderGrid();renderFlow();renderMock();renderIQ();renderBrw();renderRk();renderTroph();schedBots()}
+function all(){S.tap=phase()==="ban"?"ban":"pick";renderSetup();renderQuick();renderPush();renderDz();renderBoard();renderRecs();renderBob();renderPro();renderHr();renderGames();renderGrid();renderFlow();renderMock();renderIQ();renderBrw();renderRk();renderTroph();schedBots()}
 
 $("vmic").addEventListener("click",vtoggle);
 document.addEventListener("keydown",e=>{if((e.key==="m"||e.key==="M")&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test((e.target||{}).tagName||"")){e.preventDefault();vtoggle()}});
@@ -1665,7 +1732,7 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var RK=null,LW=null,TR=null,PWT=null,TC=null,LMD=null;
+var RK=null,LW=null,TR=null,PWT=null,DZ=null,TC=null,LMD=null;
 function duRec(){const b=RK&&RK.du&&RK.du.b;if(!b)return"";const a=Object.entries(b).sort((x,y)=>y[1][0]-x[1][0]).slice(0,6);if(!a.length)return"";return` <br><b>Your Duels games:</b> ${a.map(([n,v])=>`${esc(n)} ${v[1]}–${v[0]-v[1]}`).join(", ")} <span class="s">(match results, shared by the three you brought)</span>`}
 const TEC=()=>LW&&LW.k?1/LW.k:.12;
 /* Results model: logistic fit on recent top-player Ranked games (top players plus Legendary lobbies; retrained nightly, shipped only if it passes a held-out check).
@@ -1741,6 +1808,7 @@ function applyData(D){let ch=false,news=false;if(!D||typeof D!=="object")return;
 if(D.rk&&Array.isArray(D.rk.snaps)){RK=D.rk;renderRk()}
 if(D.lw&&D.lw.b&&(!LW||LW.at!==D.lw.at)){LW=D.lw;LAC={};ch=true}
 if(D.patch&&Array.isArray(D.patch.changes))PWT=D.patch;renderPatch();
+if(D.duel&&D.duel.b){DZ=D.duel;ch=true}
 if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
 if(D.tcurve&&D.tcurve.w){TC=D.tcurve;ch=true}
 if(D.lm&&D.lm.m){LMD=D.lm;ch=true}

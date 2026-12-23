@@ -108,6 +108,16 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    It replaced "Meta movers", which compared raw win rates and mostly showed noise.
 27. The header trophy count-up kept writing the old total over fresh data. Animations must read the current value.
 
+28. **Duels tab** (`duels_model.py` with the daily training → `duels.json`; `renderDz`, `dzTrios`). Three trios for the live map and a
+   trophy range (Wyatt's idea, default 500-700), up to two brawlers locked in. Tested on 13,167 Duels, on unseen players:
+   - Learn strength from the OPPONENT side only. Learning from the sampled side made Meg a top pick (31 specialists, one with 138
+     games); opponents with her win no more than average. The switch also raised the own-trio signal from 4.6 to 6.5 standard errors.
+   - Brawler matchups are real. Map fit is small and only probable. Play order, class and trio pairs added nothing.
+   - Top brawler far above the trio's average costs ~7 points per 300 trophies in general. Wyatt is 25-13 with a big gap, so it counts half.
+   - Credit a match mostly to the first two brawlers played (Pearl was third in a 6-0 run and never came out).
+   - Replay of his own Duels: said 65%, won 68% over 41, but it did not rank his trios. Recheck once he has 100+.
+   - Power level cost (0.1 log-odds a level) is a guess: battle logs aren't stored with power levels.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

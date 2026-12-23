@@ -305,7 +305,11 @@ def main():
                     v[0] += 1
                     v[1] += won
             D["rk"]["lad"] = {"b": lb, "bm": lbm, "n": len(LAD)}
-            D["rk"]["du"] = {"b": du, "n": sum(1 for g in RK.get("ladder", []) if g.get("lineup"))}
+            D["rk"]["du"] = {"b": du, "n": sum(1 for g in RK.get("ladder", []) if g.get("lineup")),
+                             # every match, for the Duels tab: time, map, your three, theirs, won, your trophies
+                             "g": [[g.get("time", ""), g.get("map", ""), [m(x) for x in g["lineup"]], [m(x) for x in g.get("enemies") or []],
+                                    1 if g.get("result") == "victory" else 0, g.get("bt") or []]
+                                   for g in RK.get("ladder", []) if g.get("lineup")][-500:]}
             D["rk"]["lg"] = [[g.get("time", ""), g.get("mode", ""), g.get("map", ""), m(g.get("me", "")),
                               1 if g.get("result") == "victory" else 0] for g in LAD[-600:]]
             if isinstance(D.get("me"), dict) and D["me"].get("ranked"):
@@ -350,6 +354,13 @@ def main():
             if (datetime.now(timezone.utc) - datetime.fromisoformat(LWd["at"])).days <= 3:
                 D["lw"] = LWd
                 out["lw"] = LWd.get("check")
+        except (OSError, ValueError, KeyError):
+            pass
+        try:
+            with open(os.path.join(ROOT, "duels.json"), encoding="utf-8") as f:
+                DU = json.load(f)
+            if (datetime.now(timezone.utc) - datetime.fromisoformat(DU["at"])).days <= 4:
+                D["duel"] = DU
         except (OSError, ValueError, KeyError):
             pass
         # Balance changes spotted from results (patch_watch.py)

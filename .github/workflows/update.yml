@@ -105,10 +105,11 @@ jobs:
         if: steps.key.outputs.ok == 'true'
         run: |
           AGE=$(( $(date -u +%s) - $(cat last_train.json 2>/dev/null || echo 0) ))
-          if [ "${{ inputs.train }}" = "true" ] || [ "$AGE" -ge 84600 ] || [ "${{ steps.patch.outputs.train }}" = "1" ] || [ ! -f lw.json ]; then
+          if [ "${{ inputs.train }}" = "true" ] || [ "$AGE" -ge 84600 ] || [ "${{ steps.patch.outputs.train }}" = "1" ] || [ ! -f lw.json ] || [ ! -f duels.json ]; then
             date -u +%s > last_train.json   # stamped on the attempt, so a failing one isn't repeated every 30 minutes
             pip install --quiet numpy scipy scikit-learn
             timeout 1500 python3 train_lw.py --out lw.json --ladder lm.json || echo "Training failed; keeping the previous model"
+            timeout 300 python3 duels_model.py duels.json || echo "Duels training failed; keeping the previous model"
           fi
 
       - name: Collect games from players like you (Legendary lobbies and ladder)
@@ -127,7 +128,7 @@ jobs:
           if [ ! -s collected.json ] || [ ! -s brawl_meta.json ]; then echo "Nothing to save"; exit 0; fi
           mkdir -p /tmp/out
           for f in collected.json collected_trophy.json peer_ranked.json peer_ladder.json peer_pool.json; do [ -f "$f" ] && gzip -c "$f" > "/tmp/out/$f.gz"; done
-          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json patch.json boards.json last_full.json last_train.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
+          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json duels.json patch.json boards.json last_full.json last_train.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
           cd /tmp/out
           git init -q -b state && git add -A
           git -c user.name="brawl-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Data $(date -u +%FT%TZ)"

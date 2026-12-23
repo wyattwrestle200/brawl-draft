@@ -121,7 +121,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 29. **The big Duels scrape** (Dec 23: `duels_scrape.py`, workflow "Duels scrape", started once a day by `update.yml` about 3 h after the map changes, or by hand; data on the `duels-data` branch:
    144,993 Duels, 88,457 players, 40k logs in 25 min at 12 workers with one failed call). `big_model` in `duels_model.py` uses it while it has
    15,000+ real games under 21 days old, else falls back to lesson 28's way. It replaces parts of lesson 28:
-   - **Bots.** A third of opponents' accounts return 404. Real players beat them 88.9%, each other 50.0%. Share by trio trophies: 44% under
+   - **Bots.** A third of opponents' battle logs return 404 (bots, see lesson 32). Real players beat them 88.9%, each other 50.0%. Share by trio trophies: 44% under
      500, 26% at 500-700, 1% at 1800+. Rank brawlers on real-against-real games only. The same may be true of the ladder: not checked.
    - With both players' skill, power and trophies fitted, brawler slope is 0.83 +- 0.04 on unseen players (was 0.6 +- 0.09). Sprout fell to average.
    - Power 9 instead of 11 costs 0.40 log-odds (10 points) per brawler, not 0.2. The "trophy gap" cost was mostly missing power: now 0.
@@ -137,13 +137,17 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 31. Patch watch's first alarm (Dec 23: Bea, Pierce, z 5.1) had no official notes behind it and Pierce slid gradually. The page only says
    "balance change" when 3+ brawlers move together.
 32. **Bot games on ladder** (Dec 23: `ladder_scrape.py`, workflow "Ladder scrape", every 5 days, data on the `ladder-data` branch; `bot_model.py` →
-   `bots.json`; `renderBg`, `bgNext` in Push). 18,628 ladder games with every player looked up; accounts that return 404 are counted as bots.
+   `bots.json`; `renderBg`, `bgNext` in Push). 18,628 ladder games with every player looked up; a player whose BATTLE LOG returns 404 is a bot. Checked on 162 of them: level 1,
+   0 trophies, 0 wins, one brawler (typical real opponent: 68,000 trophies). Their player PAGE does load, so checking `/players/{tag}` finds nothing.
    - They come as a whole enemy team (3 of 3 missing, almost never 1). Real players beat them 93.5%, each other ~52%.
    - What decides it: losses in a row on ANY brawler (2 in a row: 47-58% up to 2000 trophies; right after a win: 8-21%) and trophies (56% under
      250, ~2% from 2000). Same on a second pull of 7,000 new games. Time of day: nothing. First game after 12 h+: 31% vs 13%.
    - Never test a player with the game they were found through (it is known to hold a real player).
    - Replay of his 396 ladder games: next-game chance 0.6344 log loss vs 0.6373 for the flat average. He won 37 of 48 after 2+ losses.
-   - `brawl_sync.py` looks up his own opponents (`eb`/`en` in the ladder history) from Dec 23 on. Other players' tags are never saved.
+   - `brawl_sync.py` looks up his own opponents (`xb`/`xn` in the ladder history) from Dec 23 on. Other players' tags are never saved.
+   - Parties of three get fewer: 12-14% after a win and ~38% after two losses, solo 19-23% and 54-72% (70,000 games, bots spotted by trophies).
+   - His first 22 checked games had 0 bots with about 4 expected (~1 in 100 by luck). Rechecked the right way, still 0. `bgMe` scales his chance
+     by his own count (10 games of "normal" added). If it stays far off at 60+ games, find out why.
    - Bots pick some brawlers more (Rosa, Shelly, El Primo, Nita), so raw opponent win rates lie: Rosa 23% overall, 50% when a real player has her.
      Tested taking bot games out of the ladder model (they can be spotted from trophies alone: enemy spread under 25% and the same average as
      your team, not at 2000+; 97% caught). Ratings move up to 4 points (Brock, Shelly, Piper up), top list the same, unseen real games

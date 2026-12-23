@@ -129,12 +129,13 @@ def track_ranked(ranked, battles):
     lseen = {g["time"] for g in lad}
     for b in battles:
         if (b.get("type") or "").lower() == "ranked" and b["time"] not in lseen and b.get("result") in ("victory", "defeat"):
-            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change", "bt", "lineup", "enemies", "eb", "en")
+            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change", "bt", "lineup", "enemies", "xb", "xn")
                         if b.get(k) is not None and (k != "enemies" or b.get("lineup"))})
-    now_eb = {b["time"]: b for b in battles if b.get("eb") is not None}
+    now_xb = {b["time"]: b for b in battles if b.get("xb") is not None}
     for g in lad:                                   # games saved before the bot check existed
-        if g.get("eb") is None and g["time"] in now_eb:
-            g["eb"], g["en"] = now_eb[g["time"]]["eb"], now_eb[g["time"]]["en"]
+        g.pop("eb", None), g.pop("en", None)        # the first version asked for the wrong page (see count_bots)
+        if g.get("xb") is None and g["time"] in now_xb:
+            g["xb"], g["xn"] = now_xb[g["time"]]["xb"], now_xb[g["time"]]["xn"]
     lad.sort(key=lambda g: g["time"])
     H["ladder"] = lad[-5000:]
     H["games"].sort(key=lambda g: g["time"])
@@ -147,17 +148,17 @@ CTX = ssl.create_default_context()
 
 
 def count_bots(battles, key):
-    """How many of the enemies in each ladder game don't exist as accounts: that's what bots look like (Dec 23: they come as a
-    whole enemy team). Adds eb = missing, en = enemies looked up. Games checked on an earlier run are skipped."""
+    """How many of the enemies in each ladder game have no battle log: that's what bots look like (Dec 23: they come as a whole
+    enemy team). Their player page does exist, so it has to be the battle log. Adds xb = bots, xn = enemies looked up. Games checked on an earlier run are skipped."""
     try:
         with open(RANKED_LOG, encoding="utf-8") as f:
-            had = {g["time"] for g in json.load(f).get("ladder", []) if g.get("eb") is not None}
+            had = {g["time"] for g in json.load(f).get("ladder", []) if g.get("xb") is not None}
     except (OSError, ValueError):
         had = set()
     todo = [b for b in battles if (b.get("type") or "").lower() == "ranked" and b["time"] not in had and b.get("_e")]
 
     def missing(tag):
-        req = urllib.request.Request(API + "/players/" + urllib.parse.quote(tag), headers={"Authorization": "Bearer " + key})
+        req = urllib.request.Request(API + "/players/" + urllib.parse.quote(tag) + "/battlelog", headers={"Authorization": "Bearer " + key})
         for _ in range(3):
             try:
                 with urllib.request.urlopen(req, timeout=12, context=CTX) as f:
@@ -177,9 +178,9 @@ def count_bots(battles, key):
     for b in todo:
         v = [G[t] for t in b["_e"]]
         if None not in v:
-            b["eb"], b["en"] = sum(v), len(v)
+            b["xb"], b["xn"] = sum(v), len(v)
     if todo:
-        print(f"Bot check: {sum(1 for b in todo if b.get('eb') and b['eb'] == b['en'])} of {len(todo)} new ladder games were against bots")
+        print(f"Bot check: {sum(1 for b in todo if b.get('xb') and b['xb'] == b['xn'])} of {len(todo)} new ladder games were against bots")
 
 
 def main():

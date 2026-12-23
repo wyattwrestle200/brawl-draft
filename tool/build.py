@@ -313,7 +313,7 @@ def main():
             D["rk"]["lg"] = [[g.get("time", ""), g.get("mode", ""), g.get("map", ""), m(g.get("me", "")),
                               1 if g.get("result") == "victory" else 0, g.get("bt"),
                               # against bots? 1 / 0, or None when that game wasn't checked (before Dec 23)
-                              None if g.get("eb") is None else int(g["eb"] == g["en"])] for g in LAD[-600:]]
+                              None if g.get("xb") is None else int(g["xb"] == g["xn"])] for g in LAD[-600:]]
             if isinstance(D.get("me"), dict) and D["me"].get("ranked"):
                 D["rk"]["acct"] = D["me"]["ranked"]
         except (OSError, ValueError):

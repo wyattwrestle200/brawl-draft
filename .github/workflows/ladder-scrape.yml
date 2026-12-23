@@ -1,0 +1,48 @@
+# Looks up who is in ladder games, to find where bots play (ladder_scrape.py). Keeps its data on its own "ladder-data" branch (one commit, replaced each time),
+# so it never collides with the half-hourly update.
+name: Ladder scrape
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to collect"
+        default: "25"
+      players:
+        description: "Most battle logs to read"
+        default: "20000"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ladder-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      BS_API_KEY: ${{ secrets.BS_KEY }}
+      BS_API_BASE: https://bsproxy.royaleapi.dev/v1
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore saved games
+        run: |
+          mkdir -p /tmp/state /tmp/ladder
+          git fetch --depth 1 origin state && git archive FETCH_HEAD | tar -x -C /tmp/state
+          for f in peer_ladder peer_pool; do gunzip -c "/tmp/state/$f.json.gz" > "$f.json"; done
+          if git fetch --depth 1 origin ladder-data 2>/dev/null; then git archive FETCH_HEAD | tar -x -C /tmp/ladder && for f in ladder_big; do [ -f "/tmp/ladder/$f.json.gz" ] && gunzip -c "/tmp/ladder/$f.json.gz" > "$f.json"; done; true; fi
+      - name: Collect
+        env:
+          MINUTES: ${{ inputs.minutes }}
+          PLAYERS: ${{ inputs.players }}
+        run: python3 ladder_scrape.py --minutes "$MINUTES" --players "$PLAYERS" --workers 12
+      - name: Save
+        run: |
+          rm -rf /tmp/out && mkdir -p /tmp/out && for f in ladder_big; do gzip -c "$f.json" > "/tmp/out/$f.json.gz"; done && ls -la /tmp/out
+          cd /tmp/out && git init -q -b ladder-data && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Ladder data"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ladder-data

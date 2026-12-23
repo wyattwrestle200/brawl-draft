@@ -16,3 +16,5 @@ boards.json
 last_*.json
 *.tmp
 collect.log
+ladder_big.json
+duels_*.json

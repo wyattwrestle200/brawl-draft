@@ -128,6 +128,15 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Play order again nothing (slots worth 0.88, 0.94, 0.80 +- 0.04). Map terms nothing measurable (90% of games are one map).
    - Duels pays about +4.7 per brawler for a win and -1.6 for a loss at 500-1000, median 83 seconds a match.
 
+30. **Voice** (Dec 23; he prefers the mic over screen sharing). `vhear`/`vcommit` fill names in while he talks and replay the sentence when the
+   phone revises it; taps in between are kept. iPhone (his: 14 Plus): WebKit bug 321436 leaves the mic deaf after the first listen, so
+   `webDictation` speaks first, listens one sentence at a time and never calls stop/abort. That workaround comes from reports on the bug, not
+   from a test on his phone. Names: `VAL` by hand, `VSN` from a pronunciation dictionary, `S.vl` learned from his taps, `VCOM` everyday
+   words never matched. 223 simulated mishearings: 65% right (was 47%), 19% more in one tap, 6% wrong (was 9%).
+   Fallback: the keyboard button, which uses the phone's own dictation.
+31. Patch watch's first alarm (Dec 23: Bea, Pierce, z 5.1) had no official notes behind it and Pierce slid gradually. The page only says
+   "balance change" when 3+ brawlers move together.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

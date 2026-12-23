@@ -36,6 +36,11 @@ def band(x):
     return sum(x >= e for e in EDGE)
 
 
+def mins(a, b):
+    f = lambda x: datetime.strptime(x[:15], "%Y%m%dT%H%M%S")
+    return round((f(b) - f(a)).total_seconds() / 60)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--players", type=int, default=20000)
@@ -121,8 +126,8 @@ def main():
             pack = lambda s: [[gid(q["tag"]), q["brawler"].get("name", ""), q["brawler"].get("trophies"), q["brawler"].get("power")] for q in s]
             rec = {"e": e, "map": ev.get("map", ""), "t": t, "b": band(tr), "me": h, "r": res, "tc": bt.get("trophyChange"),
                    "d": bt.get("duration"),
-                   # up to five ladder games before this one, newest last: result, same brawler or not
-                   "pre": [[r[6], int(r[5]["brawler"].get("name") == me["brawler"].get("name"))] for r in rows[max(0, i - 5):i]],
+                   # up to five ladder games before this one, newest last: result, same brawler or not, minutes earlier
+                   "pre": [[r[6], int(r[5]["brawler"].get("name") == me["brawler"].get("name")), mins(r[0], t)] for r in rows[max(0, i - 5):i]],
                    "T": [pack(mine)] + [pack(s) for s in T if s is not mine]}
             c = cand[(e, rec["b"])]
             row = (k, rec, [q["tag"] for s in T for q in s if q["tag"] != tag])

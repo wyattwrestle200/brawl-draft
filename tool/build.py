@@ -373,6 +373,14 @@ def main():
                 D["bots"] = BT
         except (OSError, ValueError, KeyError):
             pass
+        # Which maps have weaker or stronger players on them (map_fx.py)
+        try:
+            with open(os.path.join(ROOT, "maps.json"), encoding="utf-8") as f:
+                MF = json.load(f)
+            if MF.get("ok") and MF.get("v") == 1 and (datetime.now(timezone.utc) - datetime.fromisoformat(MF["at"])).days <= 3:
+                D["maps"] = MF
+        except (OSError, ValueError, KeyError):
+            pass
         # Balance changes spotted from results (patch_watch.py)
         try:
             with open(os.path.join(ROOT, "patch.json"), encoding="utf-8") as f:

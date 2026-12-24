@@ -6,7 +6,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 ## How it runs
 - `.github/workflows/update.yml` runs every 30 min and queues its own next run (GitHub's cron is unreliable).
   Steps: `brawl_sync.py` (his account, rank, rotation) → `brawl_collect.py` (top players' battle logs) →
-  `patch_watch.py` (balance changes) → `train_lw.py` once a day, or right after a balance change → `peer_collect.py` (ordinary players) → `tool/build.py --data data.json` → Pages deploy.
+  `patch_watch.py` (balance changes) → `train_lw.py` once a day, or right after a balance change → `peer_collect.py` (ordinary players) → `map_fx.py` (weaker lobbies by map) → `tool/build.py --data data.json` → Pages deploy.
   Full collection (every ~6 h) and training go by time since the last one (`last_full.json`, `last_train.json`), not by
   the clock: start times drift ~16 s a run and a clock window got skipped on Dec 21.
 - `.github/workflows/deploy-page.yml` republishes `tool/index.html` + `tool/pwa/*` within a minute of a push.
@@ -152,6 +152,20 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
      Tested taking bot games out of the ladder model (they can be spotted from trophies alone: enemy spread under 25% and the same average as
      your team, not at 2000+; 97% caught). Ratings move up to 4 points (Brock, Shelly, Piper up), top list the same, unseen real games
      0.6322 vs 0.6327 log loss, slightly worse under 500 trophies. Not worth it, so it's off.
+33. **Who queues where** (Dec 24: `map_fx.py` every update → `maps.json`; `mfx`, `renderMfx` in Push). At the same brawler trophies, some maps have weaker
+   players. The same player wins ~8 points more than average on Kaboom Canyon and ~4 less on Jedna, both Heist.
+   - Evidence: fitted on half the players, size 1.05 and 0.93 (+-0.1) on the other half; same maps agree on different days; full size at 1200+ lobbies;
+     top players get about half of it; and it matches who plays each map (r = 0.70) in separate data: 22,532 lobbies with all accounts looked up
+     (`lobby_scrape.py`, by hand, `lobby-data` branch).
+   - His own 438 ladder games can't confirm or deny it: log loss 0.6392 with, 0.6386 without. Look again at 1,500+.
+   - Skill = mostly best Ranked rating and level, not trophies. He is better than 77% of the people met. Skill counts most in Heist, Bomb Heist, Hot Zone
+     (1.2-1.3x), least in Air Hockey, Brawl Ball, Knockout (0.7-0.86x). Not used separately: the map effect already contains it.
+   - Stronger accounts get stronger opponents at the same brawler trophies (slope 0.23, z 23). Could be hidden matchmaking or region and
+     map habits; nothing to act on.
+   - Not real or too small to use: time of day (under 1 point), games just below or above 1000 and 2000, win streaks. Weekday can't be told
+     from "that day's maps" with four days of data.
+   - Compare players only with themselves: raw win rates by mode mostly show who plays the mode.
+34. Element ids clash too: `#pmaps` was already the map picker. Grep ids, classes and functions before adding any.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

@@ -332,6 +332,7 @@ i.spark{display:none}
 .rtcols li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:5px}
 .rtcols li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:760px){.rtf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rtf label:first-child{grid-column:1/-1}.rtcols{grid-template-columns:minmax(0,1fr)}}
+.mfl{display:grid}.mfr{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.mfr:first-child{border-top:0}.mfr b{display:block;font-size:15px}.mfr small{color:var(--mut)}.mfr i{font:700 18px/1 var(--disp);font-style:normal}
 .bgn{margin:0 0 10px;font-size:15px}.bgn b{font:800 26px/1 var(--disp)}
 .bgt td,.bgt th{padding:7px 6px}.bgt .on{background:var(--yel);color:#111;font-weight:700;border-radius:4px}
 .grrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -544,6 +545,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <section class="band view-push" id="vPush"><div class="in">
 <h2>Push trophies</h2>
 <div id="pauto"></div>
+<div id="plob"></div>
 <div id="pbots"></div>
 <p class="note" id="pushnote" style="margin-top:12px"></p>
 
@@ -1102,7 +1104,7 @@ ${trendSvg(n)}<h4>Best in the current rotation</h4>${rot}${rk?`<h4>Best Ranked m
 <h4>Your notes</h4><textarea id="brwnotes" placeholder="Builds, combos, what worked…">${esc((S.notes||{})[n]||"")}</textarea>`}
 /* ---------- Push tab ---------- */
 const MODEL={gemGrab:"Gem Grab",brawlBall:"Brawl Ball",heist:"Heist",bounty:"Bounty",hotZone:"Hot Zone",knockout:"Knockout",soloShowdown:"Solo Showdown",duoShowdown:"Duo Showdown",trioShowdown:"Trio Showdown",brawlBall5V5:"5v5 Brawl Ball",knockout5V5:"5v5 Knockout",gemGrab5V5:"5v5 Gem Grab",wipeout:"Wipeout",wipeout5V5:"5v5 Wipeout",duels:"Duels",basketBrawl:"Basket Brawl",volleyBrawl:"Volley Brawl",payload:"Payload",hunters:"Hunters"};
-const modeName=m=>MODEL[m]||String(m||"").replace(/([a-z])([A-Z0-9])/g,"$1 $2").replace(/^./,c=>c.toUpperCase());
+const modeName=m=>MODEL[m]||String(m||"").replace(/(\d)[vV](\d)$/," $1v$2").replace(/([a-z])([A-Z])/g,"$1 $2").replace(/^./,c=>c.toUpperCase());
 const apiTime=s=>{const m=String(s||"").match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)/);return m?Date.UTC(+m[1],m[2]-1,+m[3],+m[4],+m[5],+m[6]):NaN};
 const left=ms=>{if(!(ms>0))return"ended";const h=Math.floor(ms/36e5),m=Math.floor(ms%36e5/6e4);return h>=24?`${Math.floor(h/24)}d ${h%24}h left`:h?`${h}h ${m}m left`:`${m}m left`};
 let SDM=null;function sdMean(){const T=S.tr&&S.tr.maps;if(!T)return .5;if(SDM&&SDM.k===S.tr.at)return SDM.v;let g=0,w=0;for(const k in T){const X=T[k];if(!X.sd)continue;for(const n in X.b){g+=X.b[n][0];w+=X.b[n][1]}}SDM={k:S.tr.at,v:g?w/g:.5};return SDM.v}
@@ -1112,8 +1114,11 @@ let SDM=null;function sdMean(){const T=S.tr&&S.tr.maps;if(!T)return .5;if(SDM&&S
    Ranked strength if they have a Ranked version, and to no numbers if they don't. */
 const ladMode=(md,mp)=>{if(!(LMD&&LMD.v>=2))return null;const k=(LMD.em&&LMD.em[mp])||md,ok=LMD.ok||[];return ok.includes(k)?k:/^duels$/i.test(md)?null:ok.includes(md)?md:null};
 const ladZ=(n,k,mp)=>{const b=LMD.b[n+"|"+k];return b==null?null:[b,LMD.m[n+"|"+k+"|"+mp]||0]};
-let EDC=null;function myEdge(){if(!(RK&&RK.lg&&LMD&&LMD.v>=2))return 0;const k=RK.lg.length+"|"+(RK.lad?RK.lad.n:0)+"|"+LMD.at;if(EDC&&EDC.k===k)return EDC.v;
-try{myRec("Shelly",S.map)}catch(e){}let n=0,w=0,e=0;RK.lg.forEach(([t,md,mp,b,won])=>{const m=ladMode(md,mp),z=m&&ladZ(b,m,mp);if(!z)return;n++;w+=won;e+=sg(z[0]+z[1])});
+/* Who else queues for a map decides how good your opponents are at the same trophies. LMF: log-odds the same player gains on
+   that map against the average map (map_fx.py, real opponents only, so a little less once bot games are mixed in). */
+const mfx=(md,mp)=>{const x=LMF&&LMF.ok&&LMF.m[mp];return x&&(ladMode(md,mp)||md)===x[0]?.85*x[1]:0};
+let EDC=null;function myEdge(){if(!(RK&&RK.lg&&LMD&&LMD.v>=2))return 0;const k=RK.lg.length+"|"+(RK.lad?RK.lad.n:0)+"|"+LMD.at+"|"+(LMF?LMF.at:"");if(EDC&&EDC.k===k)return EDC.v;
+try{myRec("Shelly",S.map)}catch(e){}let n=0,w=0,e=0;RK.lg.forEach(([t,md,mp,b,won])=>{const m=ladMode(md,mp),z=m&&ladZ(b,m,mp);if(!z)return;n++;w+=won;e+=sg(z[0]+z[1]+mfx(md,mp))});
 const v=n<20?0:Math.max(-.6,Math.min(.6,(lg((w+5)/(n+10))-lg(e/n))*n/(n+60)));EDC={k,v,n};return v}
 function pushEst(n,ev){const md=ev.mode,mp=ev.map,sd=/showdown/i.test(md),T=S.tr&&S.tr.maps,fam=s=>String(s).toLowerCase().replace(/(2v2|3v3|5v5)$/,"");
 const x=ent(n),bd=(x.tr||0)>=2000?2:(x.tr||0)>=1000?1:0,BN=["under 1000","1000–1999","2000+"];
@@ -1133,14 +1138,14 @@ const fit=lk?(lz?sg(lz[0]+lz[1])-pr:0):Math.max(-.03,Math.min(.03,.3*(lp-la)));
 /* Showdown rows only hold the sampled top players' own placements, so every brawler's top-half rate is inflated by
    the same skill gap. Compare each brawler with the average sampled player instead, at half strength. */
 const cen=sd?Math.max(.3,Math.min(.7,.5+.5*(la-sdMean())+Math.max(-.03,Math.min(.03,.3*(lp-la))))):pr+fit;
-const banded=false,p0=cen;
+const mf=sd||duel?0:mfx(md,mp),banded=false,p0=mf?sg(lg(cen)+mf):cen;
 const bu=(S.buf||{})[n]||{},bk=["g","s","h"].filter(k=>bu[k]).length,pen=(x.l<11?.015*(11-x.l):0)+(BUFT[n]==="S"?.008*(3-bk):BUFT[n]==="A"?.005*(3-bk):0);
 let yw=0,yg=0;if(duel){const u=RK&&RK.du&&RK.du.b&&RK.du.b[n];if(u){yg=u[0];yw=u[1]}}else if(!sd){const u=RK&&RK.lad&&RK.lad.bm&&RK.lad.bm[n+"|"+mp];if(u){yg=u[0];yw=u[1]}}
 /* Checked by replaying 215 of Wyatt's games in order: log loss 0.680 model only, 0.653 with this; said 72%, won 72%. */
 /* Your edge: how much you beat the model on ladder overall, then this brawler and this map against your own average */
 const eg=sd||duel?0:myEdge(),pe=eg?sg(lg(Math.max(.03,Math.min(.97,p0)))+eg):p0,ub=!sd&&!duel&&RK&&RK.lad&&RK.lad.b&&RK.lad.b[n]||[0,0],av=eg&&MYC?MYC.lr:.5;
 const ab=eg?(ub[1]-av*ub[0])/(ub[0]+80):0,am=yg?(duel?(yw+40*p0)/(yg+40)-p0:(yw-(av+ab)*yg)/(yg+80)):0,p=Math.max(.05,Math.min(.95,pe+ab+am));
-const base=lk?(lz?`${(pr*100).toFixed(0)}% in ${modeName(md)}${duel?"":`, this map ${fit>=0?"+":""}${(fit*100).toFixed(1)}`}`:src):(src?`strength from ${src}${gp?`, small ladder nudge`:""}`:(gp?"ladder games here (rough)":"no data yet"));
+const base=lk?(lz?`${(pr*100).toFixed(0)}% in ${modeName(md)}${duel?"":`, this map ${fit>=0?"+":""}${(fit*100).toFixed(1)}`}${Math.abs(mf)>=.04?`, ${mf>0?"weaker":"stronger"} players here ${mf>0?"+":""}${(25*mf).toFixed(0)}`:""}`:src):(src?`strength from ${src}${gp?`, small ladder nudge`:""}`:(gp?"ladder games here (rough)":"no data yet"));
 return{p:p-pen,raw:p,base:p0-pen,edge:pe-p0,pen,fit,gp,wp,gm,sd,duel,yw,yg,banded,bd,src:(yg?`you ${yw}–${yg-yw} ${duel?"in Duels":"here"}`+(base?" · "+base:""):base)||"no data yet"}}
 function pickModes(){const M={};const add=(mode,map,n)=>{if(!mode||!map)return;const k=mode.replace(/(2v2|3v3|5v5)$/i,"");const o=M[k]||(M[k]={});o[map]=Math.max(o[map]||0,n||0)};
 const T=S.tr&&S.tr.maps;if(T)for(const k in T){const X=T[k];add(X.mode,X.map,X.n)}
@@ -1202,6 +1207,11 @@ ${o?`<p class="apo"><b>When this map ends:</b> ${esc(o.e.map)}, ${esc(modeName(o
 ${A.goal==="all"?`<ol class="apl">${list.slice(1,8).map(x=>`<li><b>${esc(x.n)}</b> on ${esc(x.b.e.map)} <span class="s">${wpc(x.b.p)}, +${x.E.toFixed(1)} a game${x.s>1?`, ${x.s}-win streak`:""}</span></li>`).join("")}</ol>`:`<label class="f">Target<select id="aptgt">${list.map(x=>`<option value="${esc(x.n)}"${x.n===cur.n?" selected":""}>${esc(x.n)}: ${x.t.toLocaleString()} trophies, about ${x.games} games</option>`).join("")}</select></label>`}</div>`}
 $("apgoal").onclick=e=>{const v=e.target.dataset.v;if(!v)return;A.goal=v;save();renderPush()};const sl=$("aptgt");if(sl)sl.onchange=()=>{A["t_"+A.goal]=sl.value;save();renderPush()};
 box.querySelectorAll(".apb button").forEach(x=>x.onclick=()=>{const r=x.dataset.r;A.taps=(A.taps||[]).filter(y=>Date.now()-y.at<864e5);if(r==="u")A.taps.pop();else{const before=nowOf(cur.n);A.taps.push({n:cur.n,w:+r,at:Date.now()});const af=nowOf(cur.n);if(cur.goal&&af.t>=cur.goal){delete A["t_"+A.goal];tst(`${cur.n} hit ${cur.goal.toLocaleString()}!`)}}save();renderPush()})}
+/* ---------- Who's on each map (Dec 24) ---------- */
+function renderMfx(){const box=$("plob");if(!box)return;const L=LMF&&LMF.ok?liveEvents().filter(x=>LMF.m[x.map]&&mfx(x.mode,x.map)).map(x=>({x,v:25*mfx(x.mode,x.map),n:LMF.m[x.map][2]})).sort((a,b)=>b.v-a.v):[];if(!L.length){box.innerHTML="";return}
+box.innerHTML=`<div class="prest"><div class="prh"><h3>Easiest lobbies live now</h3></div>
+<div class="mfl">${L.map(({x,v})=>`<div class="mfr"><span><b>${esc(x.map)}</b><small>${esc(modeName(x.mode))}</small></span><i${v>=.5?` style="color:var(--good)"`:v<=-.5?` style="color:var(--bad)"`:""}>${Math.abs(v)<.5?"average":`${v>0?"+":"\u2212"}${Math.abs(v).toFixed(0)}`}</i></div>`).join("")}</div>
+<details class="more"><summary>How this works</summary><p class="note">Points of win chance the same player gains or loses on that map, against real players and with the brawlers taken out. You're matched by your brawler's trophies, not by skill, so it comes down to who else is queuing there. Already counted in Autopilot and every win chance on this tab. Learned from ${LMF.n.toLocaleString()} ladder games and updated through the day; new maps show up once they have 150 games.</p></details></div>`}
 /* ---------- Bot games (Dec 23) ----------
    Bots come as a whole enemy team and real players beat them ~94% of the time. How likely the next game is one depends on
    trophies and on how many ladder games in a row you just lost, on any brawler (bot_model.py). The usual win chance is an
@@ -1335,8 +1345,8 @@ Q("#dzlks").onclick=e=>{const x=e.target.dataset.x;if(x){S.dzk=lock.filter(n=>n!
 function renderPush(){if(S.view!=="push")return;renderPick();const ev=(S.ev&&S.ev.list)||[],now=Date.now(),own=names().filter(n=>ent(n).o&&ent(n).l>=9);
 const at=S.ev&&S.ev.at?new Date(S.ev.at):null;
 $("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${LMD&&LMD.v>=2?`Win rates come from ${LMD.n.toLocaleString()} trophy-ladder games, from top players and from ordinary players found through your lobbies. `:""}${myEdge()?`You beat those numbers, so your own edge is added in (about ${myEdge()>0?"+":""}${Math.round(25*myEdge())} points). `:""}Brawlers below Power 11 lose about 1.5 points per level.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
-if(!ev.length){$("pushev").innerHTML="";$("pauto").innerHTML="";$("pbots").innerHTML="";$("pprest").innerHTML="";$("prate").innerHTML="";return}
-renderAP();renderBg();renderPrestige();renderRate();renderGrade();
+if(!ev.length){$("pushev").innerHTML="";$("pauto").innerHTML="";$("plob").innerHTML="";$("pbots").innerHTML="";$("pprest").innerHTML="";$("prate").innerHTML="";return}
+renderAP();renderMfx();renderBg();renderPrestige();renderRate();renderGrade();
 const live=ev.map(e=>({...e,endT:apiTime(e.end)})).filter(e=>e.map&&e.mode);const cur=live.filter(e=>!(e.endT<now));
 const rows=cur.map(e=>({e,r:own.map(n=>({n,...tpg(n,e)})).sort((a,b)=>b.p-a.p)}));const nodata=r=>r.every(x=>x.src==="no data yet"||x.none);
 const pct=x=>`${(x.p*100).toFixed(0)}%${x.sd?" top-half":" win"}`;
@@ -1817,7 +1827,7 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var RK=null,LW=null,TR=null,PWT=null,DZ=null,BGM=null,TC=null,LMD=null;
+var RK=null,LW=null,TR=null,PWT=null,DZ=null,BGM=null,LMF=null,TC=null,LMD=null;
 function duRec(){const b=RK&&RK.du&&RK.du.b;if(!b)return"";const a=Object.entries(b).sort((x,y)=>y[1][0]-x[1][0]).slice(0,6);if(!a.length)return"";return` <br><b>Your Duels games:</b> ${a.map(([n,v])=>`${esc(n)} ${v[1]}–${v[0]-v[1]}`).join(", ")} <span class="s">(match results, shared by the three you brought)</span>`}
 const TEC=()=>LW&&LW.k?1/LW.k:.12;
 /* Results model: logistic fit on recent top-player Ranked games (top players plus Legendary lobbies; retrained nightly, shipped only if it passes a held-out check).
@@ -1895,6 +1905,7 @@ if(D.lw&&D.lw.b&&(!LW||LW.at!==D.lw.at)){LW=D.lw;LAC={};ch=true}
 if(D.patch&&Array.isArray(D.patch.changes))PWT=D.patch;renderPatch();
 if(D.duel&&D.duel.b){DZ=D.duel;ch=true}
 if(D.bots&&D.bots.q){BGM=D.bots;ch=true}
+if(D.maps&&D.maps.m){LMF=D.maps;ch=true}
 if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
 if(D.tcurve&&D.tcurve.w){TC=D.tcurve;ch=true}
 if(D.lm&&D.lm.m){LMD=D.lm;ch=true}

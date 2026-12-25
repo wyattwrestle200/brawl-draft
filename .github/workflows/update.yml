@@ -150,6 +150,9 @@ jobs:
           pip install --quiet numpy
           [ -f lm.json ] && timeout 180 python3 map_fx.py || echo "::warning::Map check failed; keeping the last one"
 
+      - name: Look at the public store page (every 6 hours)
+        run: timeout 60 python3 store_watch.py || echo "::warning::Could not read the store page; keeping the last answer"
+
       - name: Build the data file
         id: build
         run: |
@@ -162,7 +165,7 @@ jobs:
           if [ ! -s collected.json ] || [ ! -s brawl_meta.json ]; then echo "Nothing to save"; exit 0; fi
           mkdir -p /tmp/out
           for f in collected.json collected_trophy.json peer_ranked.json peer_ladder.json peer_pool.json; do [ -f "$f" ] && gzip -c "$f" > "/tmp/out/$f.gz"; done
-          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json duels.json patch.json boards.json last_full.json last_train.json last_scrape.json last_duels.json duels_tip.json bots.json last_bots.json maps.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
+          for f in brawl_meta.json brawl_export.json ranked_history.json data.json lw.json lm.json duels.json patch.json boards.json last_full.json last_train.json last_scrape.json last_duels.json duels_tip.json bots.json last_bots.json maps.json store.json; do [ -f "$f" ] && cp "$f" /tmp/out/; done
           cd /tmp/out
           git init -q -b state && git add -A
           git -c user.name="brawl-bot" -c user.email="actions@users.noreply.github.com" commit -qm "Data $(date -u +%FT%TZ)"

@@ -173,6 +173,13 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Values are for HIS account: owned things are 0, credits past the brawlers he's missing count a tenth, not-yet-usable abilities 0.35-0.7 (my estimate).
    - Cosmetics only count if he ticks the box. Mega Boxes are left out: sources disagree on what's in them (one list adds up to 105%).
    - Prices change with updates: recheck when a new season or patch lands, and when a new brawler or Buffie set is added (`BUFT`).
+36. **Supercell Store** (Dec 25: `store_watch.py`, every 6 h → `store.json`). Offers there only show after logging in with Supercell ID. Never store his login or a
+   session for it: the watcher reads only the public page (store bonus, Pass Plus head start, banner text; new lines show in the Shop tab for 5 days).
+   - Supercell's article on discounts has no item values. It says "18x" and "-78%" tags count the whole bundle, owned items included.
+   - `shpMany` reads several offers (one per line, or text copied from the store with a price ending each offer). The copied-text part was tested
+     only on made-up text: the logged-in page hasn't been seen. Cards may show amounts next to icons, with no item name to copy.
+   - brawlnetwork.com and brawlqr.com list the daily gift but block AI crawlers in robots.txt, so nothing is read from them. The app only reminds and links.
+   - `SHGL` has this season's 10 gems (ends Jan 7, 2027 08:00 UTC). Add the new one when a season starts.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

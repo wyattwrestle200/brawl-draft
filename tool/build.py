@@ -373,6 +373,14 @@ def main():
                 D["bots"] = BT
         except (OSError, ValueError, KeyError):
             pass
+        # What the public Supercell Store page says (store_watch.py)
+        try:
+            with open(os.path.join(ROOT, "store.json"), encoding="utf-8") as f:
+                ST = json.load(f)
+            if ST.get("v") == 1 and (datetime.now(timezone.utc) - datetime.fromisoformat(ST["at"])).days <= 7:
+                D["store"] = {k: ST.get(k) for k in ("at", "bonus", "pass", "new")}
+        except (OSError, ValueError, KeyError):
+            pass
         # Which maps have weaker or stronger players on them (map_fx.py)
         try:
             with open(os.path.join(ROOT, "maps.json"), encoding="utf-8") as f:

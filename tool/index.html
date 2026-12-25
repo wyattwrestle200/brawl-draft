@@ -333,6 +333,14 @@ i.spark{display:none}
 .rtcols li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:760px){.rtf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rtf label:first-child{grid-column:1/-1}.rtcols{grid-template-columns:minmax(0,1fr)}}
 .mfl{display:grid}.mfr{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.mfr:first-child{border-top:0}.mfr b{display:block;font-size:15px}.mfr small{color:var(--mut)}.mfr i{font:700 18px/1 var(--disp);font-style:normal}
+.shp{max-width:640px;display:grid;gap:14px}.shpv{border:1px solid var(--line2);border-radius:var(--R);padding:16px;background:var(--paper)}
+.shpv h3{margin:0;font:800 34px/1.05 var(--disp);letter-spacing:-.02em}.shpv p{margin:8px 0 0;font-size:15px;line-height:1.45}
+.shpm{position:relative;height:10px;border-radius:6px;background:var(--panel);margin:26px 0 24px}.shpm i{position:absolute;inset:0 auto 0 0;border-radius:6px}.shpm s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mut);text-decoration:none}.shpm s::after{content:attr(data-l);position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap}.shpm em{position:absolute;bottom:14px;transform:translateX(-50%);font:700 14px/1 var(--disp);font-style:normal}
+.shpp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.shpp .seg button{min-height:42px}
+.shpr{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.shpr .in2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px;align-items:center}.shpr b{font-size:15px}.shpr .gv{font:700 16px/1 var(--disp);font-variant-numeric:tabular-nums;text-align:right;min-width:44px}.shpr small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.shpx{border:0;background:none;color:var(--mut);font-size:22px;width:40px;height:40px;cursor:pointer}
+.shpc{display:flex;flex-wrap:wrap;gap:6px}.shpc button{font:500 14px/1.2 Inter,sans-serif;min-height:42px;padding:6px 12px;border-radius:var(--r);border:1px solid var(--line2);background:var(--paper);color:var(--ink);cursor:pointer}.shp h4{margin:0 0 8px;font-size:14px}
+.shpk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:40px}.shpk input{width:20px;height:20px}
 .bgn{margin:0 0 10px;font-size:15px}.bgn b{font:800 26px/1 var(--disp)}
 .bgt td,.bgt th{padding:7px 6px}.bgt .on{background:var(--yel);color:#111;font-weight:700;border-radius:4px}
 .grrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -419,12 +427,12 @@ i.spark{display:none}
 .vpan{flex:1 0 100%;padding-left:6px}.vpan[hidden],.vsug[hidden],#vqw[hidden]{display:none}.vpan>input{width:100%;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink)}.vpan label{display:flex;gap:8px;align-items:center;font-size:13px;min-height:36px}
 .vsug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.vsug button{font:600 14px/1 Inter,sans-serif;min-height:38px;padding:0 12px;border-radius:9px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 .vtxt{min-width:0;font-size:13px;line-height:1.35}.vtxt b{font-size:12px}#vlog{color:var(--mut)}#vlog.ok{color:var(--ink)}
-body.hasv{padding-bottom:100px}body[data-view=iq] .vbar,body[data-view=push] .vbar,body[data-view=rk] .vbar,body[data-view=brw] .vbar,body[data-view=dz] .vbar{display:none}
+body.hasv{padding-bottom:100px}body[data-view=iq] .vbar,body[data-view=push] .vbar,body[data-view=rk] .vbar,body[data-view=brw] .vbar,body[data-view=dz] .vbar,body[data-view=shop] .vbar{display:none}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(520px,92vw);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 
 /* views */
-.view-setup,.view-draft,.view-mock,.view-iq,.view-push,.view-brw,.view-rk,.view-dz,.home{display:none}
-body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=draft] .view-draft,body[data-view=mocksetup] .view-mock,body[data-view=iq] .view-iq,body[data-view=push] .view-push,body[data-view=brw] .view-brw,body[data-view=rk] .view-rk,body[data-view=dz] .view-dz{display:block}
+.view-setup,.view-draft,.view-mock,.view-iq,.view-push,.view-brw,.view-rk,.view-dz,.view-shop,.home{display:none}
+body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=draft] .view-draft,body[data-view=mocksetup] .view-mock,body[data-view=iq] .view-iq,body[data-view=push] .view-push,body[data-view=brw] .view-brw,body[data-view=rk] .view-rk,body[data-view=dz] .view-dz,body[data-view=shop] .view-shop{display:block}
 .view-setup+.view-setup{padding-top:0}
 
 /* motion: answers an action only */
@@ -495,7 +503,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <p>Picks, bans and counters from <span id="hrn">77,844</span> top-player Ranked games and <span id="trn">325,929</span> ladder games, tuned against real results. Updates itself every 30 minutes. <span id="dage"></span></p></div>
 <div class="troph" id="troph" aria-label="Trophy progress"><div class="tstage" id="tstage"></div><div class="tcount"><b id="tnum">0</b><span id="tnext"></span><div class="tbar"><i id="tfill" style="width:0"></i></div></div></div>
 </div></header>
-<nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="dz">Duels</button><button data-t="mock">Mock draft</button><button data-t="iq">Brawl IQ</button><button data-t="rk">Ranked</button><button data-t="push">Push</button><button data-t="brw">Brawlers</button></div></nav>
+<nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="dz">Duels</button><button data-t="mock">Mock draft</button><button data-t="iq">Brawl IQ</button><button data-t="rk">Ranked</button><button data-t="push">Push</button><button data-t="brw">Brawlers</button><button data-t="shop">Shop</button></div></nav>
 
 <section class="band view-setup" id="vQuick"><div class="in"><div class="pwbar" id="pwbar" hidden></div><div class="qcard">
 <h2>Match found? Tap the map</h2>
@@ -541,6 +549,10 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <section class="band view-dz" id="vDz"><div class="in">
 <h2>Duels</h2>
 <div id="dzbox"></div>
+</div></section>
+<section class="band view-shop" id="vShop"><div class="in">
+<h2>Is it worth it?</h2>
+<div id="shpbox"></div>
 </div></section>
 <section class="band view-push" id="vPush"><div class="in">
 <h2>Push trophies</h2>
@@ -1033,9 +1045,86 @@ function trendSvg(n){const s=trStat(n);if(!s)return"";const W=260,H=64,pts=s.ser
 const lo=Math.min(.42,...ok),hi=Math.max(.58,...ok),X=i=>6+(W-12)*i/(pts.length-1),Y=v=>H-8-(H-16)*(v-lo)/(hi-lo);
 const d=pts.map((v,i)=>v==null?"":`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(" ");
 return`<h4>Trend, last 21 days</h4><div class="kv"><span>Win rate <b>${(s.wr*100).toFixed(1)}%</b> <span class="${s.dw>=0?"pos":"neg"}">${s.dw>=0?"+":""}${(s.dw*100).toFixed(1)}</span></span><span>Pick rate <b>${(s.pr*100).toFixed(1)}%</b> <span class="${s.dp>=0?"pos":"neg"}">${s.dp>=0?"+":""}${(s.dp*100).toFixed(1)}</span></span></div><svg class="trsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Win rate in 3-day steps"><line x1="6" x2="${W-6}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="var(--line2)" stroke-dasharray="3 3"/><polyline points="${d}" fill="none" stroke="var(--blu)" stroke-width="2"/></svg><p class="note" style="margin:2px 0 0">Win rate in 3-day steps; the dashed line is 50%.</p>`}
+/* ---------- Shop checker (Dec 25) ----------
+   Gem values, checked Dec 25: 10 coins or 10 Power Points a gem (a December shop screenshot shows a 1,000 coin + 2,000 PP buffie
+   pull "marked down from 300"), about 5.5 credits (1,900 = 349 gems) and 33 bling a gem. Buffies 149/179/199, skins 29 to 499.
+   "Worth to you" is lower than the shop's own maths: credits, brawlers and abilities you already have, or can't use yet, count for
+   little, and cosmetics count for nothing unless you want them. Thresholds: fair price is 1x, real shop deals are 2x and up. */
+const SHPT={coin:["Coins",5000],pp:["Power Points",2000],hc:["Hypercharge"],buf:["Buffie"],cred:["Credits",500],bling:["Bling",1000],gem:["Gems",80],br:["Brawler"],skin:["Skin"],gad:["Gadget"],sp:["Star power"],gear:["Gear"],lvl:["Power levels"],star:["Starr Drops",1],leg:["Legendary Starr Drops",1],hcd:["Hypercharge Starr Drops",1],chaos:["Chaos Drops",1],ultra:["Ultra Chaos Drops",1],kres:["Resource Keys",1],kbuf:["Buffie Keys",1],kskin:["Skin Keys",1],kbr:["Brawler Keys",1],cosm:["Pins, sprays, icons",1]};
+const SHPO={buf:[["r","Random pull"],["g","Gadget"],["s","Star power"],["h","Hyper"]],skin:[["29","Rare (29)"],["79","Super Rare (79)"],["149","Epic (149)"],["199","Mythic (199)"],["299","Legendary (299)"],["499","Hypercharge (499)"]],br:[["349","Mythic (349)"],["169","Epic (169)"],["699","Legendary (699)"],["79","Super Rare (79)"],["29","Rare (29)"]],gear:[["100","Super Rare"],["150","Epic"],["200","Mythic"]],lvl:[["11","to Power 11"],["10","to Power 10"],["9","to Power 9"]]};
+const SHPN=["hc","buf","br","gad","sp","gear","lvl"],SHPG=170/9.99;
+const shpS=()=>S.shp||(S.shp={p:"",c:"gem",it:[],want:false});
+/* How soon could you use something at this Power level? */
+const shpUse=(n,need)=>{const x=ent(n);return !x.o?[.3,`you don't own ${n} yet`]:(x.l||1)>=need?[1,""]:(x.l||1)>=need-2?[.7,`${n} is Power ${x.l}, needs ${need}`]:[.35,`${n} is only Power ${x.l}, needs ${need}`]};
+function shpAcc(){const N=names(),O=N.filter(n=>ent(n).o),m=N.length-O.length,k=O.length||1,cap=(v,a)=>Math.min(a,v||0);
+return{m,have:O.length,need:m*1900,ga:1-O.reduce((a,n)=>a+cap(ent(n).gc,2),0)/(2*k),sp:1-O.reduce((a,n)=>a+cap(ent(n).sc,2),0)/(2*k),hc:1-O.reduce((a,n)=>a+cap(ent(n).hc,1),0)/k,
+hu:O.filter(n=>!ent(n).hc&&ent(n).l>=9).length/(O.filter(n=>!ent(n).hc).length||1)}}
+/* Average contents of the drops, official odds with the official swaps for things you already have. [progress gems, cosmetic gems] */
+function shpDrop(A){const cr=c=>A.m*1900>c?c/5.5:c/5.5*.1,bl=b=>[0,b/33],nw=A.m/((A.have+A.m)||1),bw=(g,f)=>nw*g+(1-nw)*cr(f),G=A.ga*100+(1-A.ga)*50,P=A.sp*200+(1-A.sp)*100,H=A.hc*500*(.4+.3*A.hu)+(1-A.hc)*100;
+const rare=.4186*5+.3256*2.5+.0233*cr(10),sr=.4238*10+.3311*5+.0331*cr(30),ep=.2222*20+.2222*10+.0556*cr(150),my=.1111*50+.1852*G+.2222*20+.0741*cr(150)+.1037*bw(169,500)+.0296*bw(349,1000),lg_=.4268*P+.1829*H+.1829*bw(169,500)+.061*bw(349,1000)+.0244*bw(699,1000);
+const cSR=.516*10+.403*5+.04*cr(30),cE=.4444*20+.4444*10+.1111*cr(150),cM=.15*50+.25*G+.3*20+.1*cr(150)+.14*bw(169,500)+.04*bw(349,1000),U=.2674*bw(349,1000)+.107*bw(699,1000)+.2674*H+.2674*149;
+return{star:.5*rare+.28*sr+.15*ep+.05*my+.02*lg_,leg:lg_,hcd:H,chaos:1.58*(.52*cSR+.28*cE+.12*cM+.06*lg_+.02*U),ultra:U}}
+/* One line of an offer: list = shop price in gems, you = progress worth to you, cos = cosmetics, note = why they differ */
+function shpOne(i,A,D){const q=Math.max(0,+i.q||0),n=i.n,x=n?ent(n):{},o=i.o;
+switch(i.k){case"coin":return{list:q/10,you:q/10};case"pp":return{list:q/10,you:q/10};case"gem":return{list:q,you:q};
+case"bling":return{list:q/33,you:0,cos:q/33,note:"only buys cosmetics"};
+case"cred":{const use=Math.min(q,A.need);return{list:q/5.5,you:use/5.5+(q-use)/5.5*.1,note:A.m===0?"you own every brawler":q>A.need?`you're only missing ${A.m} brawler${A.m>1?"s":""}`:""}}
+case"br":{const v=+o||349;return n&&x.o?{list:v,you:0,note:`you already have ${n}`}:{list:v,you:v,note:n?`you don't have ${n} yet`:"pick which brawler"}}
+case"hc":{if(!n)return{list:500,you:500,note:"pick which brawler"};if(x.hc||x.h)return{list:500,you:0,note:`${n} already has it`};const[u,w]=shpUse(n,11);return{list:500,you:500*u,note:w||`${n} is ready for it`}}
+case"gad":{if(!n)return{list:100,you:100,note:"pick which brawler"};if((x.gc||0)>=2)return{list:100,you:0,note:`${n} already has both`};const[u,w]=shpUse(n,7);return{list:100,you:100*u*((x.gc||0)?.5:1),note:w||((x.gc||0)?"a second one, you can only use one at a time":"")}}
+case"sp":{if(!n)return{list:200,you:200,note:"pick which brawler"};if((x.sc||0)>=2)return{list:200,you:0,note:`${n} already has both`};const[u,w]=shpUse(n,9);return{list:200,you:200*u*((x.sc||0)?.5:1),note:w||((x.sc||0)?"a second one, you can only use one at a time":"")}}
+case"gear":{const v=+o||100,g=(x.gr||[]).length;if(!n)return{list:v,you:v,note:"pick which brawler"};const[u,w]=shpUse(n,g?10:8);return{list:v,you:v*u*(g>=2?.3:1),note:g>=2?`${n} already has ${g} gears`:w}}
+case"buf":{const v={r:149,g:149,s:179,h:199}[o||"r"],b=n&&(S.buf||{})[n]||{};if(!o||o==="r")return{list:149,you:149,note:"the shop may say 300, but you can pick one yourself for 149"};if(!n)return{list:v,you:v,note:"pick which brawler"};
+if(!BUFT[n])return{list:v,you:0,note:`${n} has no Buffies in the app's list`};if(b[o])return{list:v,you:0,note:`${n} already has it`};const have=o==="g"?x.gc:o==="s"?x.sc:x.hc,t={S:1,A:.9,B:.75,C:.6,D:.45}[BUFT[n]]||.75,[u,w]=shpUse(n,9);return{list:v,you:v*t*(have?u:.5*u),note:have?w||`${n}'s Buffies are ${BUFT[n]} tier`:`${n} doesn't have the ${o==="g"?"gadget":o==="s"?"star power":"hypercharge"} it upgrades`}}
+case"lvl":{const to=+o||11;let c=0,p=0;if(!n)return{list:0,you:0,note:"pick which brawler"};for(let l=(x.l||1)+1;l<=to;l++){c+=UPC[l];p+=UPP[l]}return{list:(c+p)/10,you:(c+p)/10,note:c?`from Power ${x.l||1}: ${c.toLocaleString()} coins, ${p.toLocaleString()} PP`:`${n} is already Power ${x.l}`}}
+case"skin":return{list:+o||149,you:0,cos:+o||149,note:"looks only"};case"cosm":return{list:9*q,you:0,cos:9*q,note:"looks only"};
+case"star":case"leg":case"hcd":case"chaos":case"ultra":return{list:D[i.k]*q,you:D[i.k]*q,note:`about ${D[i.k]<10?D[i.k].toFixed(1):Math.round(D[i.k])} each on average for your account`};
+case"kres":return{list:200*q,you:200*q,note:"take the 2,000 coins"};case"kbuf":return{list:199*q,you:199*q,note:"any Buffie you pick"};case"kskin":return{list:199*q,you:0,cos:199*q,note:"looks only"};
+case"kbr":return{list:175*q,you:Math.min(q,2*A.m)*175,note:A.m?`you're only missing ${A.m} brawler${A.m>1?"s":""}`:"you own every brawler"}}return{list:0,you:0}}
+function shpSum(s){const A=shpAcc(),D=shpDrop(A);let cu=A.need;const R=s.it.map(i=>{if(i.k!=="cred")return shpOne(i,A,D);const v=shpOne(i,{...A,need:cu},D);cu=Math.max(0,cu-(+i.q||0));return v}),t=k=>R.reduce((a,r)=>a+(r[k]||0),0);
+const cost=s.c==="usd"?(+s.p||0)*SHPG:+s.p||0,you=t("you"),cos=t("cos"),V=you+(s.want?cos:0);return{R,list:t("list"),you,cos,V,cost,r:cost>0?V/cost:0}}
+function shpVer(s,T){if(!s.it.length)return null;if(s.p==="")return{h:"What's the price?",t:"Type what it costs to get a verdict.",c:""};const g=x=>Math.round(x).toLocaleString(),is=s.c==="usd"?`$${s.p} (the same as buying ${g(T.cost)} gems)`:`${g(T.cost)} gems`,top=Math.floor(T.V/1.75);
+if(T.cost&&s.it.some(i=>SHPN.includes(i.k)&&!i.n&&!(i.k==="buf"&&(!i.o||i.o==="r"))))return{h:"Which brawler?",t:"Pick it below. It's worth nothing if you already have it.",c:"",flat:1};
+if(!T.cost)return{h:"Free. Take it.",t:"",c:"good"};
+if(s.c==="usd"&&s.it.every(i=>i.k==="gem")){const k=T.V/(+s.p);return{h:k>=20.5?"Good gem price":k>=15?"Normal gem price":"Bad gem price",t:`${k.toFixed(1)} gems per dollar. The regular packs give 15 (smallest) to 20 (biggest), and the Supercell Store adds about 10%.`,c:k>=20.5?"good":k<15?"bad":"",flat:1}}
+if(T.V<1&&T.cos>0)return{h:"Looks only",t:`It won't help you win. The usual price is about ${g(T.cos)} gems, so ${T.cost<T.cos*.9?`this is ${Math.round(100-100*T.cost/T.cos)}% off`:T.cost<=T.cos*1.1?"this isn't a discount":"this is more than usual"}. Buy it only if you really like it.`,c:""};
+const w=`Worth about ${g(T.V)} gems to you, for ${is}.`,lim=top>=5?` A good price would be ${s.c==="usd"?`$${(top/SHPG).toFixed(2)}`:`${g(top)} gems`} or less.`:"";
+if(T.r>=3)return{h:"Buy it",t:w+` That's ${T.r.toFixed(1)}x what you pay.`,c:"good"};if(T.V<1)return{h:"Skip it",t:"There's nothing in it you can use. "+(T.R.find(x=>x.note)||{note:""}).note.replace(/^./,c=>c.toUpperCase())+".",c:"bad",flat:1};if(T.r>=1.75)return{h:"Good deal",t:w+` That's ${T.r.toFixed(1)}x what you pay.`,c:"good"};
+if(T.r>=1.25)return{h:"Only if you need it",t:w+" A small discount. Better offers come around often."+lim,c:""};
+return{h:T.V<T.cost*.6?"Overpriced":"Skip it",t:w+(T.V<T.cost*.95?" You'd get more by spending those gems on coins.":T.V<=T.cost*1.05?" That's just the normal price, no deal.":" That's barely better than the normal price.")+lim,c:"bad"}}
+/* "5000 coins, 2000 pp and Fang hypercharge for 79 gems", typed or dictated */
+function shpRead(txt){let t=" "+String(txt).toLowerCase().replace(/(\d),(\d{3})\b/g,"$1$2").replace(/(\d+(?:\.\d+)?)\s*k\b/g,(_,a)=>+a*1000)+" ",out={it:[]};const NM=names().slice().sort((a,b)=>b.length-a.length);
+NM.forEach(n=>{const k=n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");t=t.replace(new RegExp(`(^|[^a-z0-9])${k}(?:'s)?(?![a-z0-9])`,"g"),(_,a)=>`${a}@${names().indexOf(n)}@`)});
+let m=t.match(/\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:dollars|bucks|usd)/);if(m){out.p=m[1]||m[2];out.c="usd";t=t.replace(m[0]," ")}else if((m=t.match(/(?:for|costs?|price(?: is)?|at)\s+(\d+)\s*(?:gems?)?(?!\s*(?:coins?|gold|pp|power|credits?|bling|starr?|chaos|drops?))/)||[...t.matchAll(/(\d+)\s*gems?\b/g)].pop())){out.p=m[1];out.c="gem";t=t.replace(m[0]," ")}else if(/\bfree\b/.test(t)){out.p="0";out.c="gem"}
+let last="";t.split(/,|\+|\n|&|;|\band\b|\bplus\b|\bwith\b/).forEach(g=>{const nm=g.match(/@(\d+)@/),num=(g.replace(/@\d+@/g," ").replace(/power\s*(?:level\s*)?(?:9|10|11)\b/,"").match(/\d+/)||[])[0];let n=nm?names()[+nm[1]]:"";const T=(re,k,o)=>{if(!re.test(g))return false;const it={k};if(SHPN.includes(k)){if(!n)try{const b=vparse(g.replace(/hyper ?charges?|buff(?:ie|y|ies)|gadgets?|star powers?|gears?|random/g," ").replace(/^/,"enemy ")).find(x=>x.t==="br");if(b)n=b.n}catch(e){}it.n=n||last;if(o)it.o=o}else it.q=num||SHPT[k][1]||1;if(k==="skin")it.o=o||"149";out.it.push(it);if(n)last=n;return true};
+const rar=/legendary/.test(g)?"299":/mythic/.test(g)?"199":/super rare/.test(g)?"79":/\brare/.test(g)?"29":/hyper/.test(g)?"499":"149";
+T(/resource key/,"kres")||T(/buff(ie|y|ies) key/,"kbuf")||T(/skin key/,"kskin")||T(/brawler key/,"kbr")||T(/ultra/,"ultra")||T(/chaos/,"chaos")||T(/hyper ?charge (starr?|drop)/,"hcd")||T(/legendary (starr?|drop)/,"leg")||T(/starr? drops?/,"star")||T(/buff(ie|y|ies)/,"buf",/random|pull|claw/.test(g)?"r":/gadget/.test(g)?"g":/star/.test(g)?"s":/hyper/.test(g)?"h":"r")||T(/skin/,"skin",rar)||T(/hyper ?charge/,"hc")||T(/gadget/,"gad")||T(/star ?power/,"sp")||T(/gear/,"gear",/mythic/.test(g)?"200":/epic/.test(g)?"150":"100")||T(/power (?:level )?(9|10|11)\b|max(ed)? out/,"lvl",(g.match(/power (?:level )?(9|10|11)\b/)||[])[1]||"11")||T(/power ?points?|\bpp\b/,"pp")||T(/coins?|\bgold\b/,"coin")||T(/credits?/,"cred")||T(/bling/,"bling")||T(/\bgems?\b/,"gem")||T(/pins?\b|sprays?|icons?/,"cosm")||(nm&&/brawler|unlock/.test(g)?T(/./,"br","349"):0);if(nm)last=names()[+nm[1]]});return out}
+const SHPE=[["Hypercharge, 79 gems",{p:"79",c:"gem",it:[{k:"hc",n:""}]}],["Buffie pull, 79 gems",{p:"79",c:"gem",it:[{k:"buf",o:"r"}]}],["Resource Key, 79 gems",{p:"79",c:"gem",it:[{k:"kres",q:1}]}],["Brawl Pass",{p:"8.99",c:"usd",it:[{k:"coin",q:9500},{k:"pp",q:2500},{k:"kres",q:1},{k:"gem",q:50},{k:"cred",q:2500},{k:"kbr",q:1},{k:"kskin",q:1},{k:"bling",q:3200}]}],["Brawl Pass Plus",{p:"12.99",c:"usd",it:[{k:"coin",q:12500},{k:"pp",q:4000},{k:"kres",q:2},{k:"kbuf",q:1},{k:"gem",q:150},{k:"cred",q:2500},{k:"kbr",q:2},{k:"kskin",q:2},{k:"bling",q:4700}]}]];
+function shpOut(){const s=shpS(),T=shpSum(s),v=shpVer(s,T),b=$("shpv");if(!b)return;const col=v&&v.c?`var(--${v.c})`:"var(--ink)",W=x=>Math.min(100,x/4*100),show=v&&T.cost>0&&!v.flat&&!(T.V<1&&T.cos>0);
+b.innerHTML=v?`<h3 style="color:${col}">${v.h}</h3>${v.t?`<p>${v.t}</p>`:""}${show?`<div class="shpm" role="img" aria-label="${T.r.toFixed(1)} times what you pay"><i style="width:${Math.max(2,W(T.r))}%;background:${v.c?col:"var(--yel)"}"></i><em style="left:${Math.max(6,Math.min(94,W(T.r)))}%">${T.r.toFixed(1)}x</em><s style="left:25%" data-l="normal price"></s><s style="left:43.75%" data-l="good"></s><s style="left:75%" data-l="great"></s></div>`:""}${T.list>T.V*1.3+5&&show?`<p class="note">On paper it adds up to about ${Math.round(T.list).toLocaleString()} gems. The rest is stuff you already have, can't use yet, or that's looks only.</p>`:""}`:`<h3>Check an offer</h3><p>Tell me what's in it and what it costs.</p>`;
+document.querySelectorAll("#shpl .shpr").forEach((e,i)=>{const x=T.R[i];if(!x)return;e.querySelector(".gv").textContent=Math.round(x.you+(s.want?x.cos||0:0)).toLocaleString();e.querySelector("small").textContent=x.note||""});const w=$("shpw");if(w)w.hidden=!(T.cos>0)}
+function renderShp(){if(S.view!=="shop")return;const box=$("shpbox"),s=shpS();if(!box)return;if(box.contains(document.activeElement)&&/^(INPUT|SELECT)$/.test(document.activeElement.tagName)&&$("shpl")){shpOut();return}shpDraw()}
+function shpDraw(){const box=$("shpbox"),s=shpS(),own=names().slice().sort((a,b)=>a.localeCompare(b));
+box.innerHTML=`<div class="shp"><div class="shpv" id="shpv" aria-live="polite"></div>
+<form id="shpf"><label class="f">Type the offer, or use your keyboard's mic<input type="text" id="shpt" autocomplete="off" enterkeyhint="done" placeholder="5000 coins for 79 gems"></label></form>
+<div class="shpp"><label class="f">Price<input type="text" inputmode="decimal" id="shpp" value="${esc(String(s.p))}" placeholder="79"></label><div class="seg" id="shpu"><button type="button" data-c="gem" aria-pressed="${s.c!=="usd"}">Gems</button><button type="button" data-c="usd" aria-pressed="${s.c==="usd"}">Dollars</button></div></div>
+<div id="shpl">${s.it.map((i,j)=>{const T=SHPT[i.k];if(!T)return"";const nm=SHPN.includes(i.k)&&!(i.k==="buf"&&(!i.o||i.o==="r")),op=SHPO[i.k];return`<div class="shpr" data-i="${j}"><div class="in2"><b>${T[0]}</b>${T[1]!=null?`<input type="text" inputmode="numeric" data-f="q" aria-label="How many ${T[0]}" value="${esc(String(i.q??""))}">`:op?`<select data-f="o" aria-label="Kind of ${T[0]}">${op.map(([v,l])=>`<option value="${v}"${String(i.o||op[0][0])===v?" selected":""}>${l}</option>`).join("")}</select>`:""}${nm?`<select data-f="n" aria-label="Brawler" style="${T[1]==null&&!op?"":"grid-column:1/-1"}"><option value="">Which brawler?</option>${own.map(n=>`<option${i.n===n?" selected":""}>${esc(n)}</option>`).join("")}</select>`:""}</div><span class="gv"></span><button type="button" class="shpx" data-x="${j}" aria-label="Remove ${T[0]}">×</button><small></small></div>`}).join("")}</div>
+<label class="shpk" id="shpw" hidden><input type="checkbox" id="shpwc"${s.want?" checked":""}>I want the skin or cosmetics, so count them</label>
+<div><h4>Add what's in it</h4><div class="shpc" id="shpa">${Object.keys(SHPT).map(k=>`<button type="button" data-k="${k}">${SHPT[k][0]}</button>`).join("")}</div></div>
+<div><h4>Common ones</h4><div class="shpc" id="shpe">${SHPE.map((x,i)=>`<button type="button" data-e="${i}">${x[0]}</button>`).join("")}${s.it.length?'<button type="button" data-e="clr">Clear</button>':""}</div></div>
+<details class="more"><summary>How it's worked out</summary><p class="note">Normal shop prices: 1 gem = 10 coins, 10 Power Points, 33 Bling or about 5.5 credits. A hypercharge is 5,000 coins, so 500 gems. Dollars are turned into gems at the $9.99 pack (170 gems). Then it's adjusted to your synced account: what you already own is worth 0, and things for brawlers you haven't leveled count for less. Drops use the official odds, with the swaps you'd get for things you already have. How much less is my estimate. Brawl Pass contents are last season's, so check the amounts. Prices from December 2026.</p></details></div>`;shpOut();
+$("shpf").onsubmit=e=>{e.preventDefault();const v=$("shpt").value.trim();if(!v)return;const o=shpRead(v);if(!o.it.length&&o.p==null){$("shpt").value="";$("shpt").placeholder="Didn't catch that. Try: 2000 coins for 79 gems";return}if(o.it.length)s.it=o.it;if(o.p!=null){s.p=o.p;s.c=o.c}else if(o.it.length)s.p="";document.activeElement&&document.activeElement.blur();save();shpDraw()};
+$("shpt").onchange=()=>{if($("shpt").value.trim())$("shpf").requestSubmit()};
+$("shpp").oninput=e=>{s.p=e.target.value.replace(/[^\d.]/g,"");save();shpOut()};
+$("shpu").onclick=e=>{const c=e.target.dataset.c;if(!c)return;s.c=c;save();document.querySelectorAll("#shpu button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));shpOut()};
+$("shpwc").onchange=e=>{s.want=e.target.checked;save();shpOut()};
+$("shpa").onclick=e=>{const k=e.target.dataset.k;if(!k)return;const i={k};if(SHPT[k][1]!=null)i.q=SHPT[k][1];else if(SHPO[k])i.o=k==="skin"?"149":SHPO[k][0][0];if(SHPN.includes(k)){const l=s.it.slice().reverse().find(x=>x.n);i.n=l?l.n:""}s.it.push(i);save();shpDraw()};
+$("shpe").onclick=e=>{const k=e.target.dataset.e;if(k==null)return;const x=k==="clr"?{p:"",c:"gem",it:[]}:JSON.parse(JSON.stringify(SHPE[+k][1]));Object.assign(s,{want:false},x);save();shpDraw();$("shpv").scrollIntoView({block:"center",behavior:"smooth"})};
+$("shpl").oninput=e=>{const r_=e.target.closest(".shpr"),f=e.target.dataset.f;if(!r_||!f)return;const i=s.it[+r_.dataset.i];i[f]=f==="q"?e.target.value.replace(/[^\d]/g,""):e.target.value;save();if(f==="o"&&i.k==="buf"){e.target.blur();shpDraw()}else shpOut()};
+$("shpl").onclick=e=>{const x=e.target.dataset.x;if(x==null)return;s.it.splice(+x,1);save();shpDraw()}}
 /* ---------- Upgrade guide ----------
    Costs (current game): Power 2..11 take 20,30,50,80,130,210,340,550,890,1440 Power Points and 20,35,75,140,290,480,800,1250,1875,2800 coins;
-   gadget 1000, star power 2000, gear 1000, hypercharge 5000 coins; buffies 149 (gadget) / 199 (star power, hypercharge) gems.
+   gadget 1000, star power 2000, gear 1000, hypercharge 5000 coins; buffies 149 (gadget) / 179 (star power) / 199 (hypercharge) gems.
    Value = win chance gained x games you'll likely play with the brawler in the next two weeks x trophies swung per game.
    Win-chance gains are estimates (each Power level is +10% health and damage); they'll be replaced by measured values
    once enough ladder games with Power levels below 11 are collected. */
@@ -1056,7 +1145,7 @@ if(x.l>=9&&(x.sc||0)<2)push((x.sc||0)?"2nd star power":"1st star power",(x.sc||0
 if(x.l>=11&&!(x.hc||0))push("Hypercharge",UPDP.h,5000);
 const gr=(x.gr||[]).length;if((x.l>=8&&gr<1)||(x.l>=10&&gr<2))push(gr?"2nd gear":"1st gear",UPDP.gear,1000);
 const bu=(S.buf||{})[n]||{},tier=BUFT[n];if(tier&&x.l>=7){const per=tier==="S"?.008:tier==="A"?.005:.003;
-if(!bu.g&&(x.gc||0))push("Gadget buffie",per,0,0,149);if(!bu.s&&(x.sc||0))push("Star power buffie",per,0,0,199);if(!bu.h&&(x.hc||0))push("Hypercharge buffie",per,0,0,199)}});
+if(!bu.g&&(x.gc||0))push("Gadget buffie",per,0,0,149);if(!bu.s&&(x.sc||0))push("Star power buffie",per,0,0,179);if(!bu.h&&(x.hc||0))push("Hypercharge buffie",per,0,0,199)}});
 O.forEach(o=>{o.ce=o.coins+2*o.pp;o.eff=o.gems?o.gain/o.gems*100:o.ce?o.gain/o.ce*1000:0});
 /* Only brawlers you actually use or are pushing: a level on a Power 3 brawler you never play is cheap but changes nothing.
    Below Power 8 a brawler needs many levels before it's playable, so single levels there only count if you're pushing it. */
@@ -1071,7 +1160,7 @@ box.innerHTML=`<div class="upgw"><div class="metah"><b>Upgrade guide</b><span cl
 <div class="upin"><label class="f">Coins<input type="text" inputmode="numeric" id="upc" value="${esc(String(R.c))}" placeholder="e.g. 5821"></label><label class="f">Power Points<input type="text" inputmode="numeric" id="upp" value="${esc(String(R.p))}" placeholder="e.g. 1851"></label><label class="f">Gems<input type="text" inputmode="numeric" id="upgm" value="${esc(String(R.g))}" placeholder="e.g. 220"></label></div>
 ${has&&plan.length?`<div class="upplan"><h4>With what you have, do these in order</h4><ol>${plan.map(row).join("")}</ol><p class="note">Left over: ${c.toLocaleString()} coins, ${pp.toLocaleString()} PP.${save1?` Next worth saving for: <b>${esc(save1.n)} ${esc(save1.what)}</b> (${save1.coins.toLocaleString()} coins${save1.pp?` + ${save1.pp.toLocaleString()} PP`:""}).`:""}</p></div>`:has?`<p class="note">Nothing on the list is affordable yet. Best thing to save for: <b>${main[0]?esc(main[0].n+" "+main[0].what):"–"}</b>.</p>`:`<p class="note">Enter your coins and Power Points to get a spending plan.</p>`}
 <details class="allm"><summary>Top 12 upgrades overall</summary><ol class="upl">${main.slice(0,12).map(row).join("")}</ol></details>
-${gem.length?`<details class="allm"><summary>Buffies (gems)</summary><ol class="upl">${gem.slice(0,6).map(o=>row(o)+(Gm&&o.gems>Gm?"":"")).join("")}</ol><p class="note">Buffie value is a rough estimate: the game's data doesn't show who has them.</p></details>`:""}
+${gem.length?`<details class="allm"><summary>Buffies (gems)</summary><ol class="upl">${gem.slice(0,6).map(o=>row(o)+(Gm&&o.gems>Gm?"":"")).join("")}</ol><p class="note">Buffie value is a rough estimate.</p></details>`:""}
 <p class="note" style="margin:8px 0 0">The win chance each upgrade adds is an estimate (each Power level is +10% health and damage, about 1.5 points of win rate). Trophies swung per game come from your trophy level on that brawler.</p></div>`;
 const bind=(id,k)=>{$(id).onchange=e=>{R[k]=e.target.value.replace(/[^\d]/g,"");save();renderUpg()}};bind("upc","c");bind("upp","p");bind("upgm","g")}
 function renderBrw(){if(S.view!=="brw")return;const own=names().filter(n=>ent(n).o),p11=own.filter(n=>ent(n).l>=11),tt=own.reduce((s,n)=>s+(ent(n).tr||0),0);
@@ -1687,7 +1776,7 @@ if(ph==="pick"){const nx=nextSlot(),my=ctx().my;if(nx>=0&&nx!==my)BT=setTimeout(
 const snap=()=>{S.hist=(S.hist||[]).slice(-29);S.hist.push(JSON.stringify({p:S.picks,b:S.bans,t:S.tgt,ph:S.phase}))};
 let TOPP="",TOPB="",LASTK="";
 function renderFlow(){document.body.dataset.view=S.view;document.body.classList.toggle("mock",!!S.mock);if(!S.mock&&(S.view==="setup"||S.view==="draft"))S.lvView=S.view;
-document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===(S.view==="iq"||S.view==="push"||S.view==="brw"||S.view==="rk"||S.view==="dz"?S.view:S.mock?"mock":"live")));const ph=phase(),cx=ctx(),nx=nextSlot(),mine=ph==="pick"&&nx===cx.my,busy=S.picks.some(Boolean)||S.bans.length>0;
+document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===(S.view==="iq"||S.view==="push"||S.view==="brw"||S.view==="rk"||S.view==="dz"||S.view==="shop"?S.view:S.mock?"mock":"live")));const ph=phase(),cx=ctx(),nx=nextSlot(),mine=ph==="pick"&&nx===cx.my,busy=S.picks.some(Boolean)||S.bans.length>0;
 S.tap=ph==="ban"?"ban":"pick";
 $("flow").className="flow "+ph+(mine?" mine":"");
 $("recwrap").hidden=!!S.mock;$("logbar").hidden=!!S.mock;$("mkdone").hidden=!S.mock;$("undo").hidden=!!S.mock;$("pickcol").hidden=ph!=="pick";$("bancol").hidden=ph!=="ban";$("done").hidden=ph!=="done";$("picker").hidden=ph==="done";
@@ -1705,7 +1794,7 @@ else msg=`<span class="msg"><b>${ORDER[nx]===S.side?"Your teammate":"The enemy"}
 $("turn").className="turn"+(mine?" mine":ph==="ban"?" ban":"");$("turn").innerHTML=msg;
 renderLanes();if(ph==="done")renderIQcard();
 const k=S.view+ph+(mine?"m":"");if(k!==LASTK){const was=LASTK;LASTK=k;if(was&&S.view==="draft"&&(mine||ph==="done")){try{$("turn").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}}}
-function all(){S.tap=phase()==="ban"?"ban":"pick";renderSetup();renderQuick();renderPush();renderDz();renderBoard();renderRecs();renderBob();renderPro();renderHr();renderGames();renderGrid();renderFlow();renderMock();renderIQ();renderBrw();renderRk();renderTroph();schedBots()}
+function all(){S.tap=phase()==="ban"?"ban":"pick";renderSetup();renderQuick();renderPush();renderDz();renderShp();renderBoard();renderRecs();renderBob();renderPro();renderHr();renderGames();renderGrid();renderFlow();renderMock();renderIQ();renderBrw();renderRk();renderTroph();schedBots()}
 
 $("vmic").addEventListener("click",vtoggle);
 document.addEventListener("keydown",e=>{if((e.key==="m"||e.key==="M")&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test((e.target||{}).tagName||"")){e.preventDefault();vtoggle()}});

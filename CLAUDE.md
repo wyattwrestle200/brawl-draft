@@ -166,6 +166,13 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
      from "that day's maps" with four days of data.
    - Compare players only with themselves: raw win rates by mode mostly show who plays the mode.
 34. Element ids clash too: `#pmaps` was already the map picker. Grep ids, classes and functions before adding any.
+35. **Shop checker** (Dec 25: Shop tab; `shpOne` values one item, `shpDrop` the drops, `shpVer` the verdict, `shpRead` reads a typed offer). The API has no shop
+   data, so he types the offer. Rates checked Dec 25: 10 coins or 10 PP a gem (cross-check: a 1,000 coin + 2,000 PP buffie pull is shown as "300"), 5.5 credits,
+   33 bling; buffies 149/179/199; skins 29/79/149/199/299/499; $ at 170 gems for $9.99. An old calculator site says 5 PP a gem: outdated.
+   Drop odds are the official ones with the official swaps for owned items. Pass contents are Season 56's (57 expected the same).
+   - Values are for HIS account: owned things are 0, credits past the brawlers he's missing count a tenth, not-yet-usable abilities 0.35-0.7 (my estimate).
+   - Cosmetics only count if he ticks the box. Mega Boxes are left out: sources disagree on what's in them (one list adds up to 105%).
+   - Prices change with updates: recheck when a new season or patch lands, and when a new brawler or Buffie set is added (`BUFT`).
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

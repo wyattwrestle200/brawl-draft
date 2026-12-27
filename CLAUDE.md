@@ -135,7 +135,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    words never matched. 223 simulated mishearings: 65% right (was 47%), 19% more in one tap, 6% wrong (was 9%).
    Fallback: the keyboard button, which uses the phone's own dictation.
 31. Patch watch's first alarm (Dec 23: Bea, Pierce, z 5.1) had no official notes behind it and Pierce slid gradually. The page only says
-   "balance change" when 3+ brawlers move together.
+   "balance change" when 3+ brawlers move within 12 hours of each other. (Until Dec 27 it counted 3 in a week, so Charlie a day later set off a false alarm.)
 32. **Bot games on ladder** (Dec 23: `ladder_scrape.py`, workflow "Ladder scrape", every 5 days, data on the `ladder-data` branch; `bot_model.py` →
    `bots.json`; `renderBg`, `bgNext` in Push). 18,628 ladder games with every player looked up; a player whose BATTLE LOG returns 404 is a bot. Checked on 162 of them: level 1,
    0 trophies, 0 wins, one brawler (typical real opponent: 68,000 trophies). Their player PAGE does load, so checking `/players/{tag}` finds nothing.
@@ -147,7 +147,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - `brawl_sync.py` looks up his own opponents (`xb`/`xn` in the ladder history) from Dec 23 on. Other players' tags are never saved.
    - Parties of three get fewer: 12-14% after a win and ~38% after two losses, solo 19-23% and 54-72% (70,000 games, bots spotted by trophies).
    - His first 22 checked games had 0 bots with about 4 expected (~1 in 100 by luck). Rechecked the right way, still 0. `bgMe` scales his chance
-     by his own count (10 games of "normal" added). If it stays far off at 60+ games, find out why.
+     by his own count (10 games of "normal" added). Settled by Dec 27: 36 bots in 269 checked games (he went 35-1), 133-100 against real players.
    - Bots pick some brawlers more (Rosa, Shelly, El Primo, Nita), so raw opponent win rates lie: Rosa 23% overall, 50% when a real player has her.
      Tested taking bot games out of the ladder model (they can be spotted from trophies alone: enemy spread under 25% and the same average as
      your team, not at 2000+; 97% caught). Ratings move up to 4 points (Brock, Shelly, Piper up), top list the same, unseen real games

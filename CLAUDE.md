@@ -6,7 +6,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 ## How it runs
 - `.github/workflows/update.yml` runs every 30 min and queues its own next run (GitHub's cron is unreliable).
   Steps: `brawl_sync.py` (his account, rank, rotation) → `brawl_collect.py` (top players' battle logs) →
-  `patch_watch.py` (balance changes) → `train_lw.py` once a day, or right after a balance change → `peer_collect.py` (ordinary players) → `map_fx.py` (weaker lobbies by map) → `tool/build.py --data data.json` → Pages deploy.
+  `patch_watch.py` (balance changes) → `train_lw.py` then `train_nx.py` once a day, or right after a balance change → `peer_collect.py` (ordinary players) → `map_fx.py` (weaker lobbies by map) → `tool/build.py --data data.json` → Pages deploy.
   Full collection (every ~6 h) and training go by time since the last one (`last_full.json`, `last_train.json`), not by
   the clock: start times drift ~16 s a run and a clock window got skipped on Dec 21.
 - `.github/workflows/deploy-page.yml` republishes `tool/index.html` + `tool/pwa/*` within a minute of a push.
@@ -180,6 +180,23 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
      only on made-up text: the logged-in page hasn't been seen. Cards may show amounts next to icons, with no item name to copy.
    - brawlnetwork.com and brawlqr.com list the daily gift but block AI crawlers in robots.txt, so nothing is read from them. The app only reminds and links.
    - `SHGL` has this season's 10 gems (ends Jan 7, 2027 08:00 UTC). Add the new one when a season starts.
+
+37. **New pick logic** (Dec 27, `train_nx.py`, needs torch CPU, ~4 min; runs after `train_lw.py`, whose tables stay if it loses or fails). One model learns from Ranked rounds and
+   real 3v3 trophy games together, with a 16-number style profile per brawler for matchups and strengths that change with trophies; 4 copies averaged. It
+   writes the same tables as before, but `h` and `s` are relative to what people actually pick, so `b` means strength against the usual field.
+   - 48,121 untouched Legendary rounds: log loss 0.6760 to 0.6743 (z 5.5), winners called 57.45% to 57.84%. About 10% more than the old model knew.
+   - Draft choices, judged by a model trained on the other half of the games (7,200 positions, his Power 11s): random 47.1%, most popular 51.4%, old logic 55.4%,
+     new 56.0% (+0.58 +-0.04 a round). Playing out 300 endings added nothing over one sum (`fldZ`: average matchup with the picks still to come), so the look-ahead is
+     gone. "Hard to counter" is shown, not scored.
+   - Rare picks aren't overrated any more (0-0.5% picks: said 44.6%, won 43.9%), so the loss breakdown uses a 0.5% limit instead of 1.5%.
+   - Ladder: 51,444 games of unseen players 0.6301 to 0.6218, but mostly from matchups, which you don't know before queueing. For choosing your own brawler it's ~15% more.
+   - Tried and no better: neural network on top, weighting recent games more, more copies.
+38. **Push win chance** = bot chance x 0.93 + the rest x chance against real players (`pushEst`: `p` with bots, `real` without). `kitZ` = power level and Buffies,
+   `myFit` = his edge on real games (bot games left out), `pAt(t)` = the same at another trophy count, used by `gamesTo`. Lists by map show `real`; Autopilot shows `p`.
+   - Bots depend on power level (`bots.json` `pw`; log loss on unseen players 0.469 to 0.455): under 250 trophies ~80% on Power 1-6, 33% on Power 11. Two losses in a row on the SAME brawler at 250-999: more again.
+   - Push used to ignore brawlers under Power 9. They're his fastest trophies, so "Most trophies" now looks at everything he owns; prestige goals still need Power 9.
+   - Replay of 540 of his games in order: 0.6513 to 0.6433 log loss (+-0.0045). All of the gain is under 250 trophies (he won 23 of 23; old said 58%, new 71%). From 500 up the two are level.
+   - The cost of a level (0.2 log-odds from 500 trophies) is partly an estimate: people who bring low levels high up are better players, so raw numbers show nothing.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

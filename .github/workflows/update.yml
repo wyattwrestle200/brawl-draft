@@ -108,7 +108,14 @@ jobs:
           if [ "${{ inputs.train }}" = "true" ] || [ "$AGE" -ge 84600 ] || [ "${{ steps.patch.outputs.train }}" = "1" ] || [ ! -f lw.json ] || [ ! -f duels.json ]; then
             date -u +%s > last_train.json   # stamped on the attempt, so a failing one isn't repeated every 30 minutes
             pip install --quiet numpy scipy scikit-learn
-            timeout 1500 python3 train_lw.py --out lw.json --ladder lm.json || echo "Training failed; keeping the previous model"
+            cp lw.json lw.prev 2>/dev/null || true; cp lm.json lm.prev 2>/dev/null || true
+            timeout 900 python3 train_lw.py --out lw.json --ladder lm.json || echo "Training failed; keeping the previous model"
+            # The Dec 27 pick logic goes on top. If it can't run, yesterday's tables stay as long as they are under 3 days old.
+            if pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu && timeout 900 python3 train_nx.py | tee nx.log && grep -q '"nx": "\(shipped\|not shipped\)"' nx.log; then :; else
+              echo "::warning::train_nx.py did not finish"
+              for f in lw lm; do if [ -f "$f.prev" ] && python3 -c "import json,sys,datetime as d;x=json.load(open(sys.argv[1]));sys.exit(not(x.get('nx') and (d.datetime.now(d.timezone.utc)-d.datetime.fromisoformat(x['at'])).total_seconds()<216000))" "$f.prev"; then cp "$f.prev" "$f.json"; fi; done
+            fi
+            rm -f lw.prev lm.prev
           fi
 
       - name: Duels (start the daily scrape, and retrain when its data has landed)

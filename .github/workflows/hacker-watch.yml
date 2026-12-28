@@ -8,6 +8,10 @@ on:
       minutes:
         description: "How long to collect"
         default: "25"
+      redo:
+        description: "Count the newest days again"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,7 +39,7 @@ jobs:
       - name: Collect
         env:
           MINUTES: ${{ inputs.minutes }}
-        run: python3 hacker_watch.py --minutes "$MINUTES" --workers 12
+        run: python3 hacker_watch.py --minutes "$MINUTES" --workers 12 ${{ inputs.redo && '--redo' || '' }}
       - name: Save
         run: |
           rm -rf /tmp/out && mkdir -p /tmp/out && cp hackers.json /tmp/out/ && cd /tmp/out && git init -q -b hacker-data && git add -A

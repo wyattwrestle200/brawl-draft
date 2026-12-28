@@ -185,6 +185,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--minutes", type=float, default=25)
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--redo", action="store_true", help="count yesterday, and who went quiet three days ago, again")
     a = ap.parse_args()
     key, t0 = load_key(), time.time()
     with open("hackers.json", encoding="utf-8") as f:
@@ -199,6 +200,10 @@ def main():
             c[t] = max(r, c.get(t, 0))
     today = datetime.now(timezone.utc).strftime("%Y%m%d")
     days = H["days"]
+    if a.redo:
+        for d, k in ((add(today, -1), "look"), (add(today, -3), "quiet")):
+            print("before the redo:", d, k, days.get(d, {}).get(k), days.get(d, {}).get("dodge") if k == "look" else "")
+            days.get(d, {}).pop(k, None)
     # newest day first; a missed run is caught up on while the logs still reach back that far
     look = [d for d in (add(today, -1), add(today, -2)) if not days.get(d, {}).get("look") and d in seen][:2]
     quiet = [d for d in (add(today, -3), add(today, -4), add(today, -5)) if not days.get(d, {}).get("quiet") and d in seen][:2]

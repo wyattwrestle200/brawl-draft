@@ -229,6 +229,16 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
      5 matches (honest rate 13% by luck, so it must be measured, not assumed). A screen-watcher slowed to human speed passes both checks: the page says so. Which kind is common can't be told from public data.
    - Low-trophy accounts in Legendary+ lobbies: under 10,000 trophies 22% vanished, over 80,000 2%.
 
+42. **How matchmaking behaves** (Dec 28, 18,809 ladder lobbies with all six accounts, 312,478 Ranked matches of 36,893 players, 410,669 ladder games).
+   - Official: hidden MMR since Feb 2026 (wins and losses, total trophies, average brawler trophies); a team is matched on its highest member; speed before fairness off-peak; Ranked by Rank Score. Bots, underdog and streak bonuses stop at 2,000.
+   - Ladder lobbies are loose: with a 500-1,000 brawler, 36% of opponents are within 300 trophies and 42% are 500+ away. Players in a lobby share brawler trophies (0.36), 3v3 wins, level and best Ranked rank (all ~0.32) about equally.
+     What is known about a player explains only 15% of how good their opponents are.
+   - Teams aren't balanced: the gap between them is no smaller than a random split of the same six (1.39 vs 1.17, lobbies where the player searched is about average). Favourite's chance: median 61%, 70%+ in 1 match of 5. Calibrated.
+     Parties are the likely reason it is wider than random; they can't be seen in this data.
+   - No forced losses. Same player, results shuffled as the control: Ranked after two wins 52.3% vs 52.6%, after two losses 49.4% vs 50.4%. Ladder 2000+: 71.4 vs 70.3 and 55.6 vs 57.6, so streaks last slightly longer than luck.
+     Opponents' brawler trophies move +19 after two wins and -49 after two losses. Ranked: enemy rank moves 0.01.
+   - Ranked, share of enemies at your own rank / one off: Legendary I 84/14, II 80/19, III 66/31 (10% are Masters), Masters I 58/38. Rank numbers: 16 = Legendary I, 19 = Masters I. Off-rank enemies at Legendary I: 14% at 16-24 UTC, 19% at 4-8 UTC.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

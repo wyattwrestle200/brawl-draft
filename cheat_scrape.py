@@ -29,19 +29,25 @@ def main():
     ap.add_argument("--players", type=int, default=24000)
     ap.add_argument("--minutes", type=float, default=35)
     ap.add_argument("--workers", type=int, default=12)
+    ap.add_argument("--who", default="before", help="before: seen before the Dec 21 wave first; high: highest Ranked lobbies first, seen after it")
     a = ap.parse_args()
     key, t0 = load_key(), time.time()
-    groups = {}
+    groups, rank = {}, {}
     for fn, c in (("collected.json", "R"), ("collected_trophy.json", "T"), ("peer_ranked.json", "P"), ("peer_ladder.json", "L")):
         for g in load_store(fn).values():
             for t in g.get("as") or []:
                 groups.setdefault(t, set()).add(c + ("0" if g["t"][:8] < CUT else "1"))
+                if c == "P":
+                    rank[t] = max(rank.get(t, 0), max([x or 0 for x in (g.get("wt") or []) + (g.get("lt") or [])] or [0]))
     top = [t for t, s in groups.items() if s & {"R0", "R1", "T0"}]
     before = [t for t, s in groups.items() if "P0" in s and not s & {"R0", "R1", "T0"}]
     rest = [t for t, s in groups.items() if "P1" in s and not s & {"P0", "R0", "R1", "T0"}]
     random.seed(4)
     random.shuffle(before)
     random.shuffle(rest)
+    if a.who == "high":
+        rest.sort(key=lambda t: -rank.get(t, 0))
+        top, before = [], []
     todo = (top + before + rest)[:a.players]
     print(f"{len(groups)} players: {len(top)} top, {len(before)} ordinary seen before {CUT}, {len(rest)} only after. Reading {len(todo)}.", flush=True)
 

@@ -239,6 +239,15 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
      Opponents' brawler trophies move +19 after two wins and -49 after two losses. Ranked: enemy rank moves 0.01.
    - Ranked, share of enemies at your own rank / one off: Legendary I 84/14, II 80/19, III 66/31 (10% are Masters), Masters I 58/38. Rank numbers: 16 = Legendary I, 19 = Masters I. Off-rank enemies at Legendary I: 14% at 16-24 UTC, 19% at 4-8 UTC.
 
+43. **Hacker watch** (Dec 28, Wyatt's ask; `hacker_watch.py`, workflow "Hacker watch", started once a day by `update.yml` after 09:00 UTC, ~15 min; daily totals on the `hacker-data` branch → `hackers.json` →
+   `D.hack`; `renderHw`, `drawHw` at the bottom of the Ranked tab). Totals only: no tags, no names.
+   - `look`: level under 150 and Bea/Pierce/Charlie/Amber in 30%+ of the last Ranked rounds (8+ needed), blended over fixed rank shares: 16.0 per 1,000 on Dec 20, 9.0, 4.0, 3.6, 5.9, 4.9, 4.8 on Dec 26. The pattern was learned from the wave, so part of the
+     drop is built in; it fits only 83 of the 659 that vanished (13%). If cheaters change brawlers it goes blind: then update `FOUR` from the next wave and say so on the page.
+   - `quiet`: no game for two full days after being seen: 2.0-2.8% on normal days, 3.4 and 4.6% on Dec 20 and 21. Needs the same lag every day (Dec 26 looked like 6% only because it was read too early).
+   - `dodge`: extra wins per straight shooter for accounts under level 150, only from rounds played on the day itself. Old battle logs can't be used for past days: the logs that still show old days are mostly from people who stopped playing.
+   - Dec 20-27 come from the two scrapes (`hackers_seed.json`). Dec 27 counted again by the daily job: 29 of 7,852 against 30 of 6,100.
+   - `--redo` counts the newest days again. The history can't be rebuilt, so the workflow stops rather than start over if the branch can't be read.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

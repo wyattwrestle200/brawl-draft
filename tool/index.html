@@ -411,6 +411,12 @@ i.spark{display:none}
 .rkleg{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));font-size:11px;color:var(--mut);text-align:center}
 .rkfig{position:relative;height:260px;margin-top:10px}
 .rkln{stroke:var(--blu)}
+.hwfig{position:relative;height:330px;margin-top:10px;touch-action:pan-y;cursor:crosshair}.hwfig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hwfig text{font:500 12px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--paper);stroke-width:4px}.hwfig text.t{font-weight:650;fill:var(--ink)}
+.hwread{min-height:4.6em;margin:8px 0 0;font-size:14px}.hwodds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0 6px}
+.hwodds div{border:1px solid var(--line);border-radius:var(--r);padding:8px 10px}.hwodds .me{border-color:var(--blu);box-shadow:inset 0 0 0 1px var(--blu)}.hwodds b{display:block;font:700 17px/1.25 var(--disp)}.hwodds span{font-size:13px;color:var(--mut)}
+@media(min-width:700px){.hwread{min-height:1.6em}}
+@media(max-width:600px){.hwodds{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rkfig>svg{position:absolute;inset:0;width:100%;height:100%}
 .rkfig text{font:500 11px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
 .rkrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line)}
@@ -548,6 +554,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <section class="band view-rk" id="vRk"><div class="in">
 <h2>Ranked progress</h2>
 <div id="rkbox"><p class="note">Loading your Ranked record…</p></div>
+<div id="hwbox"></div>
 </div></section>
 <section class="band view-dz" id="vDz"><div class="in">
 <h2>Duels</h2>
@@ -1952,7 +1959,7 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var RK=null,LW=null,TR=null,PWT=null,DZ=null,BGM=null,LMF=null,STO=null,TC=null,LMD=null;
+var HWD=null,HWI=-1;var RK=null,LW=null,TR=null,PWT=null,DZ=null,BGM=null,LMF=null,STO=null,TC=null,LMD=null;
 function duRec(){const b=RK&&RK.du&&RK.du.b;if(!b)return"";const a=Object.entries(b).sort((x,y)=>y[1][0]-x[1][0]).slice(0,6);if(!a.length)return"";return` <br><b>Your Duels games:</b> ${a.map(([n,v])=>`${esc(n)} ${v[1]}–${v[0]-v[1]}`).join(", ")} <span class="s">(match results, shared by the three you brought)</span>`}
 const TEC=()=>LW&&LW.k?1/LW.k:.12;
 /* Results model: logistic fit on recent top-player Ranked games (top players plus Legendary lobbies; retrained nightly, shipped only if it passes a held-out check).
@@ -1992,7 +1999,7 @@ function rkMatches(G){const M=[];G.slice().sort((a,b)=>a.time<b.time?-1:1).forEa
 let m=l&&l.k===k&&l.w<2&&l.l<2&&rkT(g.time)-rkT(l.time)<9e5?l:null;if(!m){m={k,w:0,l:0,s:g.s,me:g.me,map:g.map,mode:g.mode,allies:g.allies,enemies:g.enemies};M.push(m)}m[g.result==="victory"?"w":"l"]++;m.time=g.time});
 M.forEach(m=>m.result=m.w>m.l?"victory":m.l>m.w?"defeat":"open");return M}
 const bo3=p=>p*p*(3-2*p);
-function renderRk(){if(S.view!=="rk")return;const box=$("rkbox");if(!box)return;const R=rkSeries();
+function renderRk(){if(S.view!=="rk")return;renderHw();const box=$("rkbox");if(!box)return;const R=rkSeries();
 if(!R){box.innerHTML=`<p class="note">No Ranked data yet. It arrives with the next sync of your account (the auto-update, or update.command on your Mac).</p>`;return}
 const c=R.cur,r=c.r,elo=c.elo,lo=RKT[r],hi=RKT[r+1],nx=RKN[r+1];const pct=lo!=null&&hi!=null?Math.max(0,Math.min(1,(elo-lo)/(hi-lo))):null;const toM=Math.max(0,RKT[19]-elo);
 const G=rkMatches(((RK.games)||[]).filter(g=>g.s===c.s)).filter(m=>m.result!=="open"),W=G.filter(g=>g.result==="victory").length,L=G.filter(g=>g.result==="defeat").length;
@@ -2014,6 +2021,36 @@ ${pct!=null&&nx?`<div class="rkbar" role="progressbar" aria-valuenow="${Math.rou
 <div class="rktwo"><div class="rkcard"><b>Your brawlers this season</b>${tbl(by(g=>g.me),"Brawler")}</div><div class="rkcard"><b>Maps this season</b>${tbl(by(g=>g.map),"Map")}</div></div>
 <p class="note" style="margin-top:12px">Updated ${esc(new Date(c.t).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}. Every sync of your account adds new Ranked matches here. The game only keeps your last 25 battles, so a sync after a long session keeps every game counted. Rank Score thresholds are the community table (Masters I from 8,250); your own rank and score come straight from your account.</p>`;
 renderReal();drawRkFig()}
+/* Hacker watch: daily totals from hacker_watch.py. days = [day, look per 1,000, its standard error, % who went quiet, ban wave?]. No single player is ever in here. */
+const hwDay=d=>new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))).toLocaleDateString([],{month:"short",day:"numeric",timeZone:"UTC"});
+function renderHw(){const box=$("hwbox");if(!box||S.view!=="rk")return;const H=HWD;if(!H||!H.now){box.innerHTML="";return}
+const now=H.now[0],pk=H.days.filter(d=>d[1]!=null).reduce((a,b)=>b[1]>a[1]?b:a),me=RK&&RK.snaps&&RK.snaps.length?RK.snaps[RK.snaps.length-1].r:0,lw=H.waves&&H.waves.length?H.waves[H.waves.length-1]:null;
+const say=H.dir==="up"?`Climbing again: it was ${Math.round(H.was)} in the days before.`:H.dir==="down"?`Falling: it was ${Math.round(H.was)} in the days before.`:lw?`No real change since the ban wave on ${hwDay(lw)}.`:"No real change lately.";
+const od=[16,17,18,19].map(r=>{const c=H.ranks&&H.ranks[r];if(!c||c[0]<800||!c[1])return"";const p=1-Math.pow(1-c[1]/c[0],5);return`<div class="${r===me?"me":""}"><span>${RKN[r]}${r===me?" (you)":""}</span><b>1 in ${Math.round(1/p)}</b><span>matches</span></div>`}).join("");
+const g=H.dodge,dz=g?(()=>{const v=g.lo[0]-g.hi[0],e=Math.hypot(g.lo[1],g.hi[1]);return v>3*e?`<b>Dodge check: still going on.</b> New accounts win ${v.toFixed(1)} points more than they should for every straight shooter they face. Dodge hacks do that.`:`<b>Dodge check: nothing clear${g.days<7?" yet":""}.</b> New accounts don't clearly beat straight shooters more than they should (last ${g.days} days). This one works on any brawler, so it still sees hackers who stop playing Bea.`})():"";
+box.innerHTML=`<div class="prest"><h3>Hacker watch</h3><p style="margin:4px 0 0"><b>About ${now<10?now.toFixed(1).replace(/\.0$/,""):Math.round(now)} in 1,000 Legendary and Masters players look like hackers.</b> The peak was ${Math.round(pk[1])} on ${hwDay(pk[0])}. ${say}</p>
+<p class="hwread" id="hwread" aria-live="polite"></p><div class="hwfig" id="hwfig" tabindex="0" role="group" aria-label="Hacker activity by day. Use the arrow keys to move between days."></div>
+${od?`<p style="margin:14px 0 0"><b>How often you meet an obvious one</b></p><div class="hwodds">${od}</div><p class="note">On either team, last ${H.rdays} days. Real odds are higher: this look fit only about 1 in 8 of the accounts that disappeared in the December ban wave.</p>`:""}
+${dz?`<p class="note" style="margin-top:8px">${dz}</p>`:""}
+<details class="more"><summary>How it's counted, and every day's numbers</summary><p class="note">A player "looks like a hacker" when the account is under level 150 and Bea, Pierce, Charlie or Amber are in 30%+ of their last Ranked rounds. That pattern comes from the accounts that disappeared on Dec 20 and 21, so part of the drop right after is built in. What to watch is whether it climbs back. An honest new Bea player can match too, so this only counts players and never names one. "Stopped playing" means no game for two full days, so it runs three days behind.</p>
+<div class="scroll"><table class="amt"><thead><tr><th>Day</th><th>Look like hackers, per 1,000</th><th>Stopped playing</th></tr></thead><tbody>${H.days.slice().reverse().map(d=>`<tr><td><b>${hwDay(d[0])}</b>${d[4]?" ban wave":""}</td><td>${d[1]==null?"–":d[1].toFixed(1)}</td><td>${d[3]==null?"not in yet":d[3].toFixed(1)+"%"}</td></tr>`).join("")}</tbody></table></div></details></div>`;
+const f=$("hwfig"),at=e=>{const r=f.getBoundingClientRect(),q=f._x;if(!q)return;let b=0;q.forEach((x,i)=>{if(Math.abs(x-(e.clientX-r.left))<Math.abs(q[b]-(e.clientX-r.left)))b=i});if(b!==HWI){HWI=b;drawHw()}};
+f.addEventListener("pointermove",at);f.addEventListener("pointerdown",at);f.addEventListener("keydown",e=>{const k=e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0;if(!k)return;e.preventDefault();HWI=Math.max(0,Math.min(H.days.length-1,(HWI<0?H.days.length-1:HWI)+k));drawHw()});drawHw()}
+function drawHw(){const el=$("hwfig"),H=HWD;if(!el||!H)return;const D=H.days,n=D.length,W=el.clientWidth||340,HT=el.clientHeight||330,ml=30,mr=8,a0=26,a1=182,b0=226,b1=HT-22,st=(W-ml-mr)/n,X=i=>ml+st*(i+.5);
+const nice=v=>{const p=Math.pow(10,Math.floor(Math.log10(v)));return[1,2,5,10].map(k=>k*p).find(k=>k>=v/2.5)},mx=(v,s)=>Math.max(s*2,Math.ceil(v/s)*s);
+const vA=Math.max(...D.map(d=>d[1]==null?0:d[1]+d[2])),sA=nice(vA),mA=mx(vA,sA),vB=Math.max(1,...D.map(d=>d[3]||0)),sB=nice(vB),mB=mx(vB,sB),YA=v=>a1-(a1-a0)*v/mA,YB=v=>b1-(b1-b0)*v/mB;
+if(HWI>=n)HWI=-1;const s=HWI<0?n-1:HWI;let g="";
+let w=-1;D.forEach((d,i)=>{if(d[4]&&w<0)w=i;if(w>=0&&(!d[4]||i===n-1)){const e=d[4]?i+1:i,x0=ml+st*w,x1=ml+st*e,m=(x0+x1)/2,r=m>W-60;g+=`<rect x="${x0}" y="${a0-6}" width="${x1-x0}" height="${b1-a0+6}" fill="var(--line)" opacity=".6"/><text x="${r?x1-4:x1+6}" y="${a0+19}" text-anchor="${r?"end":"start"}">Ban wave</text>`;w=-1}});
+for(let v=0;v<=mA+1e-9;v+=sA)g+=`<line x1="${ml}" x2="${W-mr}" y1="${YA(v)}" y2="${YA(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${YA(v)+4}" text-anchor="end">${+v.toFixed(2)}</text>`;
+for(let v=0;v<=mB+1e-9;v+=sB)g+=`<line x1="${ml}" x2="${W-mr}" y1="${YB(v)}" y2="${YB(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${YB(v)+4}" text-anchor="end">${+v.toFixed(2)}</text>`;
+g+=`<text class="t" x="0" y="12">Look like hackers, per 1,000 players</text><text class="t" x="0" y="${b0-13}">Suddenly stopped playing, %</text><line x1="${X(s)}" x2="${X(s)}" y1="${a0}" y2="${b1}" stroke="var(--line2)"/>`;
+const P=D.map((d,i)=>({d,i})).filter(o=>o.d[1]!=null);
+if(P.length>1)g+=`<path d="M${P.map(o=>X(o.i)+" "+YA(o.d[1]+o.d[2])).join("L")}L${P.slice().reverse().map(o=>X(o.i)+" "+YA(Math.max(0,o.d[1]-o.d[2]))).join("L")}Z" fill="var(--red)" opacity=".14"/><polyline points="${P.map(o=>X(o.i)+","+YA(o.d[1])).join(" ")}" fill="none" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/>`;
+P.forEach(o=>{if(n<=31||o.i===s)g+=`<circle cx="${X(o.i)}" cy="${YA(o.d[1])}" r="${o.i===s?6:4}" fill="var(--red)" stroke="var(--paper)" stroke-width="2"/>`});
+const bw=Math.max(2,Math.min(24,st-2));D.forEach((d,i)=>{if(d[3]==null){if(st>26)g+=`<text x="${X(i)}" y="${b1-5}" text-anchor="middle">…</text>`;return}const y=YB(d[3]),h=b1-y,r=Math.min(4,bw/2,h);g+=`<path d="M${X(i)-bw/2} ${b1}V${y+r}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}V${b1}Z" fill="var(--blu)" opacity="${i===s?1:.75}"/>`});
+const k=Math.max(1,Math.ceil(n/Math.max(2,Math.floor((W-ml)/58))));D.forEach((d,i)=>{if((n-1-i)%k)return;g+=`<text x="${i===n-1&&st<44?W-mr:X(i)}" y="${HT-5}" text-anchor="${i===n-1&&st<44?"end":"middle"}">${hwDay(d[0])}</text>`});
+el._x=D.map((_,i)=>X(i));el.innerHTML=`<svg viewBox="0 0 ${W} ${HT}" aria-hidden="true">${g}</svg>`;
+const d=D[s],R=$("hwread");if(R)R.innerHTML=`<b>${hwDay(d[0])}${d[4]?", ban wave":""}:</b> ${d[1]==null?"no count":`${d[1].toFixed(1)} in 1,000 look like hackers (give or take ${(2*d[2]).toFixed(1)})`}. ${d[3]==null?"Who stopped playing isn't known yet.":`${d[3].toFixed(1)}% suddenly stopped playing.`}`}
 function drawRkFig(){const el=$("rkfig");if(!el)return;const R=rkSeries();if(!R)return;const ss=R.ss;
 if(ss.length<2){el.innerHTML=`<p class="note" style="margin:0;padding-top:90px;text-align:center">Your Rank Score line starts after your next synced Ranked games.</p>`;return}
 const W=el.clientWidth||600,H=el.clientHeight||240,ml=86,mr=12,mt=12,mb=26;const t0=Date.parse(ss[0].t),t1=Date.parse(ss[ss.length-1].t)||t0+1;
@@ -2022,7 +2059,7 @@ const X=t=>ml+(W-ml-mr)*((t-t0)/Math.max(1,t1-t0)),Y=v=>mt+(H-mt-mb)*(1-(v-y0)/M
 let g="";for(const k in RKT){const v=RKT[k];if(v<y0||v>y1)continue;g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="${+k===19?2:1}" ${+k===19?'stroke-dasharray="6 4"':""}/><text x="${ml-8}" y="${Y(v)+4}" text-anchor="end">${RKN[k]}</text>`}
 const pts=ss.map(s=>`${X(Date.parse(s.t)).toFixed(1)},${Y(s.elo).toFixed(1)}`).join(" ");const last=ss[ss.length-1];
 el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rank Score this season">${g}<polyline points="${pts}" fill="none" class="rkln" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${X(Date.parse(last.t))}" cy="${Y(last.elo)}" r="6" fill="var(--yel)" stroke="var(--edge)" stroke-width="2.5"/><text x="${ml}" y="${H-6}">${new Date(t0).toLocaleDateString([],{month:"short",day:"numeric"})}</text><text x="${W-mr}" y="${H-6}" text-anchor="end">${new Date(t1).toLocaleDateString([],{month:"short",day:"numeric"})}</text></svg>`}
-if(typeof ResizeObserver==="function"){const rkRO=new ResizeObserver(()=>{if(S.view==="rk")drawRkFig()});setTimeout(()=>{const e=$("vRk");if(e)rkRO.observe(e)},0)}
+if(typeof ResizeObserver==="function"){const rkRO=new ResizeObserver(()=>{if(S.view==="rk"){drawRkFig();drawHw()}});setTimeout(()=>{const e=$("vRk");if(e)rkRO.observe(e)},0)}
 
 function applyData(D){let ch=false,news=false;if(!D||typeof D!=="object")return;
 if(D.rk&&Array.isArray(D.rk.snaps)){RK=D.rk;renderRk()}
@@ -2032,6 +2069,7 @@ if(D.duel&&D.duel.b){DZ=D.duel;ch=true}
 if(D.bots&&D.bots.q){BGM=D.bots;ch=true}
 if(D.maps&&D.maps.m){LMF=D.maps;ch=true}
 if(D.store){STO=D.store;ch=true}
+if(D.hack&&Array.isArray(D.hack.days)&&D.hack.days.length){HWD=D.hack;HWI=-1;renderHw()}
 if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
 if(D.tcurve&&D.tcurve.w){TC=D.tcurve;ch=true}
 if(D.lm&&D.lm.m){LMD=D.lm;ch=true}

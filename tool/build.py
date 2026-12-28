@@ -389,6 +389,14 @@ def main():
                 D["maps"] = MF
         except (OSError, ValueError, KeyError):
             pass
+        # How much cheating there is, day by day (hacker_watch.py, on the hacker-data branch)
+        try:
+            with open(os.path.join(ROOT, "hackers.json"), encoding="utf-8") as f:
+                HK = json.load(f)
+            if HK.get("v") == 1 and HK["view"].get("days"):
+                D["hack"] = dict(HK["view"], at=HK["at"])
+        except (OSError, ValueError, KeyError):
+            pass
         # Balance changes spotted from results (patch_watch.py)
         try:
             with open(os.path.join(ROOT, "patch.json"), encoding="utf-8") as f:

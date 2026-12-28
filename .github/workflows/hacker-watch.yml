@@ -1,0 +1,43 @@
+# Once a day (started by update.yml): how much cheating there is in Legendary and Masters, and whether a ban wave went through (hacker_watch.py).
+# Only daily totals are kept, on the "hacker-data" branch (one commit, replaced each time). No tags, no names.
+name: Hacker watch
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to collect"
+        default: "25"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hacker-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      BS_API_KEY: ${{ secrets.BS_KEY }}
+      BS_API_BASE: https://bsproxy.royaleapi.dev/v1
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore saved games and the history so far
+        run: |
+          mkdir -p /tmp/state && git fetch --depth 1 origin state && git archive FETCH_HEAD | tar -x -C /tmp/state
+          gunzip -c /tmp/state/peer_ranked.json.gz > peer_ranked.json && cp /tmp/state/lw.json .
+          # The history can't be rebuilt, so never start over by accident: only a branch that truly doesn't exist falls back to the first week in the repo.
+          if [ -n "$(git ls-remote origin refs/heads/hacker-data)" ]; then git fetch --depth 1 origin hacker-data && git show FETCH_HEAD:hackers.json > hackers.json; else cp hackers_seed.json hackers.json; fi
+      - name: Collect
+        env:
+          MINUTES: ${{ inputs.minutes }}
+        run: python3 hacker_watch.py --minutes "$MINUTES" --workers 12
+      - name: Save
+        run: |
+          rm -rf /tmp/out && mkdir -p /tmp/out && cp hackers.json /tmp/out/ && cd /tmp/out && git init -q -b hacker-data && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Hacker watch"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" hacker-data

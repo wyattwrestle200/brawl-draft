@@ -166,20 +166,12 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
      from "that day's maps" with four days of data.
    - Compare players only with themselves: raw win rates by mode mostly show who plays the mode.
 34. Element ids clash too: `#pmaps` was already the map picker. Grep ids, classes and functions before adding any.
-35. **Shop checker** (Dec 25: Shop tab; `shpOne` values one item, `shpDrop` the drops, `shpVer` the verdict, `shpRead` reads a typed offer). The API has no shop
-   data, so he types the offer. Rates checked Dec 25: 10 coins or 10 PP a gem (cross-check: a 1,000 coin + 2,000 PP buffie pull is shown as "300"), 5.5 credits,
-   33 bling; buffies 149/179/199; skins 29/79/149/199/299/499; $ at 170 gems for $9.99. An old calculator site says 5 PP a gem: outdated.
-   Drop odds are the official ones with the official swaps for owned items. Pass contents are Season 56's (57 expected the same).
-   - Values are for HIS account: owned things are 0, credits past the brawlers he's missing count a tenth, not-yet-usable abilities 0.35-0.7 (my estimate).
-   - Cosmetics only count if he ticks the box. Mega Boxes are left out: sources disagree on what's in them (one list adds up to 105%).
-   - Prices change with updates: recheck when a new season or patch lands, and when a new brawler or Buffie set is added (`BUFT`).
-36. **Supercell Store** (Dec 25: `store_watch.py`, every 6 h → `store.json`). Offers there only show after logging in with Supercell ID. Never store his login or a
-   session for it: the watcher reads only the public page (store bonus, Pass Plus head start, banner text; new lines show in the Shop tab for 5 days).
-   - Supercell's article on discounts has no item values. It says "18x" and "-78%" tags count the whole bundle, owned items included.
-   - `shpMany` reads several offers (one per line, or text copied from the store with a price ending each offer). The copied-text part was tested
-     only on made-up text: the logged-in page hasn't been seen. Cards may show amounts next to icons, with no item name to copy.
-   - brawlnetwork.com and brawlqr.com list the daily gift but block AI crawlers in robots.txt, so nothing is read from them. The app only reminds and links.
-   - `SHGL` has this season's 10 gems (ends Jan 7, 2027 08:00 UTC). Add the new one when a season starts.
+35. **The Shop tab was removed (Wyatt, Dec 28: "the tool is beginning to get a little crowded").** Its value checker and `store_watch.py` are in the git history before that day. Don't bring it back unasked.
+   Rates it used, if he asks about an offer in chat (checked Dec 25): 10 coins or 10 Power Points a gem, 5.5 credits, 33 bling; buffies 149/179/199 gems; $9.99 = 170 gems. Supercell's "18x" tags count things he already owns.
+   Supercell Store offers need a Supercell ID login: never store his login or a session for it. brawlnetwork.com and brawlqr.com block AI crawlers, so don't read them.
+36. **Layout** (Dec 28): five tabs that fit one phone row (Draft, Duels, Push, Ranked, Brawlers), each split into sections by `SUBS`/`applySub`: mark an element `data-in="tab:section"`.
+   No page should be longer than about two phone screens. A new feature goes into an existing section, folded, or replaces something; it doesn't get a new tab.
+   The Draft map list folds away once a map is tapped (`QOPEN`), and the voice button sits in its heading until then (`renderFlow` moves `#vbar`).
 
 37. **New pick logic** (Dec 27, `train_nx.py`, needs torch CPU, ~4 min; runs after `train_lw.py`, whose tables stay if it loses or fails). One model learns from Ranked rounds and
    real 3v3 trophy games together, with a 16-number style profile per brawler for matchups and strengths that change with trophies; 4 copies averaged. It
@@ -240,7 +232,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Ranked, share of enemies at your own rank / one off: Legendary I 84/14, II 80/19, III 66/31 (10% are Masters), Masters I 58/38. Rank numbers: 16 = Legendary I, 19 = Masters I. Off-rank enemies at Legendary I: 14% at 16-24 UTC, 19% at 4-8 UTC.
 
 43. **Hacker watch** (Dec 28, Wyatt's ask; `hacker_watch.py`, workflow "Hacker watch", started once a day by `update.yml` after 09:00 UTC, ~15 min; daily totals on the `hacker-data` branch → `hackers.json` →
-   `D.hack`; `renderHw`, `drawHw` at the bottom of the Ranked tab). Totals only: no tags, no names.
+   `D.hack`; `renderHw`, `drawHw` in Ranked > Hackers). Totals only: no tags, no names.
    - `look`: level under 150 and Bea/Pierce/Charlie/Amber in 30%+ of the last Ranked rounds (8+ needed), blended over fixed rank shares: 16.0 per 1,000 on Dec 20, 9.0, 4.0, 3.6, 5.9, 4.9, 4.8 on Dec 26. The pattern was learned from the wave, so part of the
      drop is built in; it fits only 83 of the 659 that vanished (13%). If cheaters change brawlers it goes blind: then update `FOUR` from the next wave and say so on the page.
    - `quiet`: no game for two full days after being seen: 2.0-2.8% on normal days, 3.4 and 4.6% on Dec 20 and 21. Needs the same lag every day (Dec 26 looked like 6% only because it was read too early).

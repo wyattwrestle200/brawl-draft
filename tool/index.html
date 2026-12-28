@@ -61,7 +61,6 @@ header p span{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600
 .tbar{grid-column:1/-1;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:6px}
 .tbar i{display:block;height:100%;background:var(--ink);transition:width .8s cubic-bezier(.2,.8,.2,1)}
 body[data-view=draft] .troph{display:none}
-body:not([data-view=setup]) header p{display:none}
 
 #dage.stale{color:var(--bad);font-weight:600}
 /* tabs */
@@ -334,16 +333,6 @@ i.spark{display:none}
 .rtcols li b{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:760px){.rtf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rtf label:first-child{grid-column:1/-1}.rtcols{grid-template-columns:minmax(0,1fr)}}
 .mfl{display:grid}.mfr{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.mfr:first-child{border-top:0}.mfr b{display:block;font-size:15px}.mfr small{color:var(--mut)}.mfr i{font:700 18px/1 var(--disp);font-style:normal}
-.shp{max-width:640px;display:grid;gap:14px}.shpv{border:1px solid var(--line2);border-radius:var(--R);padding:16px;background:var(--paper)}
-.shpv h3{margin:0;font:800 34px/1.05 var(--disp);letter-spacing:-.02em}.shpv p{margin:8px 0 0;font-size:15px;line-height:1.45}
-.shpm{position:relative;height:10px;border-radius:6px;background:var(--panel);margin:26px 0 24px}.shpm i{position:absolute;inset:0 auto 0 0;border-radius:6px}.shpm s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--mut);text-decoration:none}.shpm s::after{content:attr(data-l);position:absolute;top:18px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--mut);white-space:nowrap}.shpm em{position:absolute;bottom:14px;transform:translateX(-50%);font:700 14px/1 var(--disp);font-style:normal}
-.shpp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}.shpp .seg button{min-height:42px}
-.shpr{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.shpr .in2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:8px;align-items:center}.shpr b{font-size:15px}.shpr .gv{font:700 16px/1 var(--disp);font-variant-numeric:tabular-nums;text-align:right;min-width:44px}.shpr small{grid-column:1/-1;color:var(--mut);font-size:13px}
-.shpx{border:0;background:none;color:var(--mut);font-size:22px;width:40px;height:40px;cursor:pointer}
-.shpc{display:flex;flex-wrap:wrap;gap:6px}.shpc button{font:500 14px/1.2 Inter,sans-serif;min-height:42px;padding:6px 12px;border-radius:var(--r);border:1px solid var(--line2);background:var(--paper);color:var(--ink);cursor:pointer}.shp h4{margin:0 0 8px;font-size:14px}
-.shpg{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}.shpg>span{flex:1}.shpg small,.shpq small{display:block;color:var(--mut);font-size:13px}.shp>.shpg{border:1px solid var(--line);border-radius:var(--R);padding:10px 12px}.shpg a.btn{text-decoration:none}.shpg .btn[aria-pressed=true]{color:var(--good)}
-#shpf{display:grid;gap:8px}#shpf textarea{resize:vertical;min-height:64px}#shpf .btn{justify-self:start}.shpq{list-style:none;margin:0 0 10px;padding:0}.shpq button{width:100%;display:flex;gap:12px;align-items:center;justify-content:space-between;text-align:left;font:inherit;padding:10px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}.shpq i{font-style:normal;font-weight:650}.shpq em{font:700 20px/1 var(--disp);font-style:normal}
-.shpk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:40px}.shpk input{width:20px;height:20px}
 .bgn{margin:0 0 10px;font-size:15px}.bgn b{font:800 26px/1 var(--disp)}
 .bgt td,.bgt th{padding:7px 6px}.bgt .on{background:var(--yel);color:#111;font-weight:700;border-radius:4px}
 .grrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -436,12 +425,12 @@ i.spark{display:none}
 .vpan{flex:1 0 100%;padding-left:6px}.vpan[hidden],.vsug[hidden],#vqw[hidden]{display:none}.vpan>input{width:100%;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink)}.vpan label{display:flex;gap:8px;align-items:center;font-size:13px;min-height:36px}
 .vsug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.vsug button{font:600 14px/1 Inter,sans-serif;min-height:38px;padding:0 12px;border-radius:9px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
 .vtxt{min-width:0;font-size:13px;line-height:1.35}.vtxt b{font-size:12px}#vlog{color:var(--mut)}#vlog.ok{color:var(--ink)}
-body.hasv{padding-bottom:100px}body[data-view=iq] .vbar,body[data-view=push] .vbar,body[data-view=rk] .vbar,body[data-view=brw] .vbar,body[data-view=dz] .vbar,body[data-view=shop] .vbar{display:none}
+body.hasv{padding-bottom:100px}body[data-view=iq] .vbar,body[data-view=push] .vbar,body[data-view=rk] .vbar,body[data-view=brw] .vbar,body[data-view=dz] .vbar{display:none}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);max-width:min(520px,92vw);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;font-size:13px;font-weight:500;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.18)}
 
 /* views */
-.view-setup,.view-draft,.view-mock,.view-iq,.view-push,.view-brw,.view-rk,.view-dz,.view-shop,.home{display:none}
-body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=draft] .view-draft,body[data-view=mocksetup] .view-mock,body[data-view=iq] .view-iq,body[data-view=push] .view-push,body[data-view=brw] .view-brw,body[data-view=rk] .view-rk,body[data-view=dz] .view-dz,body[data-view=shop] .view-shop{display:block}
+.view-setup,.view-draft,.view-mock,.view-iq,.view-push,.view-brw,.view-rk,.view-dz,.home{display:none}
+body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=draft] .view-draft,body[data-view=mocksetup] .view-mock,body[data-view=iq] .view-iq,body[data-view=push] .view-push,body[data-view=brw] .view-brw,body[data-view=rk] .view-rk,body[data-view=dz] .view-dz{display:block}
 .view-setup+.view-setup{padding-top:0}
 
 /* motion: answers an action only */
@@ -463,7 +452,7 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 .turn.mine,.turn.ban{position:static}.turn.mine .opt{border-color:transparent}.btn.wide{width:100%;justify-content:center}
 .flow.mine #recwrap{order:0}.tile small{font:700 12px/1 var(--disp);color:var(--good)}
 .dbar{flex-wrap:nowrap}.dbar .btn{padding:0 11px;min-height:36px}.dbar span{flex:1 1 60px;min-width:0;font-weight:600;font-size:13px;line-height:1.25}.ans{margin:4px 0 0;font-size:13px;color:var(--mut)}.ans b{color:var(--good)}
-.pos{width:100%}.pos button{flex:1;min-height:44px;font-size:16px;padding:0}
+.seg.pos{width:100%}.seg.pos button{flex:1;min-height:44px;font-size:16px;padding:0}
 .more{border-top:1px solid var(--line);padding:14px 0}.more>summary{font:700 17px/1.3 var(--disp);cursor:pointer;min-height:32px}.mb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:14px}
 .ap{border:1px solid var(--ink);box-shadow:inset 0 0 0 1px var(--ink);border-radius:var(--R);background:var(--paper);padding:16px;margin-top:12px;max-width:640px}
 .aph{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}.aph h3{margin:0;font:700 16px/1.2 var(--disp)}
@@ -497,93 +486,105 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 .rgl{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}.rgl li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}.rgl small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}
 #lanes{margin-top:18px}.how{padding-left:18px;display:grid;gap:8px;font-size:15px}[hidden]{display:none!important}
 .vbar:not(.open){left:auto;width:auto;padding:6px;border-radius:16px}.vbar:not(.open) .vtxt{display:none}
+/* section switch under the tabs */
+.subn{padding-block:12px 0}.subn .in{max-width:none;display:flex;gap:2px;background:var(--panel);border-radius:10px;padding:3px}
+.subn button{flex:1 1 auto;font:600 13px/1.1 Inter,sans-serif;min-height:38px;padding:0 6px;border:0;border-radius:8px;background:none;color:var(--mut);cursor:pointer}
+.subn button[aria-pressed=true]{background:var(--paper);color:var(--ink);box-shadow:0 0 0 1px var(--line2)}
+body[data-view=draft]:not(.mock) .subn{display:none}
+.subn~section.band{padding-top:14px}
+.qmaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 14px;margin-top:10px}.qg{display:grid;gap:5px;align-content:start}
+.qmaps .qm{font-size:13px;color:var(--ink)}.qog{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;border-top:1px solid var(--line);padding-top:12px}.qog .qm{flex:1 0 100%;color:var(--mut)}.qog button{padding-inline:12px}
+.qs{margin-top:0;grid-template-columns:auto minmax(0,1fr) auto;align-items:center}.qs .mapsvg{width:44px;grid-row:auto}.qs h3 .note{display:block;font-weight:400;margin-top:2px}.qs .qrow{grid-column:1/-1}
+body:not(.qpicked) #vSetup,body.qpicked .home{display:none!important}
+.pmc{background:var(--paper);border:1px solid var(--line);border-radius:var(--R)}.pmc.old{opacity:.5}
+.pmc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:12px 14px;align-items:baseline}.pmc summary::-webkit-details-marker{display:none}
+.pmh b{font:700 16px/1.2 var(--disp)}.pmh small{display:block;font-size:12.5px;color:var(--mut)}.pmc em{font:500 12.5px/1.3 Inter,sans-serif}.pmc em.pos{color:var(--good)}.pmc em.neg{color:var(--bad)}
+.pmt{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px;color:var(--mut)}.pmt span{white-space:nowrap;color:var(--ink)}.pmt b{font-variant-numeric:tabular-nums}
+.pmb{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;padding:0 14px 14px;align-items:start}.pmb .mapsvg{width:56px}.pmb p{margin:0 0 6px}.pmb ol{margin:0;padding-left:20px;display:grid;gap:5px;font-size:14px}.pmb .s{color:var(--mut);font-size:12.5px}
+#vPush [data-in]>div:first-child>*,#hwbox>.prest,#iqreal>.prest,#upg>*,#brwpatch>*{margin-top:0}
+.brow{grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;min-height:42px}.brow .bs{grid-column:2;grid-row:1}.brow .bt{grid-column:3;grid-row:1}
+.bmore .bn{text-align:center;grid-column:1/-1}#brwback{display:none;margin-bottom:12px}
+.qhd{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}.qhd h2{flex:1 1 0;margin:0;font-size:21px}.qhd .vbar{position:static;margin:0;box-shadow:none;border:0;padding:0;gap:6px;z-index:auto;background:none}.qhd .vbar.open{flex:1 0 100%;width:100%;max-width:none}.qhd .vmic{width:42px;height:42px}
+.prest>h3{margin-top:0}.uph{display:flex;gap:8px;align-items:baseline}.uph .pos{margin-left:auto}
+@media(min-width:900px){.subn .in{width:min(100%,560px);margin-left:max(0px,calc((100% - 1200px)/2))}}
+#pushev{margin-top:0}#pushev>.note{margin:0 0 2px}
 /* narrow */
+@media(max-width:600px){#prseg{width:100%}#prseg button{flex:1;padding:0 4px;font-size:12.5px}.tcount b::after{content:none}.hgrid{flex-wrap:nowrap}.troph{width:auto!important;flex:0 1 190px}.tcount{min-width:0!important;width:100%}.tcount b{font-size:19px}.htxt{flex:1 1 auto}h1{font-size:20px;white-space:nowrap}header.band{padding-block:calc(env(safe-area-inset-top,0px) + 10px) 10px}
+.tabs .in{gap:0}.tabs button,.tabs button:first-child{flex:1 1 auto;padding:14px 2px 12px;text-align:center}
+.qmaps{grid-template-columns:repeat(2,minmax(0,1fr))}
+.prt th:nth-child(2),.prt td:nth-child(2),.prt th:nth-child(3),.prt td:nth-child(3),.prt th:nth-child(6),.prt td:nth-child(6){display:none}.prt td .s{display:block}}
+@media(max-width:760px){body.brwopen .brwlist,body.brwopen .brwtools,body.brwopen #brwnote,body:not(.brwopen) .brwdet{display:none}body.brwopen #brwback{display:inline-flex;align-items:center}}
 @media(max-width:820px){.recs,.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.brwgrid{grid-template-columns:minmax(0,1fr)}.brwdet{position:static;order:-1}.mu{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.rkhero,.rktwo{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"us them" "bans bans"}.slot{grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:8px 10px;min-height:54px}.slot .no,.slot .cl{display:none}.slot .nm{font-size:15px}.slot{min-height:40px!important;margin-bottom:4px}.board{gap:8px;margin-top:0}.col h3{margin-bottom:5px}.bans h3{display:none}.banbox{padding:6px}.banlist{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0}.banlist .ban{font-size:11px;min-height:30px;padding:3px;text-align:center}#bin{display:none}.turn{margin:8px 0}.picker{margin-top:4px}.flow{gap:12px}.grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:none}.tile{min-height:58px}.mb{grid-template-columns:minmax(0,1fr)}th,td{padding:6px 4px}
 .lane{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}.lane .ln,.lane .lv{grid-column:1/-1}.lane .lv{justify-self:start;order:-1}
 .mrow{grid-template-columns:minmax(0,1fr)}.tcount{min-width:0}.troph{width:100%}}
-@media(max-width:600px){.qmaps{grid-template-columns:repeat(3,minmax(0,1fr))}.qmaps .qm{grid-column:1/-1;padding-top:6px}.qs{grid-template-columns:minmax(0,1fr)}.qs .mapsvg{grid-row:auto;width:100px}}
 </style>
 <div id="boot" role="status" aria-label="Loading"><div class="bx"><div class="ring"></div><svg viewBox="80 100 352 320" aria-hidden="true"><defs><linearGradient id="bgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#2459e6"/></linearGradient><linearGradient id="bgR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6f73"/><stop offset="1" stop-color="#d9363c"/></linearGradient></defs><path class="bl" d="M120 150 H200 L268 384 H222 Z" fill="url(#bgB)"/><path class="rd" d="M392 150 H312 L244 384 H290 Z" fill="url(#bgR)"/><circle class="dot" cx="256" cy="150" r="38" fill="#ffcc1a"/></svg></div><p><b>Draft Helper</b>Loading the latest top-player games</p></div>
 <header class="band"><div class="in hgrid"><div class="htxt">
-<h1>Brawl Stars Draft Helper</h1>
-<p>Picks, bans and counters from <span id="hrn">77,844</span> top-player Ranked games and <span id="trn">325,929</span> ladder games, tuned against real results. Updates itself every 30 minutes. <span id="dage"></span></p></div>
+<h1>Draft Helper</h1>
+<p id="dage"></p></div>
 <div class="troph" id="troph" aria-label="Trophy progress"><div class="tstage" id="tstage"></div><div class="tcount"><b id="tnum">0</b><span id="tnext"></span><div class="tbar"><i id="tfill" style="width:0"></i></div></div></div>
 </div></header>
-<nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="dz">Duels</button><button data-t="mock">Mock draft</button><button data-t="iq">Brawl IQ</button><button data-t="rk">Ranked</button><button data-t="push">Push</button><button data-t="brw">Brawlers</button><button data-t="shop">Shop</button></div></nav>
+<nav class="tabs" id="tabs"><div class="in band" style="padding-block:0"><button data-t="live">Draft</button><button data-t="dz">Duels</button><button data-t="push">Push</button><button data-t="rk">Ranked</button><button data-t="brw">Brawlers</button></div></nav>
+<div class="subn band" id="subn"><div class="in" id="subs"></div></div>
 
 <section class="band view-setup" id="vQuick"><div class="in"><div class="pwbar" id="pwbar" hidden></div><div class="qcard">
-<h2>Match found? Tap the map</h2>
-<p class="note" style="margin:2px 0 10px">Your ban, first pick and counters show up right away. Nothing to type.</p>
-<p class="note qoff" id="qoff" hidden><b>Ranked is between seasons.</b> Last season's maps are gone. Season 52's maps appear here on their own once top players start playing them, usually within a few hours of the season opening. Until then, use Other map in any mode.</p>
-<div class="qmaps" id="qmaps"></div>
+<div id="qpick"><div class="qhd" id="qhd"><h2>Match found? Tap the map</h2></div>
+<p class="note qoff" id="qoff" hidden><b>Ranked is between seasons.</b> The new maps appear here on their own once top players start playing them, usually within a few hours of the season opening. Until then, pick the mode below.</p>
+<div class="qmaps" id="qmaps"></div></div>
 <div id="qsheet" aria-live="polite"></div>
 </div></div></section>
 <section class="band view-setup" id="vSetup"><div class="in"><div class="startcard">
-<h2>Draft it live</h2>
-<div class="setup">
-<div class="f" style="grid-column:1/-1"><label class="f" for="none">Mode</label><div class="seg" id="modes"></div></div>
-<label class="f">Map<select id="map"></select></label>
+<h3 class="ph3" style="margin:0 0 8px">Draft it live</h3>
+<div class="f"><label class="f" for="none">Which pick are you?</label><div class="seg pos" id="pos"></div></div>
+<div class="gobar"><button class="btn go" id="start">Start draft</button><button class="btn" id="fresh" hidden>Start a new one instead</button></div>
+<details class="more" style="margin-top:18px"><summary>Map layout, or a map from my own list</summary><div class="setup" style="margin-top:10px">
 <div class="mapbox"><div id="mapsv"></div><p class="mapl" id="mapl" style="margin:0"></p></div>
 <p class="note" id="mapn" style="grid-column:1/-1;margin:-4px 0 0"></p>
+<div class="f" style="grid-column:1/-1"><label class="f" for="none">Mode</label><div class="seg" id="modes"></div></div>
+<label class="f">Map<select id="map"></select></label>
 <label class="f" hidden>Map type<select id="style"><option value="mixed">Mixed</option><option value="open">Open, long sightlines</option><option value="walls">Lots of walls</option><option value="bush">Lots of bushes</option><option value="water">Water on the map</option></select></label>
-<div class="f" style="grid-column:1/-1"><label class="f" for="none">Which pick are you?</label><div class="seg pos" id="pos"></div></div>
 <div class="f" hidden><span class="note">Our team picks</span><div class="seg" id="side"><button data-v="A">First</button><button data-v="B">Second</button></div></div>
 <div class="f" hidden><span class="note">I pick</span><div class="seg" id="slot"><button data-v="0">1st</button><button data-v="1">2nd</button><button data-v="2">3rd</button></div></div>
-</div>
-<div class="gobar"><button class="btn go" id="start">Start draft</button><button class="btn" id="fresh" hidden>Start a new one instead</button></div>
+</div></details>
 </div></div></section>
 
 <section class="band view-mock" id="vMock"><div class="in"><div class="startcard">
-<h2>Mock draft</h2>
-<p style="max-width:70ch;margin:0 0 14px">Practice against bots that draft with the same data the helper uses. You make one ban and take your pick from your Power 11 brawlers. Suggestions stay hidden until the draft ends, then you get a Brawl IQ grade.</p>
+<p style="max-width:60ch;margin:0 0 14px">Practice against bots: one ban, one pick, no hints. You get a grade at the end.</p>
 <div class="setup"><div class="f" style="grid-column:1/-1"><span class="note">Mode</span><div class="seg" id="mkmode"></div></div><div class="f" style="grid-column:1/-1"><span class="note">Your pick position (1 and 4–5 are the first-pick team)</span><div class="seg" id="mkpos"></div></div></div>
 <div class="gobar"><button class="btn go" id="mkstart">Start mock draft</button><button class="btn" id="mkresume" hidden>Resume mock draft</button></div>
 </div></div></section>
 
 <section class="band view-brw" id="vBrw"><div class="in">
-<h2>Your brawlers</h2>
-<p class="note" id="brwnote"></p>
-<div id="upg"></div>
-<div id="brwpatch"></div>
+<div id="upg" data-in="brw:upg"></div>
+<div id="brwpatch" data-in="brw:chg"></div>
+<div data-in="brw:list"><p class="note" id="brwnote" style="margin:0"></p>
 <div class="brwtools"><input id="brwq" type="search" placeholder="Search brawlers" autocomplete="off"><div class="seg" id="brwf"><button data-v="own">Owned</button><button data-v="p11">Power 11</button><button data-v="all">All</button></div><select id="brws" aria-label="Sort by"><option value="tr">Sort: trophies</option><option value="pw">Sort: power</option><option value="wr">Sort: Ranked win rate</option><option value="nm">Sort: name</option></select></div>
-<div class="brwgrid"><div id="brwlist" class="brwlist"></div><div id="brwdet" class="brwdet" aria-live="polite"></div></div>
+<div class="brwgrid"><div id="brwlist" class="brwlist"></div><div id="brwdet" class="brwdet" aria-live="polite"></div></div></div>
 </div></section>
 <section class="band view-rk" id="vRk"><div class="in">
-<h2>Ranked progress</h2>
 <div id="rkbox"><p class="note">Loading your Ranked record…</p></div>
-<div id="hwbox"></div>
+<div id="hwbox" data-in="rk:hack"></div>
 </div></section>
 <section class="band view-dz" id="vDz"><div class="in">
-<h2>Duels</h2>
 <div id="dzbox"></div>
 </div></section>
-<section class="band view-shop" id="vShop"><div class="in">
-<h2>Is it worth it?</h2>
-<div id="shpbox"></div>
-</div></section>
 <section class="band view-push" id="vPush"><div class="in">
-<h2>Push trophies</h2>
-<div id="pauto"></div>
-<div id="plob"></div>
-<div id="pbots"></div>
-<p class="note" id="pushnote" style="margin-top:12px"></p>
-
-<div id="pprest"></div>
-<div id="prate"></div>
-<div id="pgrade"></div>
-<h3 class="ph3">Every map live now</h3>
-
+<div data-in="push:now"><div id="pauto"></div><div id="pbots"></div></div>
+<div data-in="push:goal"><div id="pprest"></div></div>
+<div data-in="push:team"><div id="prate"></div></div>
+<div data-in="push:maps">
 <div id="pushev" class="pev"></div>
 <details class="more"><summary>Look up any map</summary><div class="ppick"><h3>Tap the map you're playing</h3><p class="note">Works for any mode and map, live or not, with no sync needed.</p><div class="pmodes" id="pmodes"></div><div class="pmaps" id="pmaps"></div><div id="ppres"></div></div>
 </details>
+<details class="more"><summary>How good are these numbers?</summary><div id="pgrade"></div><p class="note" id="pushnote" style="margin-top:12px"></p><div id="plob"></div></details>
+</div>
 </div></section>
 <div class="vbar" id="vbar" hidden><button class="vmic" id="vmic" aria-pressed="false" aria-label="Voice input: tap to start or stop listening"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8.5 21h7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg></button><div class="vtxt"><b id="vst">Voice</b> <span id="vlog">Tap the mic (or press M) and say what happens: “they banned Brock and Mandy”, “enemy Piper”, “teammate Gray”, “I’m first pick”, or a map name.</span><div class="vsug" id="vsug" hidden></div></div><button class="vkb" id="vkb" aria-expanded="false" aria-controls="vpan" aria-label="Type or dictate with your keyboard"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14.5h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="vpan" id="vpan" hidden><input id="vin" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-label="Type or dictate brawlers" placeholder="ban brock mandy, enemy piper"><label id="vqw" hidden><input type="checkbox" id="vq"> Read back what it filled in</label></div></div>
 <section class="band view-iq" id="vIQ"><div class="in">
-<h2>Brawl IQ</h2>
-<p class="note">Grades the drafts you run in the app. Your real matches are on the Ranked tab.</p>
+
 <div id="iqsum"></div>
 <button class="btn" id="iqclr" hidden style="margin-top:14px">Clear IQ history</button>
 </div></section>
@@ -622,9 +623,10 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 <div><h2>How it decides</h2>
 <ul class="how"><li><b>Win chance</b> comes from one model trained every night on Ranked games from top players and from Legendary lobbies. It knows how strong each brawler is, on this map and mode, into each enemy, and next to each teammate.</li>
 <li><b>Your own record</b> moves it: a couple of games barely count, a few dozen count a lot.</li>
-<li><b>When enemies still have picks</b>, it plays out the rest of the draft dozens of times, guessing picks from what people at your rank take on that map.</li>
-<li><b>Bans</b> weigh how strong a brawler is here against how often enemies end up with it.</li>
-<li><b>How good is it?</b> On future games it calls about 57 of 100 rounds, and its percentages hold up: when it says 67%, about 68% win. Drafts tilt a match, they don't decide it.</li></ul>
+<li><b>When enemies still have picks</b>, it counts how each brawler does on average into what people at your rank usually take there.</li>
+<li><b>Bans</b> go mostly to brawlers that counter the picks you're likely to make, weighed by how often people take them.</li>
+<li><b>The data</b> is <span id="hrn">77,844</span> top-player Ranked games and <span id="trn">325,929</span> ladder games so far, updated every 30 minutes.</li>
+<li><b>How good is it?</b> On future games it calls about 58 of 100 rounds, and its percentages hold up: when it says 67%, about 68% win. Drafts tilt a match, they don't decide it.</li></ul>
 </div>
 </div>
 
@@ -748,7 +750,7 @@ const mapBan=n=>{const M=LD.maps[S.map];if(!M)return null;const r=M.b.find(x=>x[
 WF.h2h.forEach(r=>{H[r[0]+"|"+r[1]]=[r[2],r[3]]});
 WF.syn.forEach(r=>{SY[r[0]+"|"+r[1]]=[r[2],r[3]]});
 let S={own:{},md:"GG",map:"",style:"mixed",side:"A",slot:0,picks:["","","","","",""],bans:[],tgt:-1,custom:[],maps:null,ovr:{},ownf:"own",tap:"pick",cls:"all",games:[],imp:null,clr:0,hr:null,phase:"ban",view:"setup",hist:[],dec:null,iq:[],mock:false,mkMode:"R",mkPos:0,lvView:"setup"};
-try{const x=JSON.parse(localStorage.getItem("bsdh2")||"null");if(x){S=Object.assign(S,x);if(S.view==="meta")S.view="brw"}else{const o=JSON.parse(localStorage.getItem("bsdh")||"null");if(o&&o.own)S.own=o.own}}catch(e){}
+try{const x=JSON.parse(localStorage.getItem("bsdh2")||"null");if(x){S=Object.assign(S,x);if(S.view==="meta")S.view="brw";if(S.view==="shop")S.view="setup"}else{const o=JSON.parse(localStorage.getItem("bsdh")||"null");if(o&&o.own)S.own=o.own}}catch(e){}
 const save=()=>{try{localStorage.setItem("bsdh2",JSON.stringify(S))}catch(e){}};
 let BB={};
 const build=()=>{BB={};RAW.split(";").forEach(s=>{const[n,c,r]=s.split("|");BB[n]={n,c,r:+r}});S.custom.forEach(b=>{BB[b.n]=b})};
@@ -958,7 +960,11 @@ const PN={
 const PNV={y:["Data agrees","pny"],n:["Data disagrees","pnn"],"?":["Data unclear","pnq"],g:["Game plan","png"]};
 function pnHtml(map,md,open){const L=[...(PN[map]||[]),...(PN["*"+md]||[])];if(!L.length)return"";
 return`<details class="pn"${open?" open":""}><summary>Pro notes <span class="note">${L.length}</span></summary><ul>${L.map(([w,t,v,d])=>`<li><span class="pnv ${PNV[v][1]}">${PNV[v][0]}</span> ${esc(t)}${d?`<span class="pnd">${esc(d)}</span>`:""}<span class="pns">${esc(PRO[w])}</span></li>`).join("")}</ul></details>`}
-function renderQuick(){if(S.mock)return;$("qoff").hidden=!S.offseason;$("qmaps").innerHTML=Object.entries(POOL).map(([md,ms])=>`<span class="qm">${MODES[md]}</span>`+ms.map(m=>`<button data-md="${md}" data-m="${esc(m)}" aria-pressed="${S.map===m&&S.md===md}">${esc(m)}</button>`).join("")+`<button class="qoth" data-md="${md}" data-m="Other ${MODES[md]} map" aria-pressed="${S.map==="Other "+MODES[md]+" map"}">Other map</button>`).join("");
+/* The map list is open until a map is tapped (or said), then it folds away so the answer sits at the top of the screen. */
+let QOPEN=!(S.picks.some(Boolean)||S.bans.length);
+function renderQuick(){if(S.mock)return;if(S.view==="draft")QOPEN=false;$("qoff").hidden=!S.offseason;$("qpick").hidden=!QOPEN;$("qsheet").hidden=QOPEN;document.body.classList.toggle("qpicked",!QOPEN);
+$("qmaps").innerHTML=Object.entries(POOL).filter(x=>x[1].length).map(([md,ms])=>`<div class="qg"><span class="qm">${MODES[md]}</span>${ms.map(m=>`<button data-md="${md}" data-m="${esc(m)}" aria-pressed="${S.map===m&&S.md===md}">${esc(m)}</button>`).join("")}</div>`).join("")+`<div class="qog"><span class="qm">${S.offseason?"Pick the mode":"Map not listed? Pick the mode"}</span>${Object.entries(MODES).map(([md,l])=>`<button class="qoth" data-md="${md}" data-m="Other ${l} map" aria-pressed="${S.map==="Other "+l+" map"}">${l}</button>`).join("")}</div>`;
+if(QOPEN)return;
 if(!S.map||!((POOL[S.md]||[]).includes(S.map)||S.map==="Other "+MODES[S.md]+" map")){$("qsheet").innerHTML="";return}
 const own=names().filter(n=>ent(n).o&&ent(n).l>=11),key=S.map+"|"+own.join(",")+"|"+(S.hr?S.hr.n:0);let Q=QC[key];
 if(!Q){const c0={my:0,al:[],en:[],used:new Set()},first=own.map(n=>pickParts(n,c0)).sort((a,b)=>b.t-a.t).slice(0,6),topN=first.slice(0,3).map(r=>r.n);
@@ -970,12 +976,12 @@ const hd=hrH(dflt,x),bad=hd&&hd.g>=30&&hd.x<=-.012;if(x!==first[0].n&&!base)base
 if(best.n!==dflt){const hb=hrH(best.n,x);ct.push([x,sh,best.n,dflt,bad?hd.x:0,hb&&hb.g>=30?hb.x:null])}});
 Q=QC[key]={first:first.map(r=>r.n),bans:bans.map(r=>r.n),later,ct:ct.slice(0,7)}}
 let LQ=null;if(LWON()){if(!Q.lq){const c0={my:0,al:[],en:[],used:new Set()};Q.lq=own.map(n=>pickWin(n,c0)).sort((a,b)=>b.w-a.w).slice(0,8).map(x=>({n:x.n,ev:x.w}));exposeAll(Q.lq,c0)}LQ=Q.lq.filter(x=>!Q.bans.includes(x.n))}
-$("qsheet").innerHTML=`<div class="qs">${mapSvg(S.map,S.md)}<h3>${esc(S.map)} <span class="note" style="font-weight:400">${MODES[S.md]}</span></h3>
-<div class="qrow"><div class="qlab">Ban (never one of your own top picks)</div><div class="qbig qban">${Q.bans.map((n,i)=>`<span>${i?"<b>or</b>":""}${esc(n)}</span>`).join("")}</div></div>
-<div class="qrow"><div class="qlab">${LQ?"First pick: take the first one not banned":"First pick: take the first one not banned"}</div><div class="qbig">${LQ?LQ.slice(0,5).map((x,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(x.n)}${x.ex&&x.ex.tag==="hard"?'<em class="hcq">hard to counter</em>':""} <small data-cu="${Math.round(x.ev*100)}" data-suf="%">${Math.round(x.ev*100)}%</small></span>`).join(""):Q.first.map((n,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(n)}</span>`).join("")}</div>${LQ?(LQ[0].ex?`<p class="note" style="margin:4px 0 0">${LQ[0].ex.tag==="hard"?"Hard to counter. ":""}With ${esc(LQ[0].n)}, their best answer is ${esc(LQ[0].ex.best)}.${Q.bans.includes(LQ[0].ex.best)?" Banning it covers that.":""}</p>`:""):""}</div>
+$("qsheet").innerHTML=`<div class="qs">${mapSvg(S.map,S.md)}<h3>${esc(S.map)}<span class="note">${MODES[S.md]}</span></h3><button class="btn" id="qchg">Change map</button>
+<div class="qrow"><div class="qlab">Ban</div><div class="qbig qban">${Q.bans.map((n,i)=>`<span>${i?"<b>or</b>":""}${esc(n)}</span>`).join("")}</div></div>
+<div class="qrow"><div class="qlab">${LQ?"First pick: take the first one not banned":"First pick: take the first one not banned"}</div><div class="qbig">${LQ?LQ.slice(0,5).map((x,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(x.n)} <small data-cu="${Math.round(x.ev*100)}" data-suf="%">${Math.round(x.ev*100)}%</small></span>`).join(""):Q.first.map((n,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(n)}</span>`).join("")}</div>${LQ?(LQ[0].ex?`<p class="note" style="margin:4px 0 0">${LQ[0].ex.tag==="hard"?"Hard to counter. ":""}With ${esc(LQ[0].n)}, their best answer is ${esc(LQ[0].ex.best)}.${Q.bans.includes(LQ[0].ex.best)?" Banning it covers that.":""}</p>`:""):""}</div>
 <div class="qrow"><div class="qlab">Picking later: take the first one still open</div><div class="qbig">${Q.later.map((n,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(n)}</span>`).join("")}</div>
 <div class="qlab">Switch if they already took</div>${Q.ct.length?`<div class="qct">${Q.ct.map(([x,sh,a,d,bx,ax])=>`<span class="e">${esc(x)}</span><span class="s">${Math.round(sh*100)}% of games</span><span class="a">→ take <b>${esc(a)}</b>${a!==d?` over ${esc(d)}`:""}${bx?` <span class="s">(${esc(d)} does ${Math.abs(bx*100).toFixed(0)} pts worse vs them)</span>`:ax!==null&&ax>.01?` <span class="s">(+${(ax*100).toFixed(0)} pts vs them)</span>`:""}</span>`).join("")}</div>`:'<p class="note">None of their likely picks changes it. Stick to the list above.</p>'}</div>
-${pnHtml(S.map,S.md,true)}<div class="qgo"><button class="btn" id="qgo">Full draft on ${esc(S.map)}</button> <span class="note">For the third enemy pick onward, the full draft weighs all of them together.</span></div></div>`;{const qk=S.map+"|"+S.md+"|"+(LQ?1:0);if(renderQuick.qk!==qk){renderQuick.qk=qk;const qs=document.querySelector("#qsheet .qs");if(qs){popIn(qs);countUp(qs)}}}}
+${pnHtml(S.map,S.md,false)}</div>`;{const qk=S.map+"|"+S.md+"|"+(LQ?1:0);if(renderQuick.qk!==qk){renderQuick.qk=qk;const qs=document.querySelector("#qsheet .qs");if(qs){popIn(qs);countUp(qs)}}}}
 
 
 
@@ -1063,116 +1069,14 @@ const pwT=t=>new Date(Date.UTC(+t.slice(0,4),+t.slice(4,6)-1,+t.slice(6,8),+t.sl
 function pwOf(n){return PWT&&LW&&LW.chg&&n in LW.chg?(PWT.changes||[]).find(c=>c.n===n):null}
 function renderPatch(){const C=PWT&&PWT.changes?PWT.changes.slice().sort((a,b)=>Math.abs(b.d)-Math.abs(a.d)):null,box=$("brwpatch"),bar=$("pwbar"),mine=n=>ent(n).o&&ent(n).l>=9;
 const wait=C&&C.some(c=>!(LW&&LW.chg&&c.n in LW.chg)),used=wait?"The new numbers reach your picks within about an hour.":"Your picks already use the new numbers.";
-if(bar){const F=(C||[]).filter(c=>Date.now()-pwT(c.t)<7*864e5),nm=L=>L.slice(0,4).map(c=>esc(c.n)).join(", ")+(L.length>4?` and ${L.length-4} more`:""),up=F.filter(c=>c.d>0),dn=F.filter(c=>c.d<0);bar.hidden=!F.length;
-const big=F.some(a=>F.filter(b=>Math.abs(pwT(b.t)-pwT(a.t))<=12*36e5).length>=3);bar.innerHTML=F.length?`<b>${big?"Likely balance change":"Results shifted"} since ${pwD(F.map(c=>c.t).sort().pop())}</b>${up.length?`<span><i class="pos">Better</i> ${nm(up)}</span>`:""}${dn.length?`<span><i class="neg">Worse</i> ${nm(dn)}</span>`:""}<small>${big?"":"Too few moved at the same time to call it a patch. "}${used}</small>`:""}
-if(!box)return;if(!C){box.innerHTML="";return}
+if(bar){const F=(C||[]).filter(c=>Date.now()-pwT(c.t)<7*864e5),nm=L=>L.slice(0,4).map(c=>esc(c.n)).join(", ")+(L.length>4?` and ${L.length-4} more`:""),up=F.filter(c=>c.d>0),dn=F.filter(c=>c.d<0);const big=F.some(a=>F.filter(b=>Math.abs(pwT(b.t)-pwT(a.t))<=12*36e5).length>=3);bar.hidden=!big;bar.innerHTML=big?`<b>Likely balance change since ${pwD(F.map(c=>c.t).sort().pop())}</b>${up.length?`<span><i class="pos">Better</i> ${nm(up)}</span>`:""}${dn.length?`<span><i class="neg">Worse</i> ${nm(dn)}</span>`:""}<small>${used}</small>`:""}
+if(!box)return;if(!C){box.innerHTML='<p class="note">Nothing checked yet. It fills in with the next update.</p>';return}
 if(!C.length){const d=Math.max(1,Math.min(21,Math.round((Date.now()-pwT(PWT.from||PWT.since))/864e5)));box.innerHTML=`<div class="meta"><div class="metah"><b>Patch watch</b><span class="note">No balance change spotted in the last ${d} day${d===1?"":"s"} of Ranked games. When one hits, this lists who got better or worse, usually within a day.</span></div></div>`;return}
 box.innerHTML=`<div class="meta"><div class="metah"><b>Patch watch</b><span class="note">Changes in win rate that chance can't explain, from Ranked rounds. ${used} Brawlers few people play can take longer to show.</span></div><div class="scroll"><table class="amt"><thead><tr><th>Brawler</th><th>Win rate</th><th>Since</th><th>Rounds</th></tr></thead><tbody>${C.map(c=>`<tr><td><b>${esc(c.n)}</b>${mine(c.n)?"":' <span class="note">not ready</span>'}</td><td><span class="${c.d>0?"pos":"neg"}">${c.d>0?"+":"\u2212"}${Math.abs(c.d).toFixed(1)} points</span></td><td>${pwD(c.t)}</td><td>${Number(c.g).toLocaleString()}</td></tr>`).join("")}</tbody></table></div></div>`}
 function trendSvg(n){const s=trStat(n);if(!s)return"";const W=260,H=64,pts=s.ser,ok=pts.filter(v=>v!=null);if(ok.length<2)return"";
 const lo=Math.min(.42,...ok),hi=Math.max(.58,...ok),X=i=>6+(W-12)*i/(pts.length-1),Y=v=>H-8-(H-16)*(v-lo)/(hi-lo);
 const d=pts.map((v,i)=>v==null?"":`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).filter(Boolean).join(" ");
 return`<h4>Trend, last 21 days</h4><div class="kv"><span>Win rate <b>${(s.wr*100).toFixed(1)}%</b> <span class="${s.dw>=0?"pos":"neg"}">${s.dw>=0?"+":""}${(s.dw*100).toFixed(1)}</span></span><span>Pick rate <b>${(s.pr*100).toFixed(1)}%</b> <span class="${s.dp>=0?"pos":"neg"}">${s.dp>=0?"+":""}${(s.dp*100).toFixed(1)}</span></span></div><svg class="trsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Win rate in 3-day steps"><line x1="6" x2="${W-6}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="var(--line2)" stroke-dasharray="3 3"/><polyline points="${d}" fill="none" stroke="var(--blu)" stroke-width="2"/></svg><p class="note" style="margin:2px 0 0">Win rate in 3-day steps; the dashed line is 50%.</p>`}
-/* ---------- Shop checker (Dec 25) ----------
-   Gem values, checked Dec 25: 10 coins or 10 Power Points a gem (a December shop screenshot shows a 1,000 coin + 2,000 PP buffie
-   pull "marked down from 300"), about 5.5 credits (1,900 = 349 gems) and 33 bling a gem. Buffies 149/179/199, skins 29 to 499.
-   "Worth to you" is lower than the shop's own maths: credits, brawlers and abilities you already have, or can't use yet, count for
-   little, and cosmetics count for nothing unless you want them. Thresholds: fair price is 1x, real shop deals are 2x and up. */
-const SHPT={coin:["Coins",5000],pp:["Power Points",2000],hc:["Hypercharge"],buf:["Buffie"],cred:["Credits",500],bling:["Bling",1000],gem:["Gems",80],br:["Brawler"],skin:["Skin"],gad:["Gadget"],sp:["Star power"],gear:["Gear"],lvl:["Power levels"],star:["Starr Drops",1],leg:["Legendary Starr Drops",1],hcd:["Hypercharge Starr Drops",1],chaos:["Chaos Drops",1],ultra:["Ultra Chaos Drops",1],kres:["Resource Keys",1],kbuf:["Buffie Keys",1],kskin:["Skin Keys",1],kbr:["Brawler Keys",1],cosm:["Pins, sprays, icons",1]};
-const SHPO={buf:[["r","Random pull"],["g","Gadget"],["s","Star power"],["h","Hyper"]],skin:[["29","Rare (29)"],["79","Super Rare (79)"],["149","Epic (149)"],["199","Mythic (199)"],["299","Legendary (299)"],["499","Hypercharge (499)"]],br:[["349","Mythic (349)"],["169","Epic (169)"],["699","Legendary (699)"],["79","Super Rare (79)"],["29","Rare (29)"]],gear:[["100","Super Rare"],["150","Epic"],["200","Mythic"]],lvl:[["11","to Power 11"],["10","to Power 10"],["9","to Power 9"]]};
-const SHPN=["hc","buf","br","gad","sp","gear","lvl"],SHPG=170/9.99;
-const shpS=()=>S.shp||(S.shp={p:"",c:"gem",it:[],want:false});
-/* How soon could you use something at this Power level? */
-const shpUse=(n,need)=>{const x=ent(n);return !x.o?[.3,`you don't own ${n} yet`]:(x.l||1)>=need?[1,""]:(x.l||1)>=need-2?[.7,`${n} is Power ${x.l}, needs ${need}`]:[.35,`${n} is only Power ${x.l}, needs ${need}`]};
-function shpAcc(){const N=names(),O=N.filter(n=>ent(n).o),m=N.length-O.length,k=O.length||1,cap=(v,a)=>Math.min(a,v||0);
-return{m,have:O.length,need:m*1900,ga:1-O.reduce((a,n)=>a+cap(ent(n).gc,2),0)/(2*k),sp:1-O.reduce((a,n)=>a+cap(ent(n).sc,2),0)/(2*k),hc:1-O.reduce((a,n)=>a+cap(ent(n).hc,1),0)/k,
-hu:O.filter(n=>!ent(n).hc&&ent(n).l>=9).length/(O.filter(n=>!ent(n).hc).length||1)}}
-/* Average contents of the drops, official odds with the official swaps for things you already have. [progress gems, cosmetic gems] */
-function shpDrop(A){const cr=c=>A.m*1900>c?c/5.5:c/5.5*.1,bl=b=>[0,b/33],nw=A.m/((A.have+A.m)||1),bw=(g,f)=>nw*g+(1-nw)*cr(f),G=A.ga*100+(1-A.ga)*50,P=A.sp*200+(1-A.sp)*100,H=A.hc*500*(.4+.3*A.hu)+(1-A.hc)*100;
-const rare=.4186*5+.3256*2.5+.0233*cr(10),sr=.4238*10+.3311*5+.0331*cr(30),ep=.2222*20+.2222*10+.0556*cr(150),my=.1111*50+.1852*G+.2222*20+.0741*cr(150)+.1037*bw(169,500)+.0296*bw(349,1000),lg_=.4268*P+.1829*H+.1829*bw(169,500)+.061*bw(349,1000)+.0244*bw(699,1000);
-const cSR=.516*10+.403*5+.04*cr(30),cE=.4444*20+.4444*10+.1111*cr(150),cM=.15*50+.25*G+.3*20+.1*cr(150)+.14*bw(169,500)+.04*bw(349,1000),U=.2674*bw(349,1000)+.107*bw(699,1000)+.2674*H+.2674*149;
-return{star:.5*rare+.28*sr+.15*ep+.05*my+.02*lg_,leg:lg_,hcd:H,chaos:1.58*(.52*cSR+.28*cE+.12*cM+.06*lg_+.02*U),ultra:U}}
-/* One line of an offer: list = shop price in gems, you = progress worth to you, cos = cosmetics, note = why they differ */
-function shpOne(i,A,D){const q=Math.max(0,+i.q||0),n=i.n,x=n?ent(n):{},o=i.o;
-switch(i.k){case"coin":return{list:q/10,you:q/10};case"pp":return{list:q/10,you:q/10};case"gem":return{list:q,you:q};
-case"bling":return{list:q/33,you:0,cos:q/33,note:"only buys cosmetics"};
-case"cred":{const use=Math.min(q,A.need);return{list:q/5.5,you:use/5.5+(q-use)/5.5*.1,note:A.m===0?"you own every brawler":q>A.need?`you're only missing ${A.m} brawler${A.m>1?"s":""}`:""}}
-case"br":{const v=+o||349;return n&&x.o?{list:v,you:0,note:`you already have ${n}`}:{list:v,you:v,note:n?`you don't have ${n} yet`:"pick which brawler"}}
-case"hc":{if(!n)return{list:500,you:500,note:"pick which brawler"};if(x.hc||x.h)return{list:500,you:0,note:`${n} already has it`};const[u,w]=shpUse(n,11);return{list:500,you:500*u,note:w||`${n} is ready for it`}}
-case"gad":{if(!n)return{list:100,you:100,note:"pick which brawler"};if((x.gc||0)>=2)return{list:100,you:0,note:`${n} already has both`};const[u,w]=shpUse(n,7);return{list:100,you:100*u*((x.gc||0)?.5:1),note:w||((x.gc||0)?"a second one, you can only use one at a time":"")}}
-case"sp":{if(!n)return{list:200,you:200,note:"pick which brawler"};if((x.sc||0)>=2)return{list:200,you:0,note:`${n} already has both`};const[u,w]=shpUse(n,9);return{list:200,you:200*u*((x.sc||0)?.5:1),note:w||((x.sc||0)?"a second one, you can only use one at a time":"")}}
-case"gear":{const v=+o||100,g=(x.gr||[]).length;if(!n)return{list:v,you:v,note:"pick which brawler"};const[u,w]=shpUse(n,g?10:8);return{list:v,you:v*u*(g>=2?.3:1),note:g>=2?`${n} already has ${g} gears`:w}}
-case"buf":{const v={r:149,g:149,s:179,h:199}[o||"r"],b=n&&(S.buf||{})[n]||{};if(!o||o==="r")return{list:149,you:149,note:"the shop may say 300, but you can pick one yourself for 149"};if(!n)return{list:v,you:v,note:"pick which brawler"};
-if(!BUFT[n])return{list:v,you:0,note:`${n} has no Buffies in the app's list`};if(b[o])return{list:v,you:0,note:`${n} already has it`};const have=o==="g"?x.gc:o==="s"?x.sc:x.hc,t={S:1,A:.9,B:.75,C:.6,D:.45}[BUFT[n]]||.75,[u,w]=shpUse(n,9);return{list:v,you:v*t*(have?u:.5*u),note:have?w||`${n}'s Buffies are ${BUFT[n]} tier`:`${n} doesn't have the ${o==="g"?"gadget":o==="s"?"star power":"hypercharge"} it upgrades`}}
-case"lvl":{const to=+o||11;let c=0,p=0;if(!n)return{list:0,you:0,note:"pick which brawler"};for(let l=(x.l||1)+1;l<=to;l++){c+=UPC[l];p+=UPP[l]}return{list:(c+p)/10,you:(c+p)/10,note:c?`from Power ${x.l||1}: ${c.toLocaleString()} coins, ${p.toLocaleString()} PP`:`${n} is already Power ${x.l}`}}
-case"skin":return{list:+o||149,you:0,cos:+o||149,note:"looks only"};case"cosm":return{list:9*q,you:0,cos:9*q,note:"looks only"};
-case"star":case"leg":case"hcd":case"chaos":case"ultra":return{list:D[i.k]*q,you:D[i.k]*q,note:`about ${D[i.k]<10?D[i.k].toFixed(1):Math.round(D[i.k])} each on average for your account`};
-case"kres":return{list:200*q,you:200*q,note:"take the 2,000 coins"};case"kbuf":return{list:199*q,you:199*q,note:"any Buffie you pick"};case"kskin":return{list:199*q,you:0,cos:199*q,note:"looks only"};
-case"kbr":return{list:175*q,you:Math.min(q,2*A.m)*175,note:A.m?`you're only missing ${A.m} brawler${A.m>1?"s":""}`:"you own every brawler"}}return{list:0,you:0}}
-function shpSum(s){const A=shpAcc(),D=shpDrop(A);let cu=A.need;const R=s.it.map(i=>{if(i.k!=="cred")return shpOne(i,A,D);const v=shpOne(i,{...A,need:cu},D);cu=Math.max(0,cu-(+i.q||0));return v}),t=k=>R.reduce((a,r)=>a+(r[k]||0),0);
-const cost=s.c==="usd"?(+s.p||0)*SHPG:+s.p||0,you=t("you"),cos=t("cos"),V=you+(s.want?cos:0);return{R,list:t("list"),you,cos,V,cost,r:cost>0?V/cost:0}}
-function shpVer(s,T){if(!s.it.length)return null;if(s.p==="")return{h:"What's the price?",t:"Type what it costs to get a verdict.",c:""};const g=x=>Math.round(x).toLocaleString(),is=s.c==="usd"?`$${s.p} (the same as buying ${g(T.cost)} gems)`:`${g(T.cost)} gems`,top=Math.floor(T.V/1.75);
-if(T.cost&&s.it.some(i=>SHPN.includes(i.k)&&!i.n&&!(i.k==="buf"&&(!i.o||i.o==="r"))))return{h:"Which brawler?",t:"Pick it below. It's worth nothing if you already have it.",c:"",flat:1};
-if(!T.cost)return{h:"Free. Take it.",t:"",c:"good"};
-if(s.c==="usd"&&s.it.every(i=>i.k==="gem")){const k=T.V/(+s.p);return{h:k>=20.5?"Good gem price":k>=15?"Normal gem price":"Bad gem price",t:`${k.toFixed(1)} gems per dollar. The regular packs give 15 (smallest) to 20 (biggest), and the Supercell Store adds about 10%.`,c:k>=20.5?"good":k<15?"bad":"",flat:1}}
-if(T.V<1&&T.cos>0)return{h:"Looks only",t:`It won't help you win. The usual price is about ${g(T.cos)} gems, so ${T.cost<T.cos*.9?`this is ${Math.round(100-100*T.cost/T.cos)}% off`:T.cost<=T.cos*1.1?"this isn't a discount":"this is more than usual"}. Buy it only if you really like it.`,c:""};
-const sb=s.c==="usd"&&STO&&STO.bonus?` Buy it on the Supercell Store instead of in the game for a +${STO.bonus}% bonus${STO.pass&&s.it.some(i=>i.k==="kbuf")?` (Pass Plus starts ${STO.pass}% done)`:""}.`:"",w=`Worth about ${g(T.V)} gems to you, for ${is}.`,lim=top>=5?` A good price would be ${s.c==="usd"?`$${(top/SHPG).toFixed(2)}`:`${g(top)} gems`} or less.`:"";
-if(T.r>=3)return{h:"Buy it",t:w+` That's ${T.r.toFixed(1)}x what you pay.`+sb,c:"good"};if(T.V<1)return{h:"Skip it",t:"There's nothing in it you can use. "+(T.R.find(x=>x.note)||{note:""}).note.replace(/^./,c=>c.toUpperCase())+".",c:"bad",flat:1};if(T.r>=1.75)return{h:"Good deal",t:w+` That's ${T.r.toFixed(1)}x what you pay.`+sb,c:"good"};
-if(T.r>=1.25)return{h:"Only if you need it",t:w+" A small discount. Better offers come around often."+lim,c:""};
-return{h:T.V<T.cost*.6?"Overpriced":"Skip it",t:w+(T.V<T.cost*.95?" You'd get more by spending those gems on coins.":T.V<=T.cost*1.05?" That's just the normal price, no deal.":" That's barely better than the normal price.")+lim,c:"bad"}}
-/* "5000 coins, 2000 pp and Fang hypercharge for 79 gems", typed or dictated */
-function shpRead(txt){let t=" "+String(txt).toLowerCase().replace(/(\d),(\d{3})\b/g,"$1$2").replace(/(\d+(?:\.\d+)?)\s*k\b/g,(_,a)=>+a*1000)+" ",out={it:[]};const NM=names().slice().sort((a,b)=>b.length-a.length);
-NM.forEach(n=>{const k=n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,"\\$&");t=t.replace(new RegExp(`(^|[^a-z0-9])${k}(?:'s)?(?![a-z0-9])`,"g"),(_,a)=>`${a}@${names().indexOf(n)}@`)});
-let m=t.match(/\$\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:dollars|bucks|usd)/);if(m){out.p=m[1]||m[2];out.c="usd";t=t.replace(m[0]," ")}else if((m=t.match(/(?:for|costs?|price(?: is)?|at)\s+(\d+)\s*(?:gems?)?(?!\s*(?:coins?|gold|pp|power|credits?|bling|starr?|chaos|drops?))/)||[...t.matchAll(/(\d+)\s*gems?\b/g)].pop())){out.p=m[1];out.c="gem";t=t.replace(m[0]," ")}else if(/\bfree\b/.test(t)){out.p="0";out.c="gem"}
-const ps=t.match(/(brawl )?pass plus|brawl pass/);if(ps){out.it=JSON.parse(JSON.stringify(SHPE[/plus/.test(ps[0])?4:3][1].it));return out}
-let last="";t.split(/,|\+|\n|&|;|\band\b|\bplus\b|\bwith\b/).forEach(g=>{const nm=g.match(/@(\d+)@/),num=(g.replace(/@\d+@/g," ").replace(/power\s*(?:level\s*)?(?:9|10|11)\b/,"").match(/\d+/)||[])[0];let n=nm?names()[+nm[1]]:"";const T=(re,k,o)=>{if(!re.test(g))return false;const it={k};if(SHPN.includes(k)){if(!n)try{const b=vparse(g.replace(/hyper ?charges?|buff(?:ie|y|ies)|gadgets?|star powers?|gears?|random/g," ").replace(/^/,"enemy ")).find(x=>x.t==="br");if(b)n=b.n}catch(e){}it.n=n||last;if(o)it.o=o}else if(SHPT[k][1]!=null)it.q=num||SHPT[k][1];if(k==="skin")it.o=o||"149";out.it.push(it);if(n)last=n;return true};
-const rar=/legendary/.test(g)?"299":/mythic/.test(g)?"199":/super rare/.test(g)?"79":/\brare/.test(g)?"29":/hyper/.test(g)?"499":"149";
-T(/resource key/,"kres")||T(/buff(ie|y|ies) key/,"kbuf")||T(/skin key/,"kskin")||T(/brawler key/,"kbr")||T(/ultra/,"ultra")||T(/chaos/,"chaos")||T(/hyper ?charge (starr?|drop)/,"hcd")||T(/legendary (starr?|drop)/,"leg")||T(/starr? drops?/,"star")||T(/buff(ie|y|ies)/,"buf",/random|pull|claw/.test(g)?"r":/gadget/.test(g)?"g":/star/.test(g)?"s":/hyper/.test(g)?"h":"r")||T(/skin/,"skin",rar)||T(/hyper ?charge/,"hc")||T(/gadget/,"gad")||T(/star ?power/,"sp")||T(/gear/,"gear",/mythic/.test(g)?"200":/epic/.test(g)?"150":"100")||T(/power (?:level )?(9|10|11)\b|max(ed)? out/,"lvl",(g.match(/power (?:level )?(9|10|11)\b/)||[])[1]||"11")||T(/power ?points?|\bpp\b/,"pp")||T(/coins?|\bgold\b/,"coin")||T(/credits?/,"cred")||T(/bling/,"bling")||T(/\bgems?\b/,"gem")||T(/pins?\b|sprays?|icons?/,"cosm")||(nm&&/brawler|unlock/.test(g)?T(/./,"br","349"):0);if(nm)last=names()[+nm[1]]});return out}
-/* Free things on the Supercell Store. The daily gift resets at 08:00 UTC. The season gems are listed until the season ends. */
-const shgDay=()=>Math.floor((Date.now()-288e5)/864e5),SHGL=[["d","Today's free gift","Changes every day at "+new Date(288e5).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}),0],["g57","10 free gems","Once this season, until Jan 7",Date.UTC(2027,0,7,8)],["hs","20 free gems","For adding the store to your Home Screen, once",0]];
-const shgHas=k=>{const g=S.shg||{};return k==="d"?g.d===shgDay():!!g[k]};
-function shgSet(k){const g=S.shg||(S.shg={});if(k==="d")g.d=shgHas("d")?0:shgDay();else g[k]=!g[k];save();shpDraw()}
-/* Several offers at once: one per line, or text copied from the store, where each offer ends with its price */
-function shpMany(txt){const L=String(txt).split(/\n|;/).map(x=>x.trim()).filter(Boolean),ok=o=>o.it.length&&o.p!=null,one=L.map(x=>({...shpRead(x),txt:x}));if(L.length<2)return one.filter(o=>o.it.length||o.p!=null);
-if(one.filter(ok).length>=2&&one.filter(ok).length>=L.length*.6)return one.filter(ok);
-const out=[];let buf=[];const pr=x=>{const m=x.match(/^(?:only\s*)?\$\s*(\d+(?:\.\d+)?)$|^(\d+\.\d\d)\s*(?:usd|\$)?$/i);return m?+(m[1]||m[2]):/^(free|claim)$/i.test(x)?0:null};
-for(let i=0;i<L.length;i++){const v=pr(L[i]);if(v==null){if(!/^[-+]?\d+\s*%|^\d+x$|^x\d+$|off$|value$|bonus$|^new!?$|left$|^ends/i.test(L[i]))buf.push(L[i]);continue}let p=v;while(i+1<L.length&&pr(L[i+1])!=null)p=Math.min(p,pr(L[++i]));
-const t=buf.join("\n").replace(/(\d[\d,]*)\s*\n\s*(?=[a-z])/gi,"$1 "),o=shpRead(t.split("\n").filter(x=>/\d/.test(x)||!/coins?|power ?points?|credits?|bling|gems?/i.test(x)).join("\n").replace(/(\d[\d,]*)\s*gems?\b/gi," "));const gm=t.match(/(\d[\d,]*)\s*gems?\b/i);if(gm)o.it.push({k:"gem",q:gm[1].replace(/,/g,"")});if(o.it.length)out.push({it:o.it,p:String(p),c:"usd",txt:t.replace(/\n/g,", ")});buf=[]}
-return out.length?out:[{...shpRead(L.join(", ")),txt:L.join(", ")}]}
-const shpTxt=o=>o.it.map(i=>{const k=(SHPT[i.k]||[""])[0],op=SHPO[i.k],w=op&&(op.find(x=>x[0]===i.o)||[])[1];return i.q!=null?`${(+i.q||0).toLocaleString()} ${k}`:`${i.n?i.n+" ":""}${i.k==="buf"?(i.o&&i.o!=="r"?w+" ":"random ")+"Buffie":i.k==="lvl"?w:i.k==="skin"?w.replace(/ \(.*/,"")+" skin":k.toLowerCase()}`}).join(" + ");
-function shpRank(){const M=S.shm||[];if(M.length<2)return"";const R=M.map((o,i)=>{const s={...o,want:S.shp&&S.shp.want},T=shpSum(s),v=shpVer(s,T)||{h:"",c:""};return{o,i,r:T.cost?T.r:1e9,v}}).sort((a,b)=>b.r-a.r);
-return`<div><h4>Your offers, best first</h4><ol class="shpq">${R.map(({o,i,r,v})=>`<li><button type="button" data-m="${i}"><span><b>${esc(shpTxt(o))}</b><small>${o.c==="usd"&&+o.p?"$"+esc(String(o.p)):+o.p?`${esc(String(o.p))} gems`:"Free"} · <i style="color:var(--${v.c||"mut"})">${v.h}</i></small></span><em>${r>1e8?"free":r.toFixed(1)+"x"}</em></button></li>`).join("")}</ol><button type="button" class="btn" id="shpmc">Clear this list</button></div>`}
-const SHPE=[["Hypercharge, 79 gems",{p:"79",c:"gem",it:[{k:"hc",n:""}]}],["Buffie pull, 79 gems",{p:"79",c:"gem",it:[{k:"buf",o:"r"}]}],["Resource Key, 79 gems",{p:"79",c:"gem",it:[{k:"kres",q:1}]}],["Brawl Pass",{p:"8.99",c:"usd",it:[{k:"coin",q:9500},{k:"pp",q:2500},{k:"kres",q:1},{k:"gem",q:50},{k:"cred",q:2500},{k:"kbr",q:1},{k:"kskin",q:1},{k:"bling",q:3200}]}],["Brawl Pass Plus",{p:"12.99",c:"usd",it:[{k:"coin",q:12500},{k:"pp",q:4000},{k:"kres",q:2},{k:"kbuf",q:1},{k:"gem",q:150},{k:"cred",q:2500},{k:"kbr",q:2},{k:"kskin",q:2},{k:"bling",q:4700}]}]];
-function shpOut(){const s=shpS(),T=shpSum(s),v=shpVer(s,T),b=$("shpv");if(!b)return;const col=v&&v.c?`var(--${v.c})`:"var(--ink)",W=x=>Math.min(100,x/4*100),show=v&&T.cost>0&&!v.flat&&!(T.V<1&&T.cos>0);
-b.innerHTML=v?`<h3 style="color:${col}">${v.h}</h3>${v.t?`<p>${v.t}</p>`:""}${show?`<div class="shpm" role="img" aria-label="${T.r.toFixed(1)} times what you pay"><i style="width:${Math.max(2,W(T.r))}%;background:${v.c?col:"var(--yel)"}"></i><em style="left:${Math.max(6,Math.min(94,W(T.r)))}%">${T.r.toFixed(1)}x</em><s style="left:25%" data-l="normal price"></s><s style="left:43.75%" data-l="good"></s><s style="left:75%" data-l="great"></s></div>`:""}${T.list>T.V*1.3+5&&show?`<p class="note">On paper it adds up to about ${Math.round(T.list).toLocaleString()} gems. The rest is stuff you already have, can't use yet, or that's looks only.</p>`:""}`:`<h3>Check an offer</h3><p>Tell me what's in it and what it costs.</p>`;
-document.querySelectorAll("#shpl .shpr").forEach((e,i)=>{const x=T.R[i];if(!x)return;e.querySelector(".gv").textContent=Math.round(x.you+(s.want?x.cos||0:0)).toLocaleString();e.querySelector("small").textContent=x.note||""});const w=$("shpw");if(w)w.hidden=!(T.cos>0)}
-function renderShp(){if(S.view!=="shop")return;const box=$("shpbox"),s=shpS();if(!box)return;if(box.contains(document.activeElement)&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)&&$("shpl")){shpOut();return}shpDraw()}
-function shpDraw(){const box=$("shpbox"),s=shpS(),own=names().slice().sort((a,b)=>a.localeCompare(b));
-const nw=(STO&&STO.new||[]).map(x=>esc(x[0]));
-box.innerHTML=`<div class="shp">${shgHas("d")?"":`<div class="shpg"><span><b>Today's free store gift</b><small>Not ticked off yet</small></span><a class="btn" href="https://store.supercell.com/brawlstars" target="_blank" rel="noopener">Open store</a><button type="button" class="btn" data-g="d">Got it</button></div>`}${nw.length?`<div class="shpg"><span><b>New on the Supercell Store page</b><small>${nw.join("<br>")}</small></span></div>`:""}<div class="shpv" id="shpv" aria-live="polite"></div>
-<form id="shpf"><label class="f">Type or paste offers, one per line<textarea id="shpt" rows="2" autocomplete="off" enterkeyhint="go" placeholder="5000 coins for 79 gems"></textarea></label><button class="btn go" type="submit">Check</button></form>
-${shpRank()}
-<div class="shpp"><label class="f">Price<input type="text" inputmode="decimal" id="shpp" value="${esc(String(s.p))}" placeholder="79"></label><div class="seg" id="shpu"><button type="button" data-c="gem" aria-pressed="${s.c!=="usd"}">Gems</button><button type="button" data-c="usd" aria-pressed="${s.c==="usd"}">Dollars</button></div></div>
-<div id="shpl">${s.it.map((i,j)=>{const T=SHPT[i.k];if(!T)return"";const nm=SHPN.includes(i.k)&&!(i.k==="buf"&&(!i.o||i.o==="r")),op=SHPO[i.k];return`<div class="shpr" data-i="${j}"><div class="in2"><b>${T[0]}</b>${T[1]!=null?`<input type="text" inputmode="numeric" data-f="q" aria-label="How many ${T[0]}" value="${esc(String(i.q??""))}">`:op?`<select data-f="o" aria-label="Kind of ${T[0]}">${op.map(([v,l])=>`<option value="${v}"${String(i.o||op[0][0])===v?" selected":""}>${l}</option>`).join("")}</select>`:""}${nm?`<select data-f="n" aria-label="Brawler" style="${T[1]==null&&!op?"":"grid-column:1/-1"}"><option value="">Which brawler?</option>${own.map(n=>`<option${i.n===n?" selected":""}>${esc(n)}</option>`).join("")}</select>`:""}</div><span class="gv"></span><button type="button" class="shpx" data-x="${j}" aria-label="Remove ${T[0]}">×</button><small></small></div>`}).join("")}</div>
-<label class="shpk" id="shpw" hidden><input type="checkbox" id="shpwc"${s.want?" checked":""}>I want the skin or cosmetics, so count them</label>
-<button type="button" class="btn" id="shpadd"${s.it.length?"":" hidden"}>Save to compare${(S.shm||[]).length===1?" (1 saved)":""}</button>
-<div><h4>Add what's in it</h4><div class="shpc" id="shpa">${Object.keys(SHPT).map(k=>`<button type="button" data-k="${k}">${SHPT[k][0]}</button>`).join("")}</div></div>
-<div><h4>Common ones</h4><div class="shpc" id="shpe">${SHPE.map((x,i)=>`<button type="button" data-e="${i}">${x[0]}</button>`).join("")}${s.it.length?'<button type="button" data-e="clr">Clear</button>':""}</div></div>
-<div><h4>Free on the Supercell Store</h4>${SHGL.filter(x=>!x[3]||x[3]>Date.now()).map(([k,a,b])=>`<div class="shpg"><span><b>${a}</b><small>${b}</small></span><button type="button" class="btn" data-g="${k}" aria-pressed="${shgHas(k)}">${shgHas(k)?"Claimed ✓":"Got it"}</button></div>`).join("")}<p class="note" style="margin:8px 0 0"><a href="https://store.supercell.com/brawlstars" target="_blank" rel="noopener">Open the Supercell Store</a> and log in with your Supercell ID to claim them.</p></div>
-<details class="more"><summary>How it's worked out</summary><p class="note">Normal shop prices: 1 gem = 10 coins, 10 Power Points, 33 Bling or about 5.5 credits. A hypercharge is 5,000 coins, so 500 gems. Dollars are turned into gems at the $9.99 pack (170 gems). The store's own "18x" and "-78%" tags count everything in the bundle, even what you already have. This doesn't. ${STO?`Store page last checked ${new Date(STO.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}.`:""} Then it's adjusted to your synced account: what you already own is worth 0, and things for brawlers you haven't leveled count for less. Drops use the official odds, with the swaps you'd get for things you already have. How much less is my estimate. Brawl Pass contents are last season's, so check the amounts. Prices from December 2026.</p></details></div>`;shpOut();
-$("shpf").onsubmit=e=>{e.preventDefault();const v=$("shpt").value.trim();if(!v)return;const M=shpMany(v);let o=M[0]||{it:[]};if(M.length>1){S.shm=(S.shm||[]).concat(M).filter((x,i,a)=>a.findIndex(y=>shpTxt(y)===shpTxt(x)&&y.p===x.p)===i).slice(-20);o=M.map(x=>({x,r:shpSum({...x,want:s.want}).r})).sort((a,b)=>b.r-a.r)[0].x}
-if(!o.it.length&&o.p==null){$("shpt").value="";$("shpt").placeholder="Didn't catch that. Try: 2000 coins for 79 gems";return}if(o.it.length)s.it=JSON.parse(JSON.stringify(o.it));if(o.p!=null){s.p=o.p;s.c=o.c}else if(o.it.length)s.p="";document.activeElement&&document.activeElement.blur();save();shpDraw()};
-$("shpt").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();$("shpf").requestSubmit()}};
-box.querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>shgSet(b.dataset.g));
-box.querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{const o=JSON.parse(JSON.stringify(S.shm[+b.dataset.m]));s.it=o.it;s.p=o.p;s.c=o.c||"gem";save();shpDraw();$("shpv").scrollIntoView({block:"center",behavior:"smooth"})});
-if($("shpmc"))$("shpmc").onclick=()=>{S.shm=[];save();shpDraw()};
-$("shpadd").onclick=()=>{if(!s.it.length||s.p==="")return;S.shm=(S.shm||[]).filter(x=>!(shpTxt(x)===shpTxt(s)&&x.p===s.p)).concat({it:JSON.parse(JSON.stringify(s.it)),p:s.p,c:s.c}).slice(-20);save();shpDraw()};
-$("shpp").oninput=e=>{s.p=e.target.value.replace(/[^\d.]/g,"");save();shpOut()};
-$("shpu").onclick=e=>{const c=e.target.dataset.c;if(!c)return;s.c=c;save();document.querySelectorAll("#shpu button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===c));shpOut()};
-$("shpwc").onchange=e=>{s.want=e.target.checked;save();shpOut()};
-$("shpa").onclick=e=>{const k=e.target.dataset.k;if(!k)return;const i={k};if(SHPT[k][1]!=null)i.q=SHPT[k][1];else if(SHPO[k])i.o=k==="skin"?"149":SHPO[k][0][0];if(SHPN.includes(k)){const l=s.it.slice().reverse().find(x=>x.n);i.n=l?l.n:""}s.it.push(i);save();shpDraw()};
-$("shpe").onclick=e=>{const k=e.target.dataset.e;if(k==null)return;const x=k==="clr"?{p:"",c:"gem",it:[]}:JSON.parse(JSON.stringify(SHPE[+k][1]));Object.assign(s,{want:false},x);save();shpDraw();$("shpv").scrollIntoView({block:"center",behavior:"smooth"})};
-$("shpl").oninput=e=>{const r_=e.target.closest(".shpr"),f=e.target.dataset.f;if(!r_||!f)return;const i=s.it[+r_.dataset.i];i[f]=f==="q"?e.target.value.replace(/[^\d]/g,""):e.target.value;save();if(f==="o"&&i.k==="buf"){e.target.blur();shpDraw()}else shpOut()};
-$("shpl").onclick=e=>{const x=e.target.dataset.x;if(x==null)return;s.it.splice(+x,1);save();shpDraw()}}
 /* ---------- Upgrade guide ----------
    Costs (current game): Power 2..11 take 20,30,50,80,130,210,340,550,890,1440 Power Points and 20,35,75,140,290,480,800,1250,1875,2800 coins;
    gadget 1000, star power 2000, gear 1000, hypercharge 5000 coins; buffies 149 (gadget) / 179 (star power) / 199 (hypercharge) gems.
@@ -1182,7 +1086,7 @@ $("shpl").onclick=e=>{const x=e.target.dataset.x;if(x==null)return;s.it.splice(+
 const UPP=[0,0,20,30,50,80,130,210,340,550,890,1440],UPC=[0,0,20,35,75,140,290,480,800,1250,1875,2800];
 const UPDP={lvl:.015,g1:.015,g2:.005,s1:.02,s2:.005,h:.025,gear:.007};
 function upgUse(n,pushTop,rankTop){const x=ent(n),why=[];let U=5;const lg=(RK&&RK.lad&&RK.lad.b&&RK.lad.b[n])?RK.lad.b[n][0]:0,r=myRec(n,S.map),rg=r?r.rg:0;
-if(lg+rg){U+=1.5*(lg+rg);why.push(`${lg+rg} games tracked`)}
+if(lg+rg){U+=1.5*(lg+rg);why.push(`${lg+rg} game${lg+rg===1?"":"s"} tracked`)}
 const t=x.tr||0;if(t>=1000&&t<2000){U+=30;why.push(`${(2000-t).toLocaleString()} from Prestige 2`)}else if(t>=700&&t<1000){U+=15;why.push(`${1000-t} from Prestige 1`)}
 if(pushTop.has(n)){U+=20;why.push("a best push right now")}if(rankTop.has(n)){U+=15;why.push("a top Ranked pick for you")}return{U,why}}
 function upgOptions(){const L=liveEvents(),pushTop=new Set(),rankTop=new Set();const own=names().filter(n=>ent(n).o);
@@ -1206,21 +1110,21 @@ const C=+R.c||0,P=+R.p||0,Gm=+R.g||0,has=R.c!==""||R.p!=="";
 const main=O.filter(o=>!o.gems).sort((a,b)=>b.eff-a.eff),gem=O.filter(o=>o.gems).sort((a,b)=>b.eff-a.eff);
 let c=C,pp=P;const plan=[];if(has)for(const o of main){if(plan.length>=6)break;if(o.coins<=c&&o.pp<=pp&&!plan.some(q=>q.n===o.n&&/^Power/.test(q.what)&&/^Power/.test(o.what))){plan.push(o);c-=o.coins;pp-=o.pp}}
 const save1=has?main.find(o=>!plan.includes(o)&&(o.coins>C||o.pp>P)):null;
-const row=o=>`<li><div class="uph"><b>${esc(o.n)}</b> <span>${esc(o.what)}</span> <span class="upc">${o.gems?`${o.gems} gems`:`${o.coins.toLocaleString()} coins${o.pp?` + ${o.pp.toLocaleString()} PP`:""}`}</span> <b class="pos">+${o.gain.toFixed(0)}</b></div><div class="s">${esc(o.why.join(", ")||"rarely played")}${has&&!o.gems&&(o.coins>C||o.pp>P)?" · can't afford yet":""}</div></li>`;
+const row=o=>`<li><div class="uph"><b>${esc(o.n)}</b> <span>${esc(o.what)}</span><b class="pos">+${o.gain.toFixed(0)}</b></div><div class="s">${o.gems?`${o.gems} gems`:`${o.coins.toLocaleString()} coins${o.pp?` + ${o.pp.toLocaleString()} PP`:""}`}. ${esc(o.why.join(", ")||"Rarely played")}${has&&!o.gems&&(o.coins>C||o.pp>P)?". Can't afford yet":""}</div></li>`;
 box.innerHTML=`<div class="upgw"><div class="metah"><b>Upgrade guide</b><span class="note">What to spend on next, ranked by trophies it should add over the next two weeks for each coin spent (Power Points count as 2 coins each).</span></div>
 <div class="upin"><label class="f">Coins<input type="text" inputmode="numeric" id="upc" value="${esc(String(R.c))}" placeholder="e.g. 5821"></label><label class="f">Power Points<input type="text" inputmode="numeric" id="upp" value="${esc(String(R.p))}" placeholder="e.g. 1851"></label><label class="f">Gems<input type="text" inputmode="numeric" id="upgm" value="${esc(String(R.g))}" placeholder="e.g. 220"></label></div>
 ${has&&plan.length?`<div class="upplan"><h4>With what you have, do these in order</h4><ol>${plan.map(row).join("")}</ol><p class="note">Left over: ${c.toLocaleString()} coins, ${pp.toLocaleString()} PP.${save1?` Next worth saving for: <b>${esc(save1.n)} ${esc(save1.what)}</b> (${save1.coins.toLocaleString()} coins${save1.pp?` + ${save1.pp.toLocaleString()} PP`:""}).`:""}</p></div>`:has?`<p class="note">Nothing on the list is affordable yet. Best thing to save for: <b>${main[0]?esc(main[0].n+" "+main[0].what):"–"}</b>.</p>`:`<p class="note">Enter your coins and Power Points to get a spending plan.</p>`}
-<details class="allm"><summary>Top 12 upgrades overall</summary><ol class="upl">${main.slice(0,12).map(row).join("")}</ol></details>
+<details class="allm" open><summary>Top 12 upgrades overall</summary><ol class="upl">${main.slice(0,12).map(row).join("")}</ol></details>
 ${gem.length?`<details class="allm"><summary>Buffies (gems)</summary><ol class="upl">${gem.slice(0,6).map(o=>row(o)+(Gm&&o.gems>Gm?"":"")).join("")}</ol><p class="note">Buffie value is a rough estimate.</p></details>`:""}
 <p class="note" style="margin:8px 0 0">The win chance each upgrade adds is an estimate (each Power level is +10% health and damage, about 1.5 points of win rate). Trophies swung per game come from your trophy level on that brawler.</p></div>`;
 const bind=(id,k)=>{$(id).onchange=e=>{R[k]=e.target.value.replace(/[^\d]/g,"");save();renderUpg()}};bind("upc","c");bind("upp","p");bind("upgm","g")}
-function renderBrw(){if(S.view!=="brw")return;const own=names().filter(n=>ent(n).o),p11=own.filter(n=>ent(n).l>=11),tt=own.reduce((s,n)=>s+(ent(n).tr||0),0);
-$("brwnote").textContent=own.length?`${own.length} owned · ${p11.length} at Power 11 · ${tt.toLocaleString()} trophies across them${S.imp&&S.imp.at?` · synced ${new Date(S.imp.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`:""}. Tap a brawler for maps, matchups and notes.`:"Import your sync file to fill this in.";
+let BALL=false,LDO=false;function renderBrw(){if(S.view!=="brw")return;const own=names().filter(n=>ent(n).o),p11=own.filter(n=>ent(n).l>=11),tt=own.reduce((s,n)=>s+(ent(n).tr||0),0);
+$("brwnote").textContent=own.length?`${own.length} owned, ${p11.length} at Power 11. Tap one for maps, matchups and notes.`:"Import your sync file to fill this in.";
 document.querySelectorAll("#brwf button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===(S.brwf||"own")));$("brws").value=S.brws||"tr";if(document.activeElement!==$("brwq"))$("brwq").value=S.brwq||"";
 const L=brwRows();if(!S.brwSel||!names().includes(S.brwSel))S.brwSel=L[0]||"";
-renderPatch();renderUpg();$("brwlist").innerHTML=L.length?L.map(n=>{const e=ent(n),b=BB[n]||{},bu=(S.buf||{})[n]||{},nb=["g","s","h"].filter(k=>bu[k]).length;
-const kit=e.o?[`P${e.l}`,`${e.gc!=null?e.gc:e.g?1:0}/2 gadgets`,`${e.sc!=null?e.sc:e.s?1:0}/2 star powers`,(e.hc!=null?e.hc:e.h?1:0)?"hypercharge":"",nb?`${nb}/3 buffies`:""].filter(Boolean).join(" · "):"Not owned";
-return`<button class="brow${e.o?"":" no"}" data-n="${esc(n)}" aria-pressed="${n===S.brwSel}"><span class="bn">${esc(n)}</span><span class="bt">${e.o&&e.tr!=null?e.tr.toLocaleString():""}</span><span class="bs">${esc(CN[b.c]||"")}${CN[b.c]?" · ":""}${kit}</span></button>`}).join(""):'<p class="note">No brawlers match.</p>';
+renderPatch();renderUpg();const LIM=S.brwq||BALL?1e3:25;$("brwlist").innerHTML=L.length?L.slice(0,LIM).map(n=>{const e=ent(n),b=BB[n]||{};
+const gm=2-(e.gc!=null?e.gc:e.g?1:0),sm=2-(e.sc!=null?e.sc:e.s?1:0),ms=[gm>0?`${gm} gadget${gm>1?"s":""}`:"",sm>0?`${sm} star power${sm>1?"s":""}`:"",(e.hc!=null?e.hc:e.h?1:0)?"":"hypercharge"].filter(Boolean),kit=e.o?`Power ${e.l}${ms.length?`, missing ${ms.join(", ")}`:""}`:"Not owned";
+return`<button class="brow${e.o?"":" no"}" data-n="${esc(n)}" aria-pressed="${n===S.brwSel}"><span class="bn">${esc(n)}</span><span class="bt">${e.o&&e.tr!=null?e.tr.toLocaleString():""}</span><span class="bs">${kit}</span></button>`}).join("")+(L.length>LIM?`<button class="brow bmore" id="brwmore"><span class="bn">Show all ${L.length}</span></button>`:""):'<p class="note">No brawlers match.</p>';
 renderBrwDet()}
 function renderBrwDet(){const n=S.brwSel,box=$("brwdet");if(!n){box.innerHTML='<p class="note">Pick a brawler.</p>';return}
 const e=ent(n),b=BB[n]||{},pc=x=>Math.round(x*100)+"%",now=Date.now(),av=S.hr&&S.hr.all[n],bu=(S.buf||{})[n]||{};
@@ -1239,9 +1143,10 @@ const row=(r,k)=>`<li><b>${esc(r.x)}</b> ${pc(r[k].w/r[k].g)} <span class="s">${
 const mu=H.length?`<div class="mu"><div><h4>Beats</h4><ul>${H.filter(r=>r.h.x>0&&r.h.w/r.h.g>.5).slice(0,5).map(r=>row(r,"h")).join("")||'<li class="s">Nothing stands out</li>'}</ul></div><div><h4>Countered by</h4><ul>${H.slice().reverse().filter(r=>r.h.x<0&&r.h.w/r.h.g<.5).slice(0,5).map(r=>row(r,"h")).join("")||'<li class="s">Nothing stands out</li>'}</ul></div></div><h4>Best teammates</h4><ul>${T.slice(0,4).filter(r=>r.t.x>0).map(r=>row(r,"t")).join("")||'<li class="s">Not enough games</li>'}</ul><p class="note" style="margin:4px 0 0">Win rates are from top-player Ranked games; the order accounts for how strong each brawler is overall.</p>`:'<p class="note">Not enough top-player games for matchups yet.</p>';
 const yr=(S.games||[]).filter(g=>g.me===n),yt=(S.tg||[]).filter(g=>g.me===n),rec=a=>{const w=a.filter(g=>g.r==="W").length,l=a.filter(g=>g.r==="L").length;return`${w}–${l}`};
 const you=yr.length||yt.length?`<div class="kv">${yr.length?`<span>Ranked <b>${rec(yr)}</b></span>`:""}${yt.length?`<span>Ladder <b>${rec(yt)}</b> <span class="s">${[...new Set(yt.map(g=>g.map))].slice(0,3).map(esc).join(", ")}</span></span>`:""}</div>`:'<p class="note">No games with them in your synced battles yet.</p>';
-box.innerHTML=`<h3>${esc(n)}</h3><p class="note" style="margin:2px 0 0">${esc(CN[b.c]||"")}</p><div class="kv">${kv.join("")}</div>${load}
-${trendSvg(n)}<h4>Best in the current rotation</h4>${rot}${rk?`<h4>Best Ranked maps</h4>${rk}`:""}${mu}<h4>Your record</h4>${you}
-<h4>Your notes</h4><textarea id="brwnotes" placeholder="Builds, combos, what worked…">${esc((S.notes||{})[n]||"")}</textarea>`}
+box.innerHTML=`<button class="btn" id="brwback">Back to all brawlers</button><h3>${esc(n)}</h3><p class="note" style="margin:2px 0 0">${esc(CN[b.c]||"")}</p><div class="kv">${kv.join("")}</div>
+<h4>Best in the current rotation</h4>${rot}${rk?`<h4>Best Ranked maps</h4>${rk}`:""}${mu}<h4>Your record</h4>${you}
+<details class="more" id="brwld"${LDO?" open":""}><summary>Loadout and trend</summary>${load}${trendSvg(n)}</details>
+<h4>Your notes</h4><textarea id="brwnotes" placeholder="Builds, combos, what worked…">${esc((S.notes||{})[n]||"")}</textarea>`;$("brwld").ontoggle=e=>{LDO=e.target.open}}
 /* ---------- Push tab ---------- */
 const MODEL={gemGrab:"Gem Grab",brawlBall:"Brawl Ball",heist:"Heist",bounty:"Bounty",hotZone:"Hot Zone",knockout:"Knockout",soloShowdown:"Solo Showdown",duoShowdown:"Duo Showdown",trioShowdown:"Trio Showdown",brawlBall5V5:"5v5 Brawl Ball",knockout5V5:"5v5 Knockout",gemGrab5V5:"5v5 Gem Grab",wipeout:"Wipeout",wipeout5V5:"5v5 Wipeout",duels:"Duels",basketBrawl:"Basket Brawl",volleyBrawl:"Volley Brawl",payload:"Payload",hunters:"Hunters"};
 const modeName=m=>MODEL[m]||String(m||"").replace(/(\d)[vV](\d)$/," $1v$2").replace(/([a-z])([A-Z])/g,"$1 $2").replace(/^./,c=>c.toUpperCase());
@@ -1361,10 +1266,8 @@ ${A.goal==="all"?`<ol class="apl">${list.slice(1,8).map(x=>`<li><b>${esc(x.n)}</
 $("apgoal").onclick=e=>{const v=e.target.dataset.v;if(!v)return;A.goal=v;save();renderPush()};const sl=$("aptgt");if(sl)sl.onchange=()=>{A["t_"+A.goal]=sl.value;save();renderPush()};
 box.querySelectorAll(".apb button").forEach(x=>x.onclick=()=>{const r=x.dataset.r;A.taps=(A.taps||[]).filter(y=>Date.now()-y.at<864e5);if(r==="u")A.taps.pop();else{const before=nowOf(cur.n);A.taps.push({n:cur.n,w:+r,at:Date.now()});const af=nowOf(cur.n);if(cur.goal&&af.t>=cur.goal){delete A["t_"+A.goal];tst(`${cur.n} hit ${cur.goal.toLocaleString()}!`)}}save();renderPush()})}
 /* ---------- Who's on each map (Dec 24) ---------- */
-function renderMfx(){const box=$("plob");if(!box)return;const L=LMF&&LMF.ok?liveEvents().filter(x=>LMF.m[x.map]&&mfx(x.mode,x.map)).map(x=>({x,v:25*mfx(x.mode,x.map),n:LMF.m[x.map][2]})).sort((a,b)=>b.v-a.v):[];if(!L.length){box.innerHTML="";return}
-box.innerHTML=`<div class="prest"><div class="prh"><h3>Easiest lobbies live now</h3></div>
-<div class="mfl">${L.map(({x,v})=>`<div class="mfr"><span><b>${esc(x.map)}</b><small>${esc(modeName(x.mode))}</small></span><i${v>=.5?` style="color:var(--good)"`:v<=-.5?` style="color:var(--bad)"`:""}>${Math.abs(v)<.5?"average":`${v>0?"+":"\u2212"}${Math.abs(v).toFixed(0)}`}</i></div>`).join("")}</div>
-<details class="more"><summary>How this works</summary><p class="note">Points of win chance the same player gains or loses on that map, against real players and with the brawlers taken out. You're matched by your brawler's trophies, not by skill, so it comes down to who else is queuing there. Already counted in Autopilot and every win chance on this tab. Learned from ${LMF.n.toLocaleString()} ladder games and updated through the day; new maps show up once they have 150 games.</p></details></div>`}
+function renderMfx(){const box=$("plob");if(!box)return;box.innerHTML=LMF&&LMF.ok?`<p class="note"><b>Easier and harder lobbies:</b> the points of win chance the same player gains or loses on that map against real players, with the brawlers taken out. It comes down to who else queues there. Already counted in every win chance. Learned from ${LMF.n.toLocaleString()} ladder games; new maps get a number once they have 150.</p>`:""}
+const mfTag=e=>{const v=LMF&&LMF.ok&&LMF.m[e.map]?25*mfx(e.mode,e.map):0;return Math.abs(v)<1.5?"":`<em class="${v>0?"pos":"neg"}">${v>0?"easier":"harder"} lobbies ${v>0?"+":"\u2212"}${Math.abs(v).toFixed(0)}</em>`};
 /* ---------- Bot games (Dec 23) ----------
    Bots come as a whole enemy team and real players beat them ~94% of the time. How likely the next game is one depends on
    trophies and on how many ladder games in a row you just lost, on any brawler (bot_model.py). The usual win chance is an
@@ -1388,9 +1291,9 @@ function renderBg(){const box=$("pbots");if(!box)return;if(!BGM){box.innerHTML="
 const C=((RK&&RK.lg)||[]).filter(g=>g[6]!=null),b=C.filter(g=>g[6]),h=C.filter(g=>!g[6]),wl=X=>`${X.filter(g=>g[4]).length}\u2013${X.filter(g=>!g[4]).length}`;
 box.innerHTML=`<div class="prest"><div class="prh"><h3>Bot games</h3></div>
 <p class="bgn"><b>${pc(bgP(t,run,cold,Q&&Q.cur?ent(Q.cur.n).l:11,Q&&Q.cur&&BR0.on===Q.cur.n))}</b> chance your next game is against bots${Q&&Q.cur?` on ${esc(Q.cur.n)}`:""}. ${run>=4?`You've lost ${run} in a row. The chance peaks after two or three losses, then drops again.`:run>=2&&t<2000?`You've lost ${run} in a row, and that's when the game hands them out.`:run>=2?`You've lost ${run} in a row, but bots are rare from 2,000 trophies up.`:run===1?"Your last game was a loss.":cold?"The first game after a long break is bots more often than usual.":"You won your last game, so expect real players."}</p>
-<table class="amt bgt"><thead><tr><th>Trophies</th>${H.map((x,i)=>`<th class="n${i===c?" on":""}">${x}</th>`).join("")}</tr></thead><tbody>${R.map((x,i)=>`<tr><td>${x}</td>${H.map((_,j)=>`<td class="n${j===c&&i===Math.min(run,4)?" on":""}">${pc(BGM.q[j][i])}</td>`).join("")}</tr>`).join("")}</tbody></table>
+<details class="more"><summary>All the odds</summary><table class="amt bgt"><thead><tr><th>Trophies</th>${H.map((x,i)=>`<th class="n${i===c?" on":""}">${x}</th>`).join("")}</tr></thead><tbody>${R.map((x,i)=>`<tr><td>${x}</td>${H.map((_,j)=>`<td class="n${j===c&&i===Math.min(run,4)?" on":""}">${pc(BGM.q[j][i])}</td>`).join("")}</tr>`).join("")}</tbody></table>
 ${C.length>=5?`<p class="note" style="margin:10px 0 0">Your last ${C.length} checked games: ${b.length} against bots${b.length?` (${wl(b)})`:""}, ${h.length} against real players (${wl(h)}). ${me.n>=15&&Math.abs(me.f-1)>.08?`That's ${me.f<1?"fewer":"more"} bots than usual (about ${Math.round(me.e)} expected), so your chance above is set a little ${me.f<1?"lower":"higher"} than the table. `:""}</p>`:""}
-<details class="more"><summary>How this works</summary><p class="note">The table is for everyone. Bots come as a full team of three, and players beat them ${pc(BGM.wb)} of the time. Losing on purpose doesn't pay: you gain more by playing all three games to win, and it costs your teammates. From ${BGM.n.toLocaleString()} ladder games where every player was looked up. The bots are level 1 accounts with no battle history. Playing as a full team of three gets you fewer of them. Lower power levels get more: under 250 trophies, about 8 in 10 games on Power 1 to 6 and 3 in 10 on Power 11. The chance at the top counts that, the table doesn\u2019t.</p></details></div>`}
+<p class="note">The table is for everyone. Bots come as a full team of three, and players beat them ${pc(BGM.wb)} of the time. Losing on purpose doesn't pay: you gain more by playing all three games to win, and it costs your teammates. From ${BGM.n.toLocaleString()} ladder games where every player was looked up. The bots are level 1 accounts with no battle history. Playing as a full team of three gets you fewer of them. Lower power levels get more: under 250 trophies, about 8 in 10 games on Power 1 to 6 and 3 in 10 on Power 11. The chance at the top counts that, the table doesn\u2019t.</p></details></div>`}
 function renderPrestige(){const box=$("pprest");if(!box)return;const L=liveEvents();if(!L.length){box.innerHTML="";return}
 const own=names().filter(n=>{const x=ent(n);return x.o&&(x.tr||0)>=700&&(x.tr||0)<PRESTIGE[PRESTIGE.length-1]});
 const grp=S.prT||(own.some(n=>(ent(n).tr||0)>=1000&&(ent(n).tr||0)<2000)?2000:1000);
@@ -1399,7 +1302,7 @@ const rows=own.filter(n=>PRESTIGE.find(v=>v>nowOf(n).t)===grp).map(n=>{const t=n
 const P=["","Prestige 1","Prestige 2","Prestige 3"];const show=S.prAll?rows:rows.slice(0,8);
 const cnt=v=>own.filter(n=>PRESTIGE.find(x=>x>(ent(n).tr||0))===v).length,cs=tChange(grp-500).src;
 box.innerHTML=`<div class="prest"><div class="prh"><h3>Prestige tracker</h3><span class="note">Fastest climbs first, at the best map in rotation right now. Trophy gains and losses: ${cs==="estimated"?"estimated from your recent games until enough top-player data is in":"real changes top players get at that trophy level"}.</span></div>
-<div class="seg" id="prseg" style="margin-bottom:8px">${PRESTIGE.map((v,i)=>`<button data-v="${v}" aria-pressed="${v===grp}">To Prestige ${i+1} <span class="note">${cnt(v)}</span></button>`).join("")}</div>
+<div class="seg" id="prseg" style="margin-bottom:8px">${PRESTIGE.map((v,i)=>`<button data-v="${v}" aria-pressed="${v===grp}">Prestige ${i+1} (${cnt(v)})</button>`).join("")}</div>
 ${rows.length?"":`<p class="note">None of your brawlers are on the way to this prestige.</p>`}<div class="scroll"${rows.length?"":" hidden"}><table class="amt prt"><thead><tr><th>Brawler</th><th class="n">Trophies</th><th>Next</th><th class="n">To go</th><th>Best map now</th><th class="n">Per game</th><th class="n">Games</th></tr></thead><tbody>
 ${show.map(r=>`<tr><td><b>${esc(r.n)}</b></td><td class="n">${r.t.toLocaleString()}</td><td>${P[PRESTIGE.indexOf(r.tg)+1]}<div class="prbar"><i style="width:${Math.max(2,100*(1-r.go/1000)).toFixed(0)}%"></i></div></td><td class="n">${r.go}</td><td>${r.best?`${esc(r.best.e.map)} <span class="s">${esc(modeName(r.best.e.mode))}, ${(r.best.p*100).toFixed(0)}%</span>`:"–"}</td><td class="n ${r.best&&r.best.E>0?"pos":"neg"}">${r.best?(r.best.E>=0?"+":"")+r.best.E.toFixed(1):"–"}</td><td class="n">${r.games??"–"}</td></tr>`).join("")}
 </tbody></table></div>${rows.length>8?`<button class="btn" id="prmore">${S.prAll?"Show fewer":`Show all ${rows.length}`}</button>`:""}<p class="note" style="margin:8px 0 0">Games is a rough count, with normal win streaks included.</p></div>`;
@@ -1486,18 +1389,17 @@ const tag=(n,b)=>{const s=dzB(n,mp),F=dzField(mp,b).q,r=me.R[n],g=Object.keys(F)
 a.push(s>=.15?"Strong in Duels":s<=-.15?"Below average in Duels":"About average in Duels");if(g.length)a.push(`good into ${g.map(esc).join(" and ")}`);if(r&&r[0]>=3)a.push(`you're ${r[1]}\u2013${r[0]-r[1]} playing it 1st or 2nd`);if(ent(n).l<11)a.push(`only Power ${ent(n).l}, which costs about ${Math.round(24*dzLv(n))} points`);return a.join(", ")};
 const bAv=dzBand(X.list.length?X.list[0].n.reduce((a,n)=>a+nowOf(n).t,0)/3:(lo+Math.min(hi,2000))/2),F=dzField(mp,bAv),top=Object.keys(F.q).sort((a,b)=>F.q[b]-F.q[a]).slice(0,8);
 const TR3=Object.entries(me.T).sort((a,b)=>b[1][0]-a[1][0]).filter(x=>x[1][0]>=2).slice(0,6);
-box.innerHTML=`<p class="dzl" style="margin:0"><b>${esc(mp)}</b> ${live&&live.map===mp?`<span class="pos" style="margin:0;display:inline;width:auto">live now</span>, ${left(apiTime(live.end)-now)}`:live?"":"No Duels map is live right now."}</p>
-<div class="dzset">${maps.length>1?`<div><div class="lb">Map</div><div class="dzch dzrow" id="dzmaps">${maps.map(m=>`<button data-m="${esc(m)}" aria-pressed="${m===mp}">${esc(m)}</button>`).join("")}</div></div>`:""}
+box.innerHTML=`<p class="dzl" data-in="dz:best,face" style="margin:0"><b>${esc(mp)}</b> ${live&&live.map===mp?`<span class="pos" style="margin:0;display:inline;width:auto">live now</span>, ${left(apiTime(live.end)-now)}`:live?"":"No Duels map is live right now."}</p>
+<div class="dzset" data-in="dz:best,face">${maps.length>1?`<div><div class="lb">Map</div><div class="dzch dzrow" id="dzmaps">${maps.map(m=>`<button data-m="${esc(m)}" aria-pressed="${m===mp}">${esc(m)}</button>`).join("")}</div></div>`:""}
 <div><div class="lb">Trophy range of the brawlers you're bringing</div><div class="dzch dzrow" id="dzrs">${DZR.map(([a,b,t])=>`<button data-a="${a}" data-b="${b}" aria-pressed="${a===lo&&b===hi}">${t}</button>`).join("")}</div></div>
 <details class="dzmo" id="dzmo"${S.dzo||lock.length?" open":""}><summary>Set your own range, or keep a brawler</summary><div class="dzrg"><label for="dzlo">From</label><input id="dzlo" type="number" inputmode="numeric" min="0" max="9999" value="${lo}"><label for="dzhi">to</label><input id="dzhi" type="number" inputmode="numeric" min="0" max="9999" value="${hi>=9999?"":hi}" placeholder="any"></div>
 <div style="margin-top:10px"><label class="lb" for="dzlk" style="display:block">Always include (optional)</label><div class="dzch" id="dzlks">${lock.map(n=>`<button data-x="${esc(n)}" aria-pressed="true" aria-label="Stop including ${esc(n)}">${esc(n)} \u00d7</button>`).join("")}${lock.length<2?`<select id="dzlk"><option value="">Pick a brawler</option>${names().filter(n=>ent(n).o&&ent(n).l>=9&&!lock.includes(n)).sort((a,b)=>a.localeCompare(b)).map(n=>`<option>${esc(n)}</option>`).join("")}</select>`:""}</div></div></details></div>
-<h3 class="ph3">Best trios for this map</h3>
-${X.list.length?`<ol class="dzt">${X.list.map(o=>{const rc=me.T[[...o.n].sort().join("|")];return`<li><div class="dzhd"><strong>${o.n.map(esc).join(", ")}</strong><b>${(o.p*100).toFixed(0)}%</b></div><ul class="dzbr">${o.n.map(n=>`<li><b>${esc(n)}</b><em>${nowOf(n).t.toLocaleString()} trophies</em><small>${tag(n,o.b)}</small></li>`).join("")}</ul>${rc?`<p class="dzsw">You're ${rc[1]}\u2013${rc[0]-rc[1]} with this exact trio.</p>`:""}${o.top<-.12?`<p class="dzsw">Costs about ${Math.round(-o.top*24)} points because one brawler is far above the others.</p>`:""}${o.sw?`<p class="dzsw">Swap: <b>${esc(o.sw.in)}</b> for ${esc(o.sw.out)} (${(o.sw.p*100).toFixed(0)}%)</p>`:""}</li>`}).join("")}</ol>`:`<p class="note">You have ${X.pool.length} brawler${X.pool.length===1?"":"s"} at Power 9+ in that range. Widen it to get a full trio.</p>`}
-<p class="note">Win chances for you against what people bring at that level. ${inR<20?`You've played ${inR===0?"no Duels":inR===1?"one Duel":inR+" Duels"} with a whole trio in this range, so trust the ranking more than the exact number. `:""}${X.pool.length} of your brawlers fit. Play them in whatever order you like: order made no measurable difference.</p>
-<h3 class="ph3">What you'll face here</h3><div class="prest"><div class="scroll"><table class="amt"><thead><tr><th>Brawler</th><th>How often</th><th>How tough</th></tr></thead><tbody>${top.map(n=>{const s=dzB(n,mp);return`<tr><td><b>${esc(n)}</b></td><td>1 in ${Math.max(1,Math.round(1/Math.min(1,3*F.q[n])))}</td><td>${s>=.15?'<span class="neg">Tough</span>':s<=-.15?'<span class="pos" style="margin:0;width:auto">Easier</span>':"Average"}</td></tr>`}).join("")}</tbody></table></div></div>
-${me.n?`<h3 class="ph3">Your Duels: ${me.w}\u2013${me.n-me.w}</h3><div class="prest"><div class="scroll"><table class="amt"><thead><tr><th>Trio</th><th>W\u2013L</th></tr></thead><tbody>${TR3.map(([k,v])=>`<tr><td>${k.split("|").map(esc).join(", ")}</td><td>${v[1]}\u2013${v[0]-v[1]}</td></tr>`).join("")}</tbody></table></div></div>`:""}
-<details class="more"><summary>Where these numbers come from</summary><p class="note">${DZ.real?`${DZ.n.toLocaleString()} Duels collected. The ranking uses the ${DZ.real.toLocaleString()} between two real players, with each player's skill, power levels and trophies taken into account. Most were played on Search and Destroy.`:`${DZ.n.toLocaleString()} Duels from ${DZ.players.toLocaleString()} players. Strength is measured on opponents.`}</p>${DZ.real?`<p class="note">Around ${Math.round(100*(F.bot||0))}% of opponents at this level have no real account behind them. Real players beat those ${Math.round(100*DZ.botwin)}% of the time, so they act like bots. They count toward your win chance but not toward the brawler ranking.</p>`:""}<p class="note">What people bring is counted per map. How strong each brawler is comes from all Duels maps together.</p><p class="note">A win pays each of your three brawlers about 4 trophies, up to 8 on a streak. A loss costs each one 1 to 4.</p><p class="note">Power matters: Power 9 instead of 11 costs about ${Math.round(24*(DZ.lv?DZ.lv[9]:.2))} points for each brawler. Once power is counted, a big trophy gap inside your trio makes little difference.</p></details>`;
-const go=()=>{save();renderDz()},Q=q=>box.querySelector(q);const set=(a,b)=>{S.dzr=[Math.max(0,a|0),b>0?b:9999];if(S.dzr[1]<S.dzr[0])S.dzr.reverse();go()};
+<div data-in="dz:best">${X.list.length?`<ol class="dzt">${X.list.map(o=>{const rc=me.T[[...o.n].sort().join("|")];return`<li><div class="dzhd"><strong>${o.n.map(esc).join(", ")}</strong><b>${(o.p*100).toFixed(0)}%</b></div><ul class="dzbr">${o.n.map(n=>`<li><b>${esc(n)}</b><em>${nowOf(n).t.toLocaleString()} trophies</em><small>${tag(n,o.b)}</small></li>`).join("")}</ul>${rc?`<p class="dzsw">You're ${rc[1]}\u2013${rc[0]-rc[1]} with this exact trio.</p>`:""}${o.top<-.12?`<p class="dzsw">Costs about ${Math.round(-o.top*24)} points because one brawler is far above the others.</p>`:""}${o.sw?`<p class="dzsw">Swap: <b>${esc(o.sw.in)}</b> for ${esc(o.sw.out)} (${(o.sw.p*100).toFixed(0)}%)</p>`:""}</li>`}).join("")}</ol>`:`<p class="note">You have ${X.pool.length} brawler${X.pool.length===1?"":"s"} at Power 9+ in that range. Widen it to get a full trio.</p>`}
+<p class="note">Win chances for you against what people bring at that level. ${inR<20?`You've played ${inR===0?"no Duels":inR===1?"one Duel":inR+" Duels"} with a whole trio in this range, so trust the ranking more than the exact number. `:""}${X.pool.length} of your brawlers fit. Play them in whatever order you like: order made no measurable difference.</p></div>
+<div class="prest" data-in="dz:face" style="margin-top:0"><div class="scroll"><table class="amt"><thead><tr><th>Brawler</th><th>How often</th><th>How tough</th></tr></thead><tbody>${top.map(n=>{const s=dzB(n,mp);return`<tr><td><b>${esc(n)}</b></td><td>1 in ${Math.max(1,Math.round(1/Math.min(1,3*F.q[n])))}</td><td>${s>=.15?'<span class="neg">Tough</span>':s<=-.15?'<span class="pos" style="margin:0;width:auto">Easier</span>':"Average"}</td></tr>`}).join("")}</tbody></table></div></div>
+${me.n?`<div data-in="dz:me"><h3 class="ph3" style="margin-top:0">Your Duels: ${me.w}\u2013${me.n-me.w}</h3><div class="prest"><div class="scroll"><table class="amt"><thead><tr><th>Trio</th><th>W\u2013L</th></tr></thead><tbody>${TR3.map(([k,v])=>`<tr><td>${k.split("|").map(esc).join(", ")}</td><td>${v[1]}\u2013${v[0]-v[1]}</td></tr>`).join("")}</tbody></table></div></div></div>`:'<p class="note" data-in="dz:me">Your Duels show up here after the next sync.</p>'}
+<details class="more" data-in="dz:best"><summary>Where these numbers come from</summary><p class="note">${DZ.real?`${DZ.n.toLocaleString()} Duels collected. The ranking uses the ${DZ.real.toLocaleString()} between two real players, with each player's skill, power levels and trophies taken into account. Most were played on Search and Destroy.`:`${DZ.n.toLocaleString()} Duels from ${DZ.players.toLocaleString()} players. Strength is measured on opponents.`}</p>${DZ.real?`<p class="note">Around ${Math.round(100*(F.bot||0))}% of opponents at this level have no real account behind them. Real players beat those ${Math.round(100*DZ.botwin)}% of the time, so they act like bots. They count toward your win chance but not toward the brawler ranking.</p>`:""}<p class="note">What people bring is counted per map. How strong each brawler is comes from all Duels maps together.</p><p class="note">A win pays each of your three brawlers about 4 trophies, up to 8 on a streak. A loss costs each one 1 to 4.</p><p class="note">Power matters: Power 9 instead of 11 costs about ${Math.round(24*(DZ.lv?DZ.lv[9]:.2))} points for each brawler. Once power is counted, a big trophy gap inside your trio makes little difference.</p></details>`;
+applySub();const go=()=>{save();renderDz()},Q=q=>box.querySelector(q);const set=(a,b)=>{S.dzr=[Math.max(0,a|0),b>0?b:9999];if(S.dzr[1]<S.dzr[0])S.dzr.reverse();go()};
 if(Q("#dzmaps"))Q("#dzmaps").onclick=e=>{const m=e.target.dataset.m;if(m){S.dzm=m;S.dzmL=live?live.map:"";go()}};
 Q("#dzmo").ontoggle=e=>{S.dzo=e.target.open};box.querySelectorAll(".dzrow").forEach(w=>{const b=w.querySelector("[aria-pressed=true]");if(b)w.scrollLeft=Math.max(0,b.offsetLeft-w.offsetLeft-60)});
 Q("#dzrs").onclick=e=>{const d=e.target.dataset;if(d.a!=null)set(+d.a,+d.b)};["dzlo","dzhi"].forEach(i=>Q("#"+i).onchange=()=>set(+Q("#dzlo").value||0,+Q("#dzhi").value||9999));
@@ -1505,13 +1407,14 @@ Q("#dzlks").onclick=e=>{const x=e.target.dataset.x;if(x){S.dzk=lock.filter(n=>n!
 function renderPush(){if(S.view!=="push")return;renderPick();const ev=(S.ev&&S.ev.list)||[],now=Date.now(),own=names().filter(n=>ent(n).o&&ent(n).l>=9);
 const at=S.ev&&S.ev.at?new Date(S.ev.at):null;
 $("pushnote").innerHTML=ev.length?`Rotation as of ${esc(at&&!isNaN(at)?at.toLocaleString([], {weekday:"short",hour:"numeric",minute:"2-digit"}):"the last update")}, refreshed every 30 minutes. ${LMD&&LMD.v>=2?`Win rates come from ${LMD.n.toLocaleString()} trophy-ladder games, from top players and from ordinary players found through your lobbies. `:""}${myEdge()?`You beat those numbers, so your own edge is added in (about ${myEdge()>0?"+":""}${Math.round(25*myEdge())} points). `:""}The lists by map are against real players; Autopilot counts bot games too.`:`No rotation loaded yet. Run <b>brawl_sync.py</b> (it now saves the current events and your trophies) and import <b>brawl_export.json</b>. <label class="btn" for="imp" style="display:inline-flex;margin-top:6px">Import a file</label>`;
-if(!ev.length){$("pushev").innerHTML="";$("pauto").innerHTML="";$("plob").innerHTML="";$("pbots").innerHTML="";$("pprest").innerHTML="";$("prate").innerHTML="";return}
+if(!ev.length){$("pauto").innerHTML=`<p class="note">${$("pushnote").innerHTML}</p>`;$("pushev").innerHTML="";$("plob").innerHTML="";$("pbots").innerHTML="";$("pprest").innerHTML="";$("prate").innerHTML="";return}
 renderAP();renderMfx();renderBg();renderPrestige();renderRate();renderGrade();
 const live=ev.map(e=>({...e,endT:apiTime(e.end)})).filter(e=>e.map&&e.mode);const cur=live.filter(e=>!(e.endT<now));
 const rows=cur.map(e=>({e,r:own.map(n=>({n,...tpg(n,e)})).sort((a,b)=>b.real-a.real)}));const nodata=r=>r.every(x=>x.src==="no data yet"||x.none);
 const pct=x=>`${(x.real*100).toFixed(0)}%${x.sd?" top-half":" win"}`;
 const gone=live.filter(e=>e.endT<now),nxt=cur.filter(e=>e.endT>now).sort((a,b)=>a.endT-b.endT)[0],hm=t=>new Date(t).toLocaleTimeString([],{hour:"numeric",minute:"2-digit"});
-$("pushev").innerHTML=(gone.length?`<p class="note pgone"><b>${gone.length} event${gone.length>1?"s":""} rotated out since this update:</b> ${gone.map(e=>`${esc(modeName(e.mode))}, ${esc(e.map)} (ended ${hm(e.endT)})`).join("; ")}. The next auto-update fills in what replaced ${gone.length>1?"them":"it"}; until then tap the map you're on in the picker above.</p>`:"")+(nxt?`<p class="note">Next change: ${esc(modeName(nxt.mode))}, ${esc(nxt.map)} leaves at ${hm(nxt.endT)}.</p>`:"")+cur.map(e=>{const R=rows.find(r=>r.e===e),old=e.endT<now;return`<div class="pcard${old?" old":""}">${mapSvg(e.map,MC[e.mode]||"")}<h3>${esc(modeName(e.mode))} · ${esc(e.map)}</h3><p class="note">${old?"Ended. The next update loads what replaced it.":left(e.endT-now)}</p>${R&&R.r.length&&R.r[0].none&&R.r[0].duel?`<p class="note" style="grid-column:1/-1">No reliable Duels numbers right now: the last nightly check couldn't predict Duels for players it hadn't seen.${duRec()}</p>`:R&&R.r.length&&R.r[0].none?`<p class="note" style="grid-column:1/-1">No reliable numbers for ${esc(modeName(e.mode))}: not enough games yet to predict it for players the model hasn't seen. Play what you like here.</p>`:R&&R.r.every(x=>x.src==="no data yet")?`<p class="note" style="grid-column:1/-1">No top-player data for ${esc(modeName(e.mode))} yet.</p>`:R?`${R.r[0].duel?`<p class="note" style="grid-column:1/-1"><b>Strongest three to bring:</b> ${R.r.slice(0,3).map(x=>esc(x.n)).join(", ")}. Each number is that brawler's effect on winning the match, measured on opponents. Your Duels record counts every brawler you brought with the match result.</p>`:""}<ol>${R.r.slice(0,5).map(x=>`<li><b>${esc(x.n)}</b> ${pct(x)} <span class="s">P${ent(x.n).l}${ent(x.n).tr?` · ${ent(x.n).tr} trophies`:""} · ${esc(x.src)}</span></li>`).join("")}</ol>`:""}</div>`}).join("")}
+$("pushev").innerHTML=`<p class="note">${gone.length?`${gone.length} map${gone.length>1?"s have":" has"} rotated out. What replaced ${gone.length>1?"them":"it"} shows up with the next update. `:""}${nxt?`Next change: ${esc(nxt.map)} at ${hm(nxt.endT)}. `:""}Tap a map for more.</p>`+cur.map(e=>{const R=rows.find(r=>r.e===e),old=e.endT<now,r=R?R.r:[],no=!r.length||r[0].none||r.every(x=>x.src==="no data yet"),why=!r.length?"":r[0].none&&r[0].duel?`No reliable Duels numbers right now: the last nightly check couldn't predict Duels for players it hadn't seen.${duRec()}`:r[0].none?`Not enough games yet to predict ${esc(modeName(e.mode))} for players the model hasn't seen. Play what you like here.`:"No top-player data for this mode yet.";
+return`<details class="pmc${old?" old":""}"><summary><span class="pmh"><b>${esc(e.map)}</b><small>${esc(modeName(e.mode))}, ${old?"ended":left(e.endT-now)}</small></span>${mfTag(e)}<span class="pmt">${no?"No reliable numbers yet":r.slice(0,3).map(x=>`<span>${esc(x.n)} <b>${(x.real*100).toFixed(0)}%</b></span>`).join("")}</span></summary><div class="pmb">${mapSvg(e.map,MC[e.mode]||"")}${no?`<p class="note">${why}</p>`:`<div>${r[0].duel?`<p class="note">Each number is that brawler's effect on winning the match. The Duels tab builds full trios.</p>`:r[0].sd?`<p class="note">Chance of a top-half finish.</p>`:""}<ol>${r.slice(0,5).map(x=>`<li><b>${esc(x.n)}</b> ${pct(x)} <span class="s">P${ent(x.n).l}${ent(x.n).tr?`, ${ent(x.n).tr} trophies`:""}. ${esc(x.src)}</span></li>`).join("")}</ol></div>`}</div></details>`}).join("")}
 /* ---------- Voice ----------
    How a name gets matched: exact names and hand-made spellings (VAL), then sound-alikes worked out from a pronunciation
    dictionary (VSN: strong ones fill in, everyday words after "|" only become a "did you mean" button), then close spellings.
@@ -1557,7 +1460,7 @@ const POS={1:["A",0],2:["B",0],3:["B",1],4:["A",1],5:["A",2],6:["B",2]};
 for(const a of acts){if(a.t==="role"){role=a.r;continue}
 if(a.t==="pos"){if(S.mock)continue;sn();[S.side,S.slot]=POS[a.p];out.push(`You pick ${["","1st","2nd","3rd","4th","5th","6th"][a.p]}`);continue}
 if(a.t==="side"){if(S.mock)continue;sn();S.side=a.v;out.push(`Your team picks ${a.v==="A"?"first":"second"}`);continue}
-if(a.t==="map"){if(S.mock)continue;sn();S.md=Object.keys(POOL).find(k=>POOL[k].includes(a.n));S.map=a.n;autoStyle();out.push("Map: "+a.n);continue}
+if(a.t==="map"){if(S.mock)continue;sn();S.md=Object.keys(POOL).find(k=>POOL[k].includes(a.n));S.map=a.n;QOPEN=false;autoStyle();out.push("Map: "+a.n);continue}
 if(a.t==="cmd"){if(a.c==="undo"){if(!S.mock)$("undo").click();out.push("Undid the last change");continue}
 if(a.c==="fresh"){if(!S.mock)$("fresh").click();out.push("New draft");continue}
 if(a.c==="start"){if(S.view==="setup"&&!S.mock)$("start").click();continue}
@@ -1598,7 +1501,7 @@ function vsug(unk){const box=$("vsug"),cx=ctx(),R=(unk||[]).map(u=>({u,g:vguess(
 box.innerHTML=R.map(x=>`<span>“${esc(x.u.w)}”:</span>${x.g.map(n=>`<button data-w="${esc(x.u.w)}" data-r="${x.u.r||""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}`).join("");
 if(R.length){$("vbar").classList.add("open");clearTimeout(vsay.t)}}
 function vtoggle(){if(!DCT){vkeys(true);return}if(VON){DCT.stop().catch(()=>{});return}DCT.start().catch(e=>{const c=e&&(e.code||e.reason||e.message);vsay(c==="not_granted"?"The mic is blocked for this page. Use the tiles instead, or allow the mic in your browser settings.":"Couldn’t start the mic"+(c?` (${c})`:"")+". Tap to try again.",false)})}
-function vkeys(on){const p=$("vpan");p.hidden=on==null?!p.hidden:!on;$("vkb").setAttribute("aria-expanded",!p.hidden);if(!p.hidden){$("vbar").classList.add("open");$("vin").value="";VU=null;$("vin").focus()}else vsay($("vlog").textContent,false)}
+function vkeys(on){const p=$("vpan");p.hidden=on==null?!p.hidden:!on;$("vkb").setAttribute("aria-expanded",!p.hidden);if(!p.hidden){if($("vbar").parentNode!==document.body)document.body.appendChild($("vbar"));$("vbar").classList.add("open");$("vin").value="";VU=null;$("vin").focus()}else vsay($("vlog").textContent,false)}
 function nextSlot(){return S.tgt>=0&&!S.picks[S.tgt]?S.tgt:S.picks.findIndex(v=>!v)}
 
 function renderBoard(){
@@ -1819,8 +1722,15 @@ if(ph==="pick"){const nx=nextSlot(),my=ctx().my;if(nx>=0&&nx!==my)BT=setTimeout(
 
 const snap=()=>{S.hist=(S.hist||[]).slice(-29);S.hist.push(JSON.stringify({p:S.picks,b:S.bans,t:S.tgt,ph:S.phase}))};
 let TOPP="",TOPB="",LASTK="";
+/* Each tab is split into short sections. Anything marked data-in="tab:section" shows only in that section (several: "dz:best,face"). */
+const SUBS={live:[["go","Live draft"],["mock","Mock draft"],["iq","Brawl IQ"]],dz:[["best","Best trios"],["face","What you'll face"],["me","Your record"]],push:[["now","Play now"],["maps","Maps"],["goal","Prestige"],["team","Team"]],rk:[["prog","Progress"],["why","Why you lose"],["hack","Hackers"]],brw:[["list","My brawlers"],["upg","Upgrades"],["chg","Changes"]]};
+const tabNow=()=>/^(push|brw|rk|dz)$/.test(S.view)?S.view:"live";
+const subNow=()=>{const t=tabNow();if(t==="live")return S.view==="iq"?"iq":S.mock?"mock":"go";const v=(S.sub||{})[t];return SUBS[t].some(x=>x[0]===v)?v:SUBS[t][0][0]};
+function applySub(){const t=tabNow(),v=subNow();document.querySelectorAll("[data-in]").forEach(e=>{const[a,b]=e.dataset.in.split(":");if(a===t)e.hidden=!b.split(",").includes(v)})}
+function renderSub(){const t=tabNow(),v=subNow();$("subs").innerHTML=SUBS[t].map(([k,l])=>`<button data-u="${k}" aria-pressed="${k===v}">${l}</button>`).join("");applySub()}
+$("subs").addEventListener("click",e=>{const u=e.target.dataset.u,t=tabNow();if(!u)return;document.body.classList.remove("brwopen");if(t==="live"){if(u==="iq")S.view="iq";else if(u==="mock"){swap(true);S.view=(S.picks.some(Boolean)||S.bans.length)&&phase()!=="done"?"draft":"mocksetup"}else{swap(false);S.view=S.lvView||"setup"}}else{S.sub=S.sub||{};S.sub[t]=u}save();all();window.scrollTo({top:0})});
 function renderFlow(){document.body.dataset.view=S.view;document.body.classList.toggle("mock",!!S.mock);if(!S.mock&&(S.view==="setup"||S.view==="draft"))S.lvView=S.view;
-document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===(S.view==="iq"||S.view==="push"||S.view==="brw"||S.view==="rk"||S.view==="dz"||S.view==="shop"?S.view:S.mock?"mock":"live")));const ph=phase(),cx=ctx(),nx=nextSlot(),mine=ph==="pick"&&nx===cx.my,busy=S.picks.some(Boolean)||S.bans.length>0;
+document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tabNow()));renderSub();{const v=$("vbar"),h=S.view==="setup"&&!S.mock&&QOPEN&&$("vpan").hidden?$("qhd"):document.body;if(v.parentNode!==h)h.appendChild(v)}const ph=phase(),cx=ctx(),nx=nextSlot(),mine=ph==="pick"&&nx===cx.my,busy=S.picks.some(Boolean)||S.bans.length>0;
 S.tap=ph==="ban"?"ban":"pick";
 $("flow").className="flow "+ph+(mine?" mine":"");
 $("recwrap").hidden=!!S.mock;$("logbar").hidden=!!S.mock;$("mkdone").hidden=!S.mock;$("undo").hidden=!!S.mock;$("pickcol").hidden=ph!=="pick";$("bancol").hidden=ph!=="ban";$("done").hidden=ph!=="done";$("picker").hidden=ph==="done";
@@ -1838,7 +1748,7 @@ else msg=`<span class="msg"><b>${ORDER[nx]===S.side?"Your teammate":"The enemy"}
 $("turn").className="turn"+(mine?" mine":ph==="ban"?" ban":"");$("turn").innerHTML=msg;
 renderLanes();if(ph==="done")renderIQcard();
 const k=S.view+ph+(mine?"m":"");if(k!==LASTK){const was=LASTK;LASTK=k;if(was&&S.view==="draft"&&(mine||ph==="done")){try{$("turn").scrollIntoView({behavior:"smooth",block:"start"})}catch(e){}}}}
-function all(){S.tap=phase()==="ban"?"ban":"pick";renderSetup();renderQuick();renderPush();renderDz();renderShp();renderBoard();renderRecs();renderBob();renderPro();renderHr();renderGames();renderGrid();renderFlow();renderMock();renderIQ();renderBrw();renderRk();renderTroph();schedBots()}
+function all(){S.tap=phase()==="ban"?"ban":"pick";renderSetup();renderQuick();renderPush();renderDz();renderBoard();renderRecs();renderBob();renderPro();renderHr();renderGames();renderGrid();renderFlow();renderMock();renderIQ();renderBrw();renderRk();renderTroph();schedBots()}
 
 $("vmic").addEventListener("click",vtoggle);
 document.addEventListener("keydown",e=>{if((e.key==="m"||e.key==="M")&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!/^(INPUT|SELECT|TEXTAREA)$/.test((e.target||{}).tagName||"")){e.preventDefault();vtoggle()}});
@@ -1872,8 +1782,8 @@ stop(){want=false;clearTimeout(VT);VU=null;St({state:"idle"});return Promise.res
 try{DCT=window.claude&&window.claude.use?await window.claude.use("dictation"):null}catch(e){DCT=null}if(!DCT)DCT=webDictation();if(!DCT){$("vlog").textContent="This browser has no speech recognition. Tap the keyboard to type or dictate instead.";return}
 DCT.onPartial(({text})=>{if(text){vsay("… "+text,false);vhear(text,false)}});DCT.onFinal(({text,alts})=>text&&text.trim()?vhear(text,true,alts):"");
 DCT.onState(({state,reason})=>{VON=state==="listening";$("vmic").setAttribute("aria-pressed",VON);if(VON)vsay("Just say names as they come up: \u201cban Brock, Mandy\u201d, \u201cenemy Piper\u201d, \u201cI\u2019m third pick\u201d.",false);$("vst").textContent=VON?"Listening":"Voice"})})();
-$("qmaps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.md=b.dataset.md;S.map=b.dataset.m;autoStyle();save();all();$("qsheet").scrollIntoView({behavior:"smooth",block:"nearest"})});
-$("qsheet").addEventListener("click",e=>{if(e.target.id==="qgo")$("start").click()});
+$("qmaps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.md=b.dataset.md;S.map=b.dataset.m;QOPEN=false;autoStyle();save();all();window.scrollTo({top:0})});
+$("qsheet").addEventListener("click",e=>{if(e.target.id==="qchg"){QOPEN=true;all();window.scrollTo({top:0})}});
 $("modes").addEventListener("click",e=>{const v=e.target.dataset.v;if(v){S.md=v;save();all()}});
 $("pos").addEventListener("click",e=>{const v=+e.target.dataset.v;if(!v)return;S.side=ORDER[v-1];S.slot=ORDER.slice(0,v-1).filter(x=>x===S.side).length;save();all()});
 $("side").addEventListener("click",e=>{const v=e.target.dataset.v;if(v){S.side=v;save();all()}});
@@ -1887,7 +1797,7 @@ if(b&&!S.mock){snap();S.bans.splice(+b.dataset.b,1);save();all()}});
 $("pin").addEventListener("change",e=>{const b=find(e.target.value),cx=ctx(),i=nextSlot();e.target.value="";
 if(b&&i>=0&&!cx.used.has(b)){S.picks[i]=b;S.tgt=-1;save();all();$("pin").focus()}});
 $("reset").addEventListener("click",()=>{if(S.mock){$("mkstart").click();return}snap();S.picks=["","","","","",""];S.bans=[];S.tgt=-1;S.phase="ban";S.dec=null;save();all()});
-$("tabs").addEventListener("click",e=>{const tb=e.target.dataset.t;if(!tb)return;if(tb==="live"){swap(false);S.view=S.lvView||"setup"}else if(tb==="mock"){swap(true);S.view=(S.picks.some(Boolean)||S.bans.length)&&phase()!=="done"?"draft":"mocksetup"}else S.view=tb;save();all();window.scrollTo({top:0})});
+$("tabs").addEventListener("click",e=>{const tb=e.target.dataset.t;if(!tb)return;if(tb==="live"){swap(false);S.view=S.lvView||"setup"}else S.view=tb;document.body.classList.remove("brwopen");save();all();window.scrollTo({top:0})});
 $("mkmode").addEventListener("click",e=>{const v=e.target.dataset.v;if(v){S.mkMode=v;save();renderMock()}});
 $("mkpos").addEventListener("click",e=>{const v=e.target.dataset.v;if(v!=null){S.mkPos=+v;save();renderMock()}});
 $("mkstart").addEventListener("click",()=>{swap(true);const md=S.mkMode&&S.mkMode!=="R"?S.mkMode:Object.keys(MODES)[Math.floor(Math.random()*6)];S.md=md;const ml=S.maps[md]||[];S.map=ml[Math.floor(Math.random()*ml.length)]||"";S.style="mixed";const pos=(S.mkPos||Math.floor(Math.random()*6)+1)-1;S.side=ORDER[pos];S.slot=ORDER.slice(0,pos).filter(x=>x===S.side).length;S.picks=["","","","","",""];S.bans=[];S.tgt=-1;S.hist=[];S.dec=null;S.phase="ban";S.view="draft";LASTK="";save();all();window.scrollTo({top:0,behavior:"smooth"})});
@@ -1944,8 +1854,8 @@ $("imp").addEventListener("change",e=>{const fs=[...e.target.files];e.target.val
 $("brwq").addEventListener("input",e=>{S.brwq=e.target.value;renderBrw()});
 $("brwf").addEventListener("click",e=>{const v=e.target.dataset.v;if(!v)return;S.brwf=v;save();renderBrw()});
 $("brws").addEventListener("change",e=>{S.brws=e.target.value;save();renderBrw()});
-$("brwlist").addEventListener("click",e=>{const b=e.target.closest(".brow");if(!b)return;S.brwSel=b.dataset.n;save();document.querySelectorAll("#brwlist .brow").forEach(x=>x.setAttribute("aria-pressed",x===b));renderBrwDet();popIn($("brwdet"));if(window.innerWidth<=760)$("brwdet").scrollIntoView({block:"start",behavior:"smooth"})});
-$("brwdet").addEventListener("click",e=>{const b=e.target.closest("button[data-b]");if(!b)return;S.buf=S.buf||{};const o=S.buf[S.brwSel]||(S.buf[S.brwSel]={});o[b.dataset.b]=!o[b.dataset.b];save();renderBrw();if(o[b.dataset.b]){const nb=document.querySelector(`#brwdet button[data-b="${b.dataset.b}"]`);if(nb)burst(nb,["#ffc928","#ffffff","#18c6ee"],12)}});
+$("brwlist").addEventListener("click",e=>{const b=e.target.closest(".brow");if(!b)return;if(b.id==="brwmore"){BALL=true;renderBrw();return}S.brwSel=b.dataset.n;save();document.querySelectorAll("#brwlist .brow").forEach(x=>x.setAttribute("aria-pressed",x===b));renderBrwDet();popIn($("brwdet"));if(window.innerWidth<=760){document.body.classList.add("brwopen");BSY=window.scrollY;window.scrollTo({top:0})}});
+let BSY=0;$("brwdet").addEventListener("click",e=>{if(e.target.id==="brwback"){document.body.classList.remove("brwopen");window.scrollTo({top:BSY});return}const b=e.target.closest("button[data-b]");if(!b)return;S.buf=S.buf||{};const o=S.buf[S.brwSel]||(S.buf[S.brwSel]={});o[b.dataset.b]=!o[b.dataset.b];save();renderBrw();if(o[b.dataset.b]){const nb=document.querySelector(`#brwdet button[data-b="${b.dataset.b}"]`);if(nb)burst(nb,["#ffc928","#ffffff","#18c6ee"],12)}});
 $("brwdet").addEventListener("input",e=>{if(e.target.id!=="brwnotes")return;S.notes=S.notes||{};S.notes[S.brwSel]=e.target.value;clearTimeout(renderBrwDet.t);renderBrwDet.t=setTimeout(save,400)});
 $("pmodes").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.pm=b.dataset.m;S.pmap="";save();renderPick()});
 $("pmaps").addEventListener("submit",e=>{e.preventDefault();const v=($("potherin").value||"").trim().replace(/\s+/g," ");if(!v)return;const cur=pickModes().find(x=>x.mode===S.pm),hit=cur&&cur.maps.find(m=>m.toLowerCase()===v.toLowerCase());S.pmap=hit||v.replace(/\b\w/g,c=>c.toUpperCase());S.pmx=!hit;save();renderPick()});
@@ -1959,7 +1869,7 @@ if(!S.imp||!S.imp.at||S.imp.at<ME0.exportedAt||(S.imp.at===ME0.exportedAt&&!S.tg
 S.offseason=false;
 /* Auto-update: a scheduled job uploads data.json beside this page; load it when it is newer than what is built in */
 /* ---------- Ranked progress (from your account's Ranked fields + every Ranked game the syncs have seen) ---------- */
-var HWD=null,HWI=-1;var RK=null,LW=null,TR=null,PWT=null,DZ=null,BGM=null,LMF=null,STO=null,TC=null,LMD=null;
+var HWD=null,HWI=-1;var RK=null,LW=null,TR=null,PWT=null,DZ=null,BGM=null,LMF=null,TC=null,LMD=null;
 function duRec(){const b=RK&&RK.du&&RK.du.b;if(!b)return"";const a=Object.entries(b).sort((x,y)=>y[1][0]-x[1][0]).slice(0,6);if(!a.length)return"";return` <br><b>Your Duels games:</b> ${a.map(([n,v])=>`${esc(n)} ${v[1]}–${v[0]-v[1]}`).join(", ")} <span class="s">(match results, shared by the three you brought)</span>`}
 const TEC=()=>LW&&LW.k?1/LW.k:.12;
 /* Results model: logistic fit on recent top-player Ranked games (top players plus Legendary lobbies; retrained nightly, shipped only if it passes a held-out check).
@@ -2010,17 +1920,17 @@ const step=(i)=>{const k=12+i;return`<div class="rkstep${k<r?" done":""}${k===r?
 const nice=x=>names().find(n=>n.toLowerCase()===String(x||"").toLowerCase())||x;const by=(f)=>{const m={};G.forEach(g=>{const k=nice(f(g));if(!k)return;const v=m[k]||(m[k]=[0,0]);v[0]++;if(g.result==="victory")v[1]++});return Object.entries(m).sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]).slice(0,8)};
 const tbl=(rows,h)=>rows.length?`<div class="scroll"><table class="amt"><thead><tr><th>${h}</th><th>Matches</th><th>W–L</th><th>Win</th></tr></thead><tbody>${rows.map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${v[0]}</td><td>${v[1]}–${v[0]-v[1]}</td><td>${Math.round(v[1]/v[0]*100)}%</td></tr>`).join("")}</tbody></table></div>`:`<p class="note">Shows up after your first Ranked games this season.</p>`;
 const ac=RK.acct||{};
-box.innerHTML=`<div class="rkhero"><div class="rkcard"><p class="note" style="margin:0">Season ${esc(String(c.s||""))}${ac.highestAllTimeRankedRank?`. Best ever: ${esc(RKN[ac.highestAllTimeRankedRank]||"")}, ${Number(ac.highestAllTimeRankedElo||0).toLocaleString()}`:""}</p><p class="rkname">${esc(RKN[r]||c.nm)}</p><p class="rkelo">${elo.toLocaleString()} <small>Rank Score</small></p>
+box.innerHTML=`<div class="rkhero" data-in="rk:prog"><div class="rkcard"><p class="note" style="margin:0">Season ${esc(String(c.s||""))}${ac.highestAllTimeRankedRank?`. Best ever: ${esc(RKN[ac.highestAllTimeRankedRank]||"")}, ${Number(ac.highestAllTimeRankedElo||0).toLocaleString()}`:""}</p><p class="rkname">${esc(RKN[r]||c.nm)}</p><p class="rkelo">${elo.toLocaleString()} <small>Rank Score</small></p>
 ${pct!=null&&nx?`<div class="rkbar" role="progressbar" aria-valuenow="${Math.round(pct*100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(pct*100).toFixed(1)}%"></i></div><div class="rkmeta"><span>${lo.toLocaleString()}</span><span>${(hi-elo).toLocaleString()} to ${nx}</span><span>${hi.toLocaleString()}</span></div>`:""}
 <p class="rkgoal">${r>=19?`<b>You're in Masters.</b>`:`Goal, Masters I: <b>${toM.toLocaleString()}</b> Rank Score to go.`}</p>${r<19&&aw&&al!=null&&W+L>=5?(()=>{const mine=W/(W+L),gm=p=>{const v=aw*p+al*(1-p);return v>.5?"about "+Math.ceil(toM/v).toLocaleString()+" matches":"not climbing"};return`<ul class="road"><li class="me"><span>At your ${Math.round(mine*100)}% this season</span><b>${gm(mine)}</b></li>${[.55,.6].filter(p=>p>mine+.02).map(p=>`<li><span>At ${Math.round(p*100)}%</span><b>${gm(p)}</b></li>`).join("")}</ul>`})():""}<div class="rkrow"><div class="rkstat"><b>${W}–${L}</b><span>matches this season</span></div><div class="rkstat"><b>${st?st+" "+(sk==="victory"?"W":"L"):"–"}</b><span>current streak</span></div><div class="rkstat"><b>${aw!=null?"+"+aw:"–"} / ${al!=null?al:"–"}</b><span>Rank Score per match won / lost${fit&&avg("victory")==null?` (fitted from ${fit.k} score changes)`:""}</span></div><div class="rkstat"><b>${need!=null?Math.round(need()*100)+"%":"–"}</b><span>win rate needed to climb</span></div>
 <div style="grid-column:1/-1">${G.length?`<span class="note">Last ${Math.min(20,G.length)} matches, newest on the right</span><div class="rkdots">${G.slice(-20).map(g=>`<i class="${g.result==="victory"?"w":""}" title="${esc(g.me||"")} on ${esc(g.map||"")}: ${g.result==="victory"?"won":"lost"} ${g.w}\u2013${g.l}${typeof g.change==="number"?" ("+(g.change>0?"+":"")+g.change+")":""}"></i>`).join("")}</div>`:`<span class="note">No Ranked games played yet this season.</span>`}</div></div>
 </div>
 <div class="rkcard"><b>The climb from Mythic</b><div class="rkladder">${[1,2,3,4,5,6,7,8,9,10].map(step).join("")}</div><div class="rkleg"><span style="grid-column:span 3">Mythic</span><span style="grid-column:span 3">Legendary</span><span style="grid-column:span 3">Masters</span><span>Pro</span></div>
 <div class="rkfig" id="rkfig"></div></div></div>
-<div id="iqreal"></div>
-<div class="rktwo"><div class="rkcard"><b>Your brawlers this season</b>${tbl(by(g=>g.me),"Brawler")}</div><div class="rkcard"><b>Maps this season</b>${tbl(by(g=>g.map),"Map")}</div></div>
-<p class="note" style="margin-top:12px">Updated ${esc(new Date(c.t).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}. Every sync of your account adds new Ranked matches here. The game only keeps your last 25 battles, so a sync after a long session keeps every game counted. Rank Score thresholds are the community table (Masters I from 8,250); your own rank and score come straight from your account.</p>`;
-renderReal();drawRkFig()}
+<div id="iqreal" data-in="rk:why"></div>
+<details class="more" data-in="rk:prog" style="margin-top:14px"><summary>Your brawlers and maps this season</summary><div class="rktwo"><div class="rkcard"><b>Your brawlers this season</b>${tbl(by(g=>g.me),"Brawler")}</div><div class="rkcard"><b>Maps this season</b>${tbl(by(g=>g.map),"Map")}</div></div></details>
+<p class="note" data-in="rk:prog" style="margin-top:12px">Updated ${esc(new Date(c.t).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}. Your rank and score come straight from your account.</p>`;
+applySub();renderReal();drawRkFig()}
 /* Hacker watch: daily totals from hacker_watch.py. days = [day, look per 1,000, its standard error, % who went quiet, ban wave?]. No single player is ever in here. */
 const hwDay=d=>new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8))).toLocaleDateString([],{month:"short",day:"numeric",timeZone:"UTC"});
 function renderHw(){const box=$("hwbox");if(!box||S.view!=="rk")return;const H=HWD;if(!H||!H.now){box.innerHTML="";return}
@@ -2068,7 +1978,6 @@ if(D.patch&&Array.isArray(D.patch.changes))PWT=D.patch;renderPatch();
 if(D.duel&&D.duel.b){DZ=D.duel;ch=true}
 if(D.bots&&D.bots.q){BGM=D.bots;ch=true}
 if(D.maps&&D.maps.m){LMF=D.maps;ch=true}
-if(D.store){STO=D.store;ch=true}
 if(D.hack&&Array.isArray(D.hack.days)&&D.hack.days.length){HWD=D.hack;HWI=-1;renderHw()}
 if(D.trend&&D.trend.b){TR=D.trend;renderBrw()}
 if(D.tcurve&&D.tcurve.w){TC=D.tcurve;ch=true}
@@ -2078,7 +1987,7 @@ if(D.tr&&D.tr.maps&&(!S.tr||String(D.tr.at||"")>String(S.tr.at||""))){S.tr=D.tr;
 if(D.pool&&["GG","BB","HE","BO","HZ","KO"].every(k=>Array.isArray(D.pool[k])&&D.pool[k].length===4)&&Object.keys(POOL).some(k=>D.pool[k].join()!==POOL[k].slice().sort().join()&&D.pool[k].slice().sort().join()!==POOL[k].slice().sort().join())){for(const k in D.pool)POOL[k]=D.pool[k].map(String);S.maps={};for(const k in POOL)S.maps[k]=POOL[k].slice();VPH=null;ch=true}
 if(D.pool_live===false&&Object.values(POOL).some(a=>a.length)){for(const k in POOL)POOL[k]=[];S.offseason=true;S.maps={};for(const k in POOL)S.maps[k]=[];VPH=null;ch=true}else if(D.pool_live)S.offseason=false;
 if(D.me&&D.me.exportedAt&&(!S.imp||!S.imp.at||S.imp.at<D.me.exportedAt)){try{onImp(JSON.stringify(D.me))}catch(e){}ch=news=true}
-try{if(D.at){const mins=Math.round((Date.now()-Date.parse(D.at))/6e4);$("dage").textContent=mins<2?"Data updated just now.":mins<90?`Data updated ${mins} minutes ago.`:`Data updated ${Math.round(mins/60)} hours ago.`;$("dage").classList.toggle("stale",mins>120);if(D.checks&&D.checks.serious&&D.checks.serious.length){$("dage").textContent+=" Data check: "+D.checks.serious[0]+".";$("dage").classList.add("stale")}}}catch(e){}
+try{if(D.at){const mins=Math.round((Date.now()-Date.parse(D.at))/6e4);$("dage").textContent=mins<2?"Updated just now":mins<90?`Updated ${mins} min ago`:`Updated ${Math.round(mins/60)} h ago`;$("dage").classList.toggle("stale",mins>120);if(D.checks&&D.checks.serious&&D.checks.serious.length){$("dage").textContent+=". Data check: "+D.checks.serious[0]+".";$("dage").classList.add("stale")}}}catch(e){}
 try{if(S.hr&&S.hr.n)$("hrn").textContent=S.hr.n.toLocaleString();if(S.tr&&S.tr.games)$("trn").textContent=S.tr.games.toLocaleString()}catch(e){}
 if(ch){for(const k in QC)delete QC[k];save();all();if(news&&D.at)tst(`Updated with data from ${new Date(D.at).toLocaleString([],{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}`)}}
 const BOOT0=Date.now();function bootDone(){const b=document.getElementById("boot");if(!b||b.classList.contains("out"))return;setTimeout(()=>{b.classList.add("out");setTimeout(()=>b.remove(),450)},Math.max(0,1100-(Date.now()-BOOT0)))}
@@ -2092,7 +2001,7 @@ document.addEventListener("dragover",e=>e.preventDefault());
 document.addEventListener("drop",e=>{e.preventDefault();impFiles([...((e.dataTransfer&&e.dataTransfer.files)||[])])});
 $("logbar").addEventListener("click",e=>{const r=e.target.dataset.r;if(!r)return;if(r==="W"){burst(e.target,["#ffc928","#18c6ee","#ff4b6e","#ffffff","#6b4ce0"],34);hopTrophy()}else if(r==="L")wiggle(e.target);const cx=ctx(),me=S.picks[cx.my];
 if(!me){$("gsum").textContent="Fill in your own pick on the board first, then log the result.";return}
-S.games.push({t:"m"+Date.now(),md:S.md,map:S.map,r,me,al:cx.al,en:cx.en,rk:true,src:"manual"});if(S.dec&&S.dec.saved){const q=(S.iq||[]).find(x=>x.at===S.dec.saved);if(q)q.res=r}S.dec=null;S.picks=["","","","","",""];S.bans=[];S.tgt=-1;S.phase="ban";S.hist=[];S.view="setup";save();all();window.scrollTo({top:0,behavior:"smooth"})});
+S.games.push({t:"m"+Date.now(),md:S.md,map:S.map,r,me,al:cx.al,en:cx.en,rk:true,src:"manual"});if(S.dec&&S.dec.saved){const q=(S.iq||[]).find(x=>x.at===S.dec.saved);if(q)q.res=r}S.dec=null;S.picks=["","","","","",""];S.bans=[];S.tgt=-1;S.phase="ban";S.hist=[];S.view="setup";QOPEN=true;save();all();window.scrollTo({top:0,behavior:"smooth"})});
 $("gclr").addEventListener("click",()=>{if(S.clr){S.games=[];S.clr=0}else{S.clr=1;setTimeout(()=>{S.clr=0;renderGames()},4000)}save();all()});
 $("dmsv").addEventListener("click",()=>$("dmap").classList.toggle("big"));
 lists();renderMpe();renderRoster();all();

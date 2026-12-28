@@ -198,6 +198,16 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Replay of 540 of his games in order: 0.6513 to 0.6433 log loss (+-0.0045). All of the gain is under 250 trophies (he won 23 of 23; old said 58%, new 71%). From 500 up the two are level.
    - The cost of a level (0.2 log-odds from 500 trophies) is partly an estimate: people who bring low levels high up are better players, so raw numbers show nothing.
 
+39. **Pros vs the app, and the ban rule** (Dec 27). All 91 World Finals 2026 sets (Nov 20-22, brawlstats.org/en/wf; copy checked: pick and ban totals match the site) are now in `WF`, shown only, not scored.
+   - The listed "pick order" is not evidence: BSC rules let teammates swap brawlers after the draft, and in the data the order is indistinguishable from shuffled (brawler by slot p = 0.54,
+     last slot no better matchups than the first). There is still no real first-pick data anywhere. Don't build on it.
+   - Pro favourites (Ruffs, Gus, Lumi, Byron, Gene) are below average in Ranked, and pro pick counts have no link to Ranked strength (r = -0.03). Never copy the pro meta into the score. The model still called 61% of 90 pro sets.
+   - Hank as a first pick everywhere looked wrong but isn't: 1,485 unseen rounds, said 55.4%, won 56.1%, and right in bad matchups too.
+   - First picks: scoring "hard to counter" higher made them worse (-0.35 +-0.10), and no better even against simulated enemies who counter much harder. Leave `fldZ` alone.
+   - **Bans** (`banTops`, `banVal`, `modelBan`): a ban also takes the brawler from your own team. Points a round against no ban, 700 simulated drafts judged by the other half of the data: strongest brawler -0.27 (420 drafts),
+     most popular +0.36, old rule +0.41, new rule +0.58 (+0.175 +-0.029 over the old one), best possible +0.99. Weights: counters to your likely picks 1.08 (0.45 when you pick last), strength 0.42, pairs with your picks -0.75, your own best picks -0.11.
+     The simulation assumes opponents pick by popularity plus some reaction to matchups; bans can't be checked on real games, since the battle log has none.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

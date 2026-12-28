@@ -1,0 +1,10 @@
+const {KIND,mkP,fire,step}=require("./sim.js");
+function run(k,n,fakeShare=1){const p=mkP(k),o=[];let t=0,nx=1;while(o.length<n){if(t>=nx){fire(p,Math.random()<fakeShare,t);nx=t+1.6+Math.random()*1.5}for(const s of step(p,t,.01))o.push(s);t+=.01}return o}
+const P={};for(const k in KIND){const o=run(k,40000);P[k]=o.filter(s=>s.clear).length/o.length;const r=run(k,40000,0);console.log(k,"clears fake",P[k].toFixed(3),"clears real",(r.filter(s=>s.clear).length/r.length).toFixed(3))}
+// evidence: running log-likelihood of p1 against a deliberately generous honest rate; Wald's bound: an honest player ever passing ln(1/a) has chance <= a
+const p0=Math.max(P.human,P.pro)+.04,p1=.85,W=Math.log(p1/p0),L=Math.log((1-p1)/(1-p0));console.log("p0 used",p0.toFixed(3),"weights",W.toFixed(3),L.toFixed(3));
+for(const a of [1e-6]){for(const k in P){const T=Math.log(1/a),N=k=="human"||k=="pro"?400000:20000,PM=5,hit=[];for(let i=0;i<N;i++){let l=0,n=0;while(n<500){n++;l=l+(Math.random()<P[k]?W:L);if(l>=T)break}hit.push(n<500||l>=T?n:1e9)}hit.sort((x,y)=>x-y);const by=m=>(100*hit.filter(x=>x<=m*PM).length/N).toFixed(2);console.log(k,"flag 1 in",1/a,"median fakes",hit[N>>1],"caught by matches 5:",by(5),"10:",by(10),"20:",by(20),"50:",by(50),"100:",by(100))}}
+// restartable version for weak signals: CUSUM-like would break the bound, so a second p1 for part-timers
+const q1=.62,w2=Math.log(q1/p0),l2=Math.log((1-q1)/(1-p0));for(const k in P){const T=Math.log(2e6),N=k=="human"||k=="pro"?100000:5000;let c=[0,0,0,0];for(let i=0;i<N;i++){let l=0;for(let n=1;n<=1000;n++){l+=Math.random()<P[k]?w2:l2;if(l>=T){[50,100,150,200].forEach((m,j)=>{if(n<=m*5)c[j]++});break}}}console.log("slow test",k,"by 50/100/150/200 matches",c.map(x=>(100*x/N).toFixed(1)).join(" "))}
+// reaction-time test on real shots: share of direction changes away from the shot within 150 ms
+for(const k in KIND){const o=run(k,30000,0);const f=o.filter(s=>s.rt!=null&&s.rt<.15).length/o.length;console.log("reacted under 150 ms",k,(100*f).toFixed(2)+"%")}

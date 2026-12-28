@@ -218,6 +218,14 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Accounts with that look: 1.5% of players before, 0.7% of players first seen after. No second cut-off through Dec 25. Suspensions have been 31 days, so check again around Jan 21.
    - Going silent is a hint, never proof. Never show, save or name individual players as cheaters: 4 in 10 of the 200 best matches did NOT vanish.
 
+41. **Dodge fingerprint** (Dec 28, second scrape `who=high`: 31,488 more players). Extra Ranked wins over the draft model grow with the number of straight-shooting enemies: accounts that vanished on Dec 20-21
+   -0.5 / +2.9 / +7.0 / +10.3 points against 0 / 1 / 2 / 3 of them; active players within 0.3 of zero. Per straight shooter, resampling whole players: +7.0 +-1.5 on Bea, Pierce, Charlie, Amber, +3.4 +-0.7 on every
+   other brawler, active -0.1 +-0.2, ordinary quitters -0.7 +-0.6. The straight/splash lists were written by hand before looking.
+   - Still going on after the wave: accounts under level 150 with those four in 30%+ of Ranked games are 0.4% of Legendary I, 0.5% II, 1.1% III, 1.9% Masters I; +2.6 +-1.1 per straight shooter (older accounts on
+     the same brawlers: +0.3 +-0.9, i.e. honest specialists).
+   - Pitch for Supercell (fake shots only a cheat can see) is a private artifact, "A trap for dodge hacks". `pitch/sim.js` + `pitch/stats.js` make its numbers: full-power hack flagged in 10 matches 94%, 20 matches
+     100%; 0 of 800,000 honest accounts. All simulated.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

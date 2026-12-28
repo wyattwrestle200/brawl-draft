@@ -32,6 +32,7 @@ from train_lw import load_changes
 HERE = os.path.dirname(os.path.abspath(__file__))
 DAYS, MAXN = 21, 40000
 SC = {"U": 4.0, "B": 0.8, "H": 0.4, "M": 0.3, "X": 1.0, "N": 0.8}   # how freely each kind of number may move (tuned on held-out sessions)
+PAY = [0, 250, 500, 700, 1000, 1400, 1700, 2000]              # trophy steps for what a match pays
 BANDS = [0, 500, 700, 1000, 1400, 1800, 99999]            # average trophies of the trio you bring
 
 
@@ -217,6 +218,16 @@ def big_model(out_path):
     mid = sum(B[x] * use[x] for x in B) / sum(use.values())
     lvl = {str(p): round(W[("c", "pw")] * (11 - p) / 2 + W[("c", "p11")] * 0.5, 3) if p < 11 else 0 for p in range(1, 12)}
     maps, face, bot = {}, {}, [0, 0]
+    # Trophies one brawler gets for a win and a loss, by that brawler's own trophies (Duels pays all three at once).
+    pay = [[[0, 0], [0, 0]] for _ in PAY]
+    for g in A:
+        for c, s in (("w", 0), ("l", 1)):
+            v = g.get(c + "c") or []
+            if len(v) == 3 and all(isinstance(x, int) for x in v):
+                for t, x in zip(g[c + "t"], v):
+                    q = pay[max(i for i, e in enumerate(PAY) if t >= e)][s]
+                    q[0] += 1
+                    q[1] += x
     for g in A:
         for c, o in (("w", "l"), ("l", "w")):          # c = the player whose log was read, o = who they met
             if g[c + "o"] not in read or not (g[o + "o"] in read or g[o + "o"] in gone):
@@ -244,6 +255,7 @@ def big_model(out_path):
         "check": rep["slope"], "own": 1, "opp": 1, "top": 0, "lv": lvl, "botwin": round(bot[1] / bot[0], 3) if bot[0] else 0.9,
         "b": {x: round(B[x] - mid, 4) for x in B if use[x] >= 300}, "c": use, "m": {},
         "h": {f"{k[1]}|{k[2]}": round(v * 0.25 * sl, 4) for k, v in W.items() if k[0] == "H" and abs(v * 0.25 * sl) >= 0.01},
+        "pay": {"e": PAY, "v": [[round(q[1] / q[0], 2) for q in p] for p in pay]} if all(q[0] >= 200 for p in pay for q in p) else None,
         "maps": {m: v for m, v in maps.items() if v["n"] >= 100}, "bands": BANDS, "face": face})
     print(json.dumps({**rep, "bytes": os.path.getsize(out_path), "level_9_cost": lvl["9"]}))
     return True

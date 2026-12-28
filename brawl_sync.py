@@ -129,7 +129,7 @@ def track_ranked(ranked, battles):
     lseen = {g["time"] for g in lad}
     for b in battles:
         if (b.get("type") or "").lower() == "ranked" and b["time"] not in lseen and b.get("result") in ("victory", "defeat"):
-            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change", "bt", "lineup", "enemies", "xb", "xn")
+            lad.append({k: b.get(k) for k in ("time", "mode", "map", "result", "me", "change", "bt", "chg", "lineup", "enemies", "xb", "xn")
                         if b.get(k) is not None and (k != "enemies" or b.get("lineup"))})
     now_xb = {b["time"]: b for b in battles if b.get("xb") is not None}
     for g in lad:                                   # games saved before the bot check existed
@@ -244,7 +244,8 @@ def main():
                             "time": item.get("battleTime", ""), "mode": mode, "map": item.get("event", {}).get("map", ""),
                             "type": bt.get("type", ""), "result": bt.get("result", ""), "me": "",
                             "lineup": nm(mine1), "enemies": nm(opp), "change": bt.get("trophyChange"),
-                            "bt": [b.get("trophies") for b in (mine1.get("brawlers") or [])]})
+                            "bt": [b.get("trophies") for b in (mine1.get("brawlers") or [])],
+                            "chg": [b.get("trophyChange") for b in (mine1.get("brawlers") or [])]})
             continue
         if not teams or len(teams) != 2:
             continue  # showdown and other non-3v3 modes

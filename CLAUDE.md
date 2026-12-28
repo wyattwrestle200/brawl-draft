@@ -246,6 +246,12 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Covering the field adds nothing over the sum of strengths and matchups ("best answer to each enemy" z -0.5, "cover field" z -0.1); avoiding one big hole barely shows (z 2.8, overstated because games repeat across folds). Use it as a tie-break only.
    - Given to him (chance against real players, his levels and record): Hank/Pearl/Vince 75%, Angelo/Charlie/Pearl 76%, Charlie/Griff/Pearl 73%, Gus/Tara/Vince 70%, Janet/Rey/Sirius 72%. Not better than the best known trio (Angelo/Gale/Pearl 76%). Check how they did.
 
+45. **What Duels pays** (Dec 28, 689,924 sides with trophy changes; `pay` in `duels.json`, `dzPay`, `dzFast`). All three brawlers together: about +14 for a win and -2 to -7 for a loss up to 1,000 trophies, +13/-8 at 1,000-1,400, +8/-9 from 2,000.
+   - Per match for Wyatt, best trio: about +12 with two brawlers under 250, +10 to +11 at 500-1,000, +7.7 at 1,000-1,400, +3.5 above. His real 3v3 games paid 6.1-6.5 at 500-1,000 (319 games). Both take about 2.4 minutes start to start.
+   - Only fresh low-level brawlers and long win streaks beat it, so "Most trophies" still leads with those and shows the Duels trio on its own line. It adds only 4-5 a win to one brawler, so it's slow for prestige goals.
+   - `brawl_sync.py` keeps his own Duels trophy changes (`chg`) from Dec 28 on. Check the numbers above against them.
+   - Autopilot kept its first target for good, even when another brawler had become much closer (Hank with 123 games left while Najia had 34). It now switches when another needs under 60% of the games, unless he picked the target himself (`m_p2`).
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

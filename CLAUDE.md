@@ -240,6 +240,12 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Dec 20-27 come from the two scrapes (`hackers_seed.json`). Dec 27 counted again by the daily job: 29 of 7,852 against 30 of 6,100.
    - `--redo` counts the newest days again. The history can't be rebuilt, so the workflow stops rather than start over if the branch can't be read.
 
+44. **Duels trios nobody has played** (Dec 28, Wyatt's idea; scripts in `research/new_trios_*.py`, run by hand in a folder holding the state and duels-data files). 702,712 lineups from the big scrape plus the regular games: about half of the
+   221,815 possible trios never appear, and 7,414 of the 22,100 he can build from Power 11s.
+   - The model holds for them (players it never saw): unseen trios said 24.9 / 45.0 / 54.9 / 72.6%, won 24.6 / 44.7 / 56.2 / 72.5%. Best 3% by brawlers: said 71.2, won 71.6 (1,071 games). An "unseen" term is worth 0.0.
+   - Covering the field adds nothing over the sum of strengths and matchups ("best answer to each enemy" z -0.5, "cover field" z -0.1); avoiding one big hole barely shows (z 2.8, overstated because games repeat across folds). Use it as a tie-break only.
+   - Given to him (chance against real players, his levels and record): Hank/Pearl/Vince 75%, Angelo/Charlie/Pearl 76%, Charlie/Griff/Pearl 73%, Gus/Tara/Vince 70%, Janet/Rey/Sirius 72%. Not better than the best known trio (Angelo/Gale/Pearl 76%). Check how they did.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

@@ -6,6 +6,8 @@ const KIND={
  pro:{see:0,resp:.95,right:.95,rt:()=>.21*Math.exp(.16*gauss())},          // honest, very fast hands
  hack:{see:1,resp:.98,right:1,rt:()=>.07+.01*Math.random()},               // dodge hack at full power
  careful:{see:1,resp:.8,right:1,rt:()=>.24*Math.exp(.2*gauss())},          // same hack, slowed down to look human
+ screen:{see:0,resp:.98,right:1,rt:()=>.09+.04*Math.random()},            // watches the picture: sees real shots only, reacts after it has read a frame or two
+ screenslow:{see:0,resp:.8,right:1,rt:()=>.24*Math.exp(.2*gauss())},      // same, slowed down to look human
  part:{see:1,resp:.35,right:1,rt:()=>.24*Math.exp(.2*gauss())}};           // only helps on about one shot in three
 let rnd=Math.random;function gauss(){return Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(6.283185*rnd())}
 const mkP=k=>({k,x:0,d:1,hold:0,shots:[],n:0});

@@ -225,6 +225,9 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
      the same brawlers: +0.3 +-0.9, i.e. honest specialists).
    - Pitch for Supercell (fake shots only a cheat can see) is a private artifact, "A trap for dodge hacks". `pitch/sim.js` + `pitch/stats.js` make its numbers: full-power hack flagged in 10 matches 94%, 20 matches
      100%; 0 of 800,000 honest accounts. All simulated.
+   - Wyatt's catch (Dec 28): fake shots do nothing against a hack that watches the screen. `pitch/stats2.js`: moving out of the way within 150 ms of a real shot flags full-power hacks of both kinds within
+     5 matches (honest rate 13% by luck, so it must be measured, not assumed). A screen-watcher slowed to human speed passes both checks: the page says so. Which kind is common can't be told from public data.
+   - Low-trophy accounts in Legendary+ lobbies: under 10,000 trophies 22% vanished, over 80,000 2%.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

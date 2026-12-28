@@ -208,6 +208,16 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
      most popular +0.36, old rule +0.41, new rule +0.58 (+0.175 +-0.029 over the old one), best possible +0.99. Weights: counters to your likely picks 1.08 (0.45 when you pick last), strength 0.42, pairs with your picks -0.75, your own best picks -0.11.
      The simulation assumes opponents pick by popularity plus some reaction to matchups; bans can't be checked on real games, since the battle log has none.
 
+40. **Cheaters and ban waves** (Dec 28, Wyatt's idea: "only cheaters use Bea"). He was largely right.
+   - The "patch" that `patch_watch.py` flagged on Dec 21-23 (Bea, Pierce, Charlie) was most likely a ban wave, not a balance change. In Legendary+ lobbies at equal rank, Bea's picks fell 43%, Charlie's 36%, Pierce's 24%, Amber's
+     18% (1st, 2nd, 3rd and 6th of 94 brawlers); Bea's edge went from +10 to +4 points, Pierce's from +2 to -2. She is still strong after it.
+   - `cheat_scrape.py` (workflow "Silence scrape", by hand, ~27 min for 24,000 players, output is a 2-day artifact): a suspended account's last game sits just before the ban. 735 of 14,083 Legendary+ players seen before
+     Dec 21 went silent between Dec 20 12:00 and Dec 21 19:00 UTC, with a hard stop at about 18:45 UTC on Dec 21 (128 last games in that 3 h block, 6 in the next). Normal quitting is about 0.05% per 3 h.
+     Bea was in 9x, Pierce 4.5x, Charlie 4.3x as many of their last 25 games as in active players'; people who quit Dec 22-25 don't look like that (Bea 2x). With those three they won 67% of Ranked games.
+   - Sharpest pattern: account level under 100 AND the three brawlers in 30%+ of games: 57% vanished (89 players); neither: 3%. Few 3v3 wins for the trophies is the strongest single sign. Cross-validated AUC 0.84.
+   - Accounts with that look: 1.5% of players before, 0.7% of players first seen after. No second cut-off through Dec 25. Suspensions have been 31 days, so check again around Jan 21.
+   - Going silent is a hint, never proof. Never show, save or name individual players as cheaters: 4 in 10 of the 200 best matches did NOT vanish.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

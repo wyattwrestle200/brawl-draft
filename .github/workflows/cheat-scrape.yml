@@ -1,0 +1,45 @@
+# Looks at which active players suddenly stopped playing, to see ban waves (cheat_scrape.py). By hand only. The result is a workflow artifact that
+# expires after two days; tags are hashed and nobody is named.
+name: Silence scrape
+
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "How long to collect"
+        default: "35"
+      players:
+        description: "Most players to read"
+        default: "24000"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cheat-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      BS_API_KEY: ${{ secrets.BS_KEY }}
+      BS_API_BASE: https://bsproxy.royaleapi.dev/v1
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore saved games
+        run: |
+          mkdir -p /tmp/state && git fetch --depth 1 origin state && git archive FETCH_HEAD | tar -x -C /tmp/state
+          for f in collected collected_trophy peer_ranked peer_ladder; do gunzip -c "/tmp/state/$f.json.gz" > "$f.json"; done
+      - name: Collect
+        env:
+          MINUTES: ${{ inputs.minutes }}
+          PLAYERS: ${{ inputs.players }}
+        run: python3 cheat_scrape.py --minutes "$MINUTES" --players "$PLAYERS" --workers 12 && gzip -k cheat.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: silence
+          path: cheat.json.gz
+          retention-days: 2

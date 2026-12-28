@@ -252,6 +252,10 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - `brawl_sync.py` keeps his own Duels trophy changes (`chg`) from Dec 28 on. Check the numbers above against them.
    - Autopilot kept its first target for good, even when another brawler had become much closer (Hank with 123 games left while Najia had 34). It now switches when another needs under 60% of the games, unless he picked the target himself (`m_p2`).
 
+46. **How few brawlers he needs in Ranked** (Dec 28, `research/main_pool*.py`: 120 simulated drafts on each of the 24 maps, scored by the page's own `recList`, half to choose, half to test). Best pick from all 52 Power 11s 59.1% a round;
+   from Hank, Lou, Mr. P, Bibi, Edgar, Najia 58.9%; from his six most used (Vince, Mr. P, Edgar, Lou, Najia, Fang) 56.5%. Same gap without his own record (58.7 / 58.0 / 56.0). The model scores its own picks here, so only the gaps mean anything.
+   Vince is his most used in Ranked (18 rounds, 9-9) but ranks 23rd of 52 there; he's a ladder and Duels brawler. He has no Ranked games with Bibi yet.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

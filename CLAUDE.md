@@ -256,6 +256,10 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    from Hank, Lou, Mr. P, Bibi, Edgar, Najia 58.9%; from his six most used (Vince, Mr. P, Edgar, Lou, Najia, Fang) 56.5%. Same gap without his own record (58.7 / 58.0 / 56.0). The model scores its own picks here, so only the gaps mean anything.
    Vince is his most used in Ranked (18 rounds, 9-9) but ranks 23rd of 52 there; he's a ladder and Duels brawler. He has no Ranked games with Bibi yet.
 
+47. **"My six" switch** (Dec 28, Wyatt said yes; `SIX0`, `roster`, `sixBar`, `PICKC` in Draft, on by default, off in mock drafts). Picks, the map sheet and bans use the six from lesson 46; `CAND` stays the full list (grid, grading, "all my brawlers").
+   A brawler outside the six shows only when it's 3+ points better (`SIXGAP`): 1 draft in 40 in 1,440 simulated ones. Win a round there: all Power 11s 59.5%, six only 59.2%, six plus that line 59.4%. He can edit the six (`S.six.l`).
+   The six belong to Season 52's maps (`SIXM`): when the pool changes, the page says so. Then rerun `research/main_pool.py` and update both constants.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

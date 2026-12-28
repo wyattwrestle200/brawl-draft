@@ -449,7 +449,8 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 .opt b{font:700 18px/1.15 var(--disp)}.opt em{font:700 18px/1.15 var(--disp);font-style:normal;font-variant-numeric:tabular-nums}.opt small{grid-column:1/-1;font-size:12.5px;line-height:1.35;color:var(--mut)}
 .opt.o1{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .turn.ban .opts{grid-template-columns:repeat(3,minmax(0,1fr))}.turn.ban .opt{grid-template-columns:minmax(0,1fr);text-align:center}.turn.ban .opt b{font-size:15px}
-.turn.mine,.turn.ban{position:static}.turn.mine .opt{border-color:transparent}.btn.wide{width:100%;justify-content:center}
+.sxw{grid-column:1/-1;margin:2px 0 4px}.sxrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.sxbtn{border:0;background:none;color:inherit;font:600 13px/1 Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0 4px;cursor:pointer}.sxw .seg button{min-height:40px}.sxw p{margin:6px 0 0}.sxed{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.sxed button{font:600 13px/1 Inter,sans-serif;min-height:38px;padding:0 11px;border:1px solid var(--line2);border-radius:var(--r);background:var(--paper);color:var(--ink);cursor:pointer}.sxed button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sxo{width:100%;margin-top:6px}.turn .sxout{margin:0;color:var(--ink)}.turn.mine .sxout{color:#111}.turn.mine,.turn.ban{position:static}.turn.mine .opt{border-color:transparent}.btn.wide{width:100%;justify-content:center}
 .flow.mine #recwrap{order:0}.tile small{font:700 12px/1 var(--disp);color:var(--good)}
 .dbar{flex-wrap:nowrap}.dbar .btn{padding:0 11px;min-height:36px}.dbar span{flex:1 1 60px;min-width:0;font-weight:600;font-size:13px;line-height:1.25}.ans{margin:4px 0 0;font-size:13px;color:var(--mut)}.ans b{color:var(--good)}
 .seg.pos{width:100%}.seg.pos button{flex:1;min-height:44px;font-size:16px;padding:0}
@@ -829,7 +830,7 @@ const withPers=(p,r)=>sg(lg(Math.max(.02,Math.min(.98,p)))+persOf(r));
 /* Bans (Dec 27). A ban takes the brawler from everyone: three enemies, your teammates and you. So banning the strongest brawler is worse than no ban;
    what pays is a popular brawler that beats the picks you are likely to make. The weights were fitted on 500 simulated drafts with one half of the
    data and tested on 700 others with the other half: +0.58 points a round over no ban, against +0.41 for the rule before (lesson 39). */
-let BWC=null;function banTops(cx){const own=names().filter(n=>ent(n).o&&ent(n).l>=11&&!cx.used.has(n)),k=[S.map,S.md,cx.my,[...cx.used].join(),(cx.al||[]).join(),(cx.en||[]).join(),own.length,LW.at,JSON.stringify(S.ovr||{}),RK&&RK.games?RK.games.length:0].join("|");if(BWC&&BWC.k===k)return BWC.v;
+let BWC=null;function banTops(cx){const own=roster().filter(n=>!cx.used.has(n)),k=[S.map,S.md,cx.my,[...cx.used].join(),(cx.al||[]).join(),(cx.en||[]).join(),own.join(),LW.at,JSON.stringify(S.ovr||{}),RK&&RK.games?RK.games.length:0].join("|");if(BWC&&BWC.k===k)return BWC.v;
 const T=own.map(n=>[n,lg(Math.max(.02,Math.min(.98,pickWin(n,cx).w)))]).sort((a,b)=>b[1]-a[1]).slice(0,8),z0=T.length?T[0][1]:0;let W=0;T.forEach(t=>{t[1]=Math.exp((t[1]-z0)/.1);W+=t[1]});T.forEach(t=>t[1]/=W);BWC={k,v:T};return T}
 function banVal(n,T,pos){const K=(a,b)=>a<b?a+"|"+b:b+"|"+a,q=((est(n)||{}).share||0)/2,z=fldAdj(n);let c=0,s=0,me=0;T.forEach(([x,w])=>{if(x===n){me=w;return}const v=LW.h[K(n,x)]||0;c+=w*(n<x?v:-v);s+=w*(LW.s[K(n,x)]||0)});
 return{q,z,c,s,me,z1:q*.42*z,c1:q*c*(1.08-.63*pos),s1:-.75*q*s,m1:me*.1*(-1.11+.07*pos),p1:.014*q}}
@@ -966,7 +967,7 @@ function renderQuick(){if(S.mock)return;if(S.view==="draft")QOPEN=false;$("qoff"
 $("qmaps").innerHTML=Object.entries(POOL).filter(x=>x[1].length).map(([md,ms])=>`<div class="qg"><span class="qm">${MODES[md]}</span>${ms.map(m=>`<button data-md="${md}" data-m="${esc(m)}" aria-pressed="${S.map===m&&S.md===md}">${esc(m)}</button>`).join("")}</div>`).join("")+`<div class="qog"><span class="qm">${S.offseason?"Pick the mode":"Map not listed? Pick the mode"}</span>${Object.entries(MODES).map(([md,l])=>`<button class="qoth" data-md="${md}" data-m="Other ${l} map" aria-pressed="${S.map==="Other "+l+" map"}">${l}</button>`).join("")}</div>`;
 if(QOPEN)return;
 if(!S.map||!((POOL[S.md]||[]).includes(S.map)||S.map==="Other "+MODES[S.md]+" map")){$("qsheet").innerHTML="";return}
-const own=names().filter(n=>ent(n).o&&ent(n).l>=11),key=S.map+"|"+own.join(",")+"|"+(S.hr?S.hr.n:0);let Q=QC[key];
+const own=roster(),key=S.map+"|"+own.join(",")+"|"+(S.hr?S.hr.n:0);let Q=QC[key];
 if(!Q){const c0={my:0,al:[],en:[],used:new Set()},first=own.map(n=>pickParts(n,c0)).sort((a,b)=>b.t-a.t).slice(0,6),topN=first.slice(0,3).map(r=>r.n);
 const M=S.hr&&S.hr.maps[S.map],likely=M?Object.entries(M.b).sort((a,b)=>b[1][0]-a[1][0]).slice(0,14).map(([n,v])=>[n,v[0]/M.n]):[];
 const later=own.map(n=>pickParts(n,{my:1,al:[],en:[],used:new Set()})).sort((a,b)=>b.t-a.t).slice(0,4).map(r=>r.n),keep=new Set([first[0].n,first[1]&&first[1].n,later[0],later[1]]);
@@ -977,6 +978,7 @@ if(best.n!==dflt){const hb=hrH(best.n,x);ct.push([x,sh,best.n,dflt,bad?hd.x:0,hb
 Q=QC[key]={first:first.map(r=>r.n),bans:bans.map(r=>r.n),later,ct:ct.slice(0,7)}}
 let LQ=null;if(LWON()){if(!Q.lq){const c0={my:0,al:[],en:[],used:new Set()};Q.lq=own.map(n=>pickWin(n,c0)).sort((a,b)=>b.w-a.w).slice(0,8).map(x=>({n:x.n,ev:x.w}));exposeAll(Q.lq,c0)}LQ=Q.lq.filter(x=>!Q.bans.includes(x.n))}
 $("qsheet").innerHTML=`<div class="qs">${mapSvg(S.map,S.md)}<h3>${esc(S.map)}<span class="note">${MODES[S.md]}</span></h3><button class="btn" id="qchg">Change map</button>
+<div class="sxw">${sixBar()}</div>
 <div class="qrow"><div class="qlab">Ban</div><div class="qbig qban">${Q.bans.map((n,i)=>`<span>${i?"<b>or</b>":""}${esc(n)}</span>`).join("")}</div></div>
 <div class="qrow"><div class="qlab">${LQ?"First pick: take the first one not banned":"First pick: take the first one not banned"}</div><div class="qbig">${LQ?LQ.slice(0,5).map((x,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(x.n)} <small data-cu="${Math.round(x.ev*100)}" data-suf="%">${Math.round(x.ev*100)}%</small></span>`).join(""):Q.first.map((n,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(n)}</span>`).join("")}</div>${LQ?(LQ[0].ex?`<p class="note" style="margin:4px 0 0">${LQ[0].ex.tag==="hard"?"Hard to counter. ":""}With ${esc(LQ[0].n)}, their best answer is ${esc(LQ[0].ex.best)}.${Q.bans.includes(LQ[0].ex.best)?" Banning it covers that.":""}</p>`:""):""}</div>
 <div class="qrow"><div class="qlab">Picking later: take the first one still open</div><div class="qbig">${Q.later.map((n,i)=>`<span class="${i?"":"q1"}"><b>${i+1}</b>${esc(n)}</span>`).join("")}</div>
@@ -1529,6 +1531,17 @@ const find=v=>{v=String(v).trim().toLowerCase();return names().find(n=>n.toLower
    are still to come, the look-ahead plays out the rest of the draft for the top candidates and its answer replaces
    the first estimate in place. */
 function pickWin(n,cx){const r=pickParts(n,cx),A=[...cx.al,n];r.w=withPers(sg(TEC()*(laTeam(A,cx.en)-laTeam(cx.en,A))+(r.f||0)),r);return r}
+/* "My six" (Dec 28, lesson 46): six Power 11s that between them have a near-best pick on every Ranked map. While it's on, picks and bans
+   are worked out for those six; anything outside them shows only when it's SIXGAP better. Off in mock drafts. */
+const SIX0=["Hank","Lou","Mr. P","Bibi","Edgar","Najia"],SIXM="Belle's Rock|Bridge Too Far|Center Stage|Double Swoosh|Dry Season|Dueling Beetles|Flaring Phoenix|Gem Fort|Hard Rock Mine|Hideout|Hot Potato|Kaboom Canyon|Layer Cake|New Horizons|Open Business|Out in the Open|Parallel Plays|Pinball Dreams|Ring of Fire|Safe Zone|Shooting Star|Sneaky Fields|Triple Dribble|Undermine",SIXGAP=.03;
+const p11=()=>names().filter(n=>ent(n).o&&ent(n).l>=11),sixList=()=>((S.six&&S.six.l)||SIX0).filter(n=>ent(n).o&&ent(n).l>=11),sixOn=()=>!S.mock&&!(S.six&&S.six.off)&&sixList().length>=3,roster=()=>sixOn()?sixList():p11();
+function sixBar(){const L=sixList(),on=sixOn(),old=!(S.six&&S.six.l)&&Object.values(POOL).flat().sort().join("|")!==SIXM;
+return`<div class="sxrow"><div class="seg" role="group" aria-label="Suggest from"><button data-six="on" aria-pressed="${on}">My ${L.length===6?"six":L.length}</button><button data-six="off" aria-pressed="${!on}">All my Power 11s</button></div><button class="sxbtn" data-six="edit" aria-expanded="${!!sixBar.ed}">${sixBar.ed?"Done":"Edit"}</button></div>${sixBar.ed?`<div class="sxed">${p11().map(n=>`<button data-sx="${esc(n)}" aria-pressed="${L.includes(n)}">${esc(n)}</button>`).join("")}</div><p class="note">Tap to add or remove. Keep at least three.${S.six&&S.six.l?' <button class="sxbtn" data-six="reset">Back to the original six</button>':""}</p>`:on?`<p class="note sxn">${L.map(esc).join(", ")}</p>`:""}${old&&on?'<p class="note">These were chosen for last season\u2019s maps. Ask for a new set.</p>':""}`}
+function sixTap(e){const b=e.target.closest("[data-six],[data-sx]");if(!b)return false;const a=b.dataset.six;S.six=S.six||{};
+if(a==="on")delete S.six.off;else if(a==="off")S.six.off=1;else if(a==="edit")sixBar.ed=!sixBar.ed;else if(a==="reset")delete S.six.l;
+else{const n=b.dataset.sx,L=sixList();if(L.includes(n)){if(L.length<=3)return true;S.six.l=L.filter(x=>x!==n)}else S.six.l=[...L,n];delete S.six.off}
+save();all();return true}
+let PICKC=[];
 function recList(cx){const L=names().filter(n=>ent(n).o&&ent(n).l>=11&&!cx.used.has(n)).map(n=>pickWin(n,cx)).sort((a,b)=>b.w-a.w);
 if(cx.my!=null&&ORDER.some((s,i)=>i>cx.my&&s!==S.side&&!S.picks[i]))exposeAll(L.slice(0,10),cx);return L}
 /* "Hard to counter": for each top pick, how much their single best answer hurts compared with a typical one. Shown, not scored. */
@@ -1537,10 +1550,10 @@ const d=L.map(x=>x.ex?x.ex.drop:0).sort((a,b)=>a-b),lo=d[Math.floor(d.length/3)]
 const wpc=w=>Math.round(w*100)+"%",whyLi=(P,k)=>P.slice(0,k).map(p=>`<li><span class="v ${p.v>0?"pos":"neg"}">${LWON()?ptx(p.v):sgn(p.v)}</span><span>${esc(p.t)}</span></li>`).join("");
 const recCard=(r,i)=>`<div class="card rc${i?"":" top"}"><div class="ch"><span class="rk">${i+1}</span><span><span class="nm">${esc(r.n)}</span><span class="cl">${CN[BB[r.n].c]}</span></span><span class="sc">${wpc(r.w)}</span></div>${r.ex?`<p class="ans">${r.ex.tag==="hard"?"<b>Hard to counter.</b> ":""}Their best answer: ${esc(r.ex.best)}</p>`:""}${ctx().en.length?mcChips(r.n,ctx().en):""}<ul class="why">${whyLi(r.P,i<3?5:3)}</ul></div>`;
 const banCard=(r,i)=>`<div class="card rc${i?"":" top"}"><div class="ch"><span class="rk">${i+1}</span><span><span class="nm">${esc(r.n)}</span><span class="cl">${CN[BB[r.n].c]}</span></span></div><ul class="why">${LWON()?r.P.map(p=>`<li><span style="grid-column:1/-1">${esc(p.t)}</span></li>`).join(""):whyLi(r.P,4)}</ul></div>`;
-function renderRecs(){const cx=ctx(),cand=recList(cx);CAND=cand;const top=cand.slice(0,6);TOPP=top.length?top[0].n:"";
+function renderRecs(){const cx=ctx(),cand=recList(cx);CAND=cand;PICKC=cand;if(sixOn()){const L=sixList(),m=cand.filter(x=>L.includes(x.n));if(m.length){PICKC=m;if(m.some(x=>!x.ex)&&cand.some(x=>x.ex))exposeAll(m,cx)}}const top=PICKC.slice(0,6);TOPP=top.length?top[0].n:"";
 try{renderMates(cx)}catch(e){}try{renderAllMine(cx,cand)}catch(e){}
 $("picks").innerHTML=top.length?top.map(recCard).join(""):'<p class="note">No Power 11 brawlers left. Ranked only allows Power 11.</p>';
-const topN=cand.slice(0,3).map(r=>r.n);
+const topN=PICKC.slice(0,3).map(r=>r.n);
 const br=names().filter(n=>!cx.used.has(n)&&(LWON()?S.hr.all[n]:(WF.b[n]||LD.all[n]||S.ovr[n]||(S.hr&&S.hr.all[n])))).map(n=>banParts(n,topN,cx)).sort((a,b)=>b.t-a.t);BR=br.slice();
 TOPB=br.length?br[0].n:"";$("bannote").textContent="Ranked by what the ban wins you: how often they pick it here and how hard it hits the brawlers you\u2019d play. Teammates can't ban the same brawler, so call yours in quick chat.";
 $("banr").innerHTML=br.slice(0,6).map(banCard).join("")}
@@ -1737,6 +1750,8 @@ const subNow=()=>{const t=tabNow();if(t==="live")return S.view==="iq"?"iq":S.moc
 function applySub(){const t=tabNow(),v=subNow();document.querySelectorAll("[data-in]").forEach(e=>{const[a,b]=e.dataset.in.split(":");if(a===t)e.hidden=!b.split(",").includes(v)})}
 function renderSub(){const t=tabNow(),v=subNow();$("subs").innerHTML=SUBS[t].map(([k,l])=>`<button data-u="${k}" aria-pressed="${k===v}">${l}</button>`).join("");applySub()}
 $("subs").addEventListener("click",e=>{const u=e.target.dataset.u,t=tabNow();if(!u)return;document.body.classList.remove("brwopen");if(t==="live"){if(u==="iq")S.view="iq";else if(u==="mock"){swap(true);S.view=(S.picks.some(Boolean)||S.bans.length)&&phase()!=="done"?"draft":"mocksetup"}else{swap(false);S.view=S.lvView||"setup"}}else{S.sub=S.sub||{};S.sub[t]=u}save();all();window.scrollTo({top:0})});
+function sixOut(){if(S.mock||!CAND.length||(S.six&&S.six.off)||sixList().length<3)return"";if(PICKC===CAND)return'<p class="note sxout">Your six are all gone, so this is the best of the rest.</p>';
+const x=CAND[0],y=PICKC[0],g=x.w-y.w;return g>=SIXGAP?`<button class="opt sxo" data-a="lock" data-n="${esc(x.n)}"><b>${esc(x.n)}</b><em>${wpc(x.w)}</em><small>Not one of your six, but ${Math.round(g*100)} points better here</small></button>`:""}
 function renderFlow(){document.body.dataset.view=S.view;document.body.classList.toggle("mock",!!S.mock);if(!S.mock&&(S.view==="setup"||S.view==="draft"))S.lvView=S.view;
 document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===tabNow()));renderSub();{const v=$("vbar"),h=S.view==="setup"&&!S.mock&&QOPEN&&$("vpan").hidden?$("qhd"):document.body;if(v.parentNode!==h)h.appendChild(v)}const ph=phase(),cx=ctx(),nx=nextSlot(),mine=ph==="pick"&&nx===cx.my,busy=S.picks.some(Boolean)||S.bans.length>0;
 S.tap=ph==="ban"?"ban":"pick";
@@ -1751,7 +1766,7 @@ if(S.mock&&ph==="ban")msg=S.dec&&S.dec.ban?`<span class="msg"><b>You banned ${es
 else if(S.mock&&ph==="pick")msg=mine?`<span class="msg"><b>Your pick!</b> Suggestions are hidden. Trust your read and tap one of your Power 11 brawlers.</span>`:`<span class="msg"><b>${ORDER[nx]===S.side?"Your bot teammate":"The enemy bot"} is picking</b> (pick ${nx+1} of 6)…</span>`;
 else if(ph==="ban")msg=`<span class="msg"><b>Bans.</b> Best for you${S.bans.length?" of what's left":""}, in order. Tap every ban you see below.</span><div class="opts">${BR.slice(0,3).map((r,i)=>`<button class="opt${i?"":" o1"}" data-a="ban" data-n="${esc(r.n)}"><b>${esc(r.n)}</b></button>`).join("")}</div><button class="btn wide" data-a="picks">Bans done, start picks</button>`;
 else if(ph==="done")msg=`<span class="msg"><b>Draft locked.</b> Here's how to lane it.</span>`;
-else if(mine)msg=`<span class="msg"><b>Your pick.</b> Tap the one you lock in.</span><div class="opts">${CAND.slice(0,3).map((r,i)=>`<button class="opt${i?"":" o1"}" data-a="lock" data-n="${esc(r.n)}"><b>${esc(r.n)}</b><em>${wpc(r.w)}</em><small>${esc(r.P.filter(p=>p.v>0).slice(0,2).map(p=>p.t).join(". ")||"Best of what's left")}</small></button>`).join("")}</div>`;
+else if(mine)msg=`<span class="msg"><b>Your pick.</b> Tap the one you lock in.</span><div class="opts">${PICKC.slice(0,3).map((r,i)=>`<button class="opt${i?"":" o1"}" data-a="lock" data-n="${esc(r.n)}"><b>${esc(r.n)}</b><em>${wpc(r.w)}</em><small>${esc(r.P.filter(p=>p.v>0).slice(0,2).map(p=>p.t).join(". ")||"Best of what's left")}</small></button>`).join("")}</div>${sixOut()}`;
 else msg=`<span class="msg"><b>${ORDER[nx]===S.side?"Your teammate":"The enemy"} is picking</b> (pick ${nx+1} of 6). Tap what they lock in.</span>`;
 $("turn").className="turn"+(mine?" mine":ph==="ban"?" ban":"");$("turn").innerHTML=msg;
 renderLanes();if(ph==="done")renderIQcard();
@@ -1791,7 +1806,7 @@ try{DCT=window.claude&&window.claude.use?await window.claude.use("dictation"):nu
 DCT.onPartial(({text})=>{if(text){vsay("… "+text,false);vhear(text,false)}});DCT.onFinal(({text,alts})=>text&&text.trim()?vhear(text,true,alts):"");
 DCT.onState(({state,reason})=>{VON=state==="listening";$("vmic").setAttribute("aria-pressed",VON);if(VON)vsay("Just say names as they come up: \u201cban Brock, Mandy\u201d, \u201cenemy Piper\u201d, \u201cI\u2019m third pick\u201d.",false);$("vst").textContent=VON?"Listening":"Voice"})})();
 $("qmaps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.md=b.dataset.md;S.map=b.dataset.m;QOPEN=false;autoStyle();save();all();window.scrollTo({top:0})});
-$("qsheet").addEventListener("click",e=>{if(e.target.id==="qchg"){QOPEN=true;all();window.scrollTo({top:0})}});
+$("qsheet").addEventListener("click",e=>{if(sixTap(e))return;if(e.target.id==="qchg"){QOPEN=true;all();window.scrollTo({top:0})}});
 $("modes").addEventListener("click",e=>{const v=e.target.dataset.v;if(v){S.md=v;save();all()}});
 $("pos").addEventListener("click",e=>{const v=+e.target.dataset.v;if(!v)return;S.side=ORDER[v-1];S.slot=ORDER.slice(0,v-1).filter(x=>x===S.side).length;save();all()});
 $("side").addEventListener("click",e=>{const v=e.target.dataset.v;if(v){S.side=v;save();all()}});

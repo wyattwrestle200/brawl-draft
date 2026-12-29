@@ -1090,6 +1090,7 @@ const UPDP={lvl:.015,g1:.015,g2:.005,s1:.02,s2:.005,h:.025,gear:.007};
 function upgUse(n,pushTop,rankTop){const x=ent(n),why=[];let U=5;const lg=(RK&&RK.lad&&RK.lad.b&&RK.lad.b[n])?RK.lad.b[n][0]:0,r=myRec(n,S.map),rg=r?r.rg:0;
 if(lg+rg){U+=1.5*(lg+rg);why.push(`${lg+rg} game${lg+rg===1?"":"s"} tracked`)}
 const t=x.tr||0;if(t>=1000&&t<2000){U+=30;why.push(`${(2000-t).toLocaleString()} from Prestige 2`)}else if(t>=700&&t<1000){U+=15;why.push(`${1000-t} from Prestige 1`)}
+if(x.l>=11&&!(x.sc||0)){U+=15;why.push("Power 11 with no star power yet")}
 if(pushTop.has(n)){U+=20;why.push("a best push right now")}if(rankTop.has(n)){U+=15;why.push("a top Ranked pick for you")}return{U,why}}
 function upgOptions(){const L=liveEvents(),pushTop=new Set(),rankTop=new Set();const own=names().filter(n=>ent(n).o);
 if(L.length){const all=[];L.forEach(e=>own.filter(n=>ent(n).l>=9&&(ent(n).tr||0)>=500).forEach(n=>{try{const E=tpg(n,e).E;if(!isNaN(E))all.push({n,E})}catch(err){}}));all.sort((a,b)=>b.E-a.E).slice(0,12).forEach(x=>pushTop.add(x.n))}
@@ -1143,8 +1144,8 @@ rk=`<ol>${R.slice(0,5).map(r=>`<li><b>${esc(r.m)}</b> <span class="s">${MODES[r.
 const H=[],T=[];names().forEach(x=>{if(x===n)return;const h=hrH(n,x);if(h&&h.g>=30)H.push({x,h});const t=hrS(n,x);if(t&&t.g>=30)T.push({x,t})});H.sort((a,c)=>c.h.x-a.h.x);T.sort((a,c)=>c.t.x-a.t.x);
 const row=(r,k)=>`<li><b>${esc(r.x)}</b> ${pc(r[k].w/r[k].g)} <span class="s">${r[k].w}–${r[k].g-r[k].w}</span></li>`;
 const mu=H.length?`<div class="mu"><div><h4>Beats</h4><ul>${H.filter(r=>r.h.x>0&&r.h.w/r.h.g>.5).slice(0,5).map(r=>row(r,"h")).join("")||'<li class="s">Nothing stands out</li>'}</ul></div><div><h4>Countered by</h4><ul>${H.slice().reverse().filter(r=>r.h.x<0&&r.h.w/r.h.g<.5).slice(0,5).map(r=>row(r,"h")).join("")||'<li class="s">Nothing stands out</li>'}</ul></div></div><h4>Best teammates</h4><ul>${T.slice(0,4).filter(r=>r.t.x>0).map(r=>row(r,"t")).join("")||'<li class="s">Not enough games</li>'}</ul><p class="note" style="margin:4px 0 0">Win rates are from top-player Ranked games; the order accounts for how strong each brawler is overall.</p>`:'<p class="note">Not enough top-player games for matchups yet.</p>';
-const yr=(S.games||[]).filter(g=>g.me===n),yt=(S.tg||[]).filter(g=>g.me===n),rec=a=>{const w=a.filter(g=>g.r==="W").length,l=a.filter(g=>g.r==="L").length;return`${w}–${l}`};
-const you=yr.length||yt.length?`<div class="kv">${yr.length?`<span>Ranked <b>${rec(yr)}</b></span>`:""}${yt.length?`<span>Ladder <b>${rec(yt)}</b> <span class="s">${[...new Set(yt.map(g=>g.map))].slice(0,3).map(esc).join(", ")}</span></span>`:""}</div>`:'<p class="note">No games with them in your synced battles yet.</p>';
+const RM0=RK&&RK.games?rkMatches(RK.games).filter(m=>match(m.me)===n):[],rw=RM0.filter(m=>m.result==="victory").length,lb=RK&&RK.lad&&RK.lad.b&&RK.lad.b[n],db=RK&&RK.du&&RK.du.b&&RK.du.b[n],ys=[["Ranked matches",rw,RM0.length-rw],["Trophy games",lb?lb[1]:0,lb?lb[0]-lb[1]:0],["Duels",db?db[1]:0,db?db[0]-db[1]:0]].filter(x=>x[1]+x[2]);
+const you=ys.length?`<div class="kv">${ys.map(x=>`<span>${x[0]} <b>${x[1]}\u2013${x[2]}</b></span>`).join("")}</div>`:'<p class="note">You haven\u2019t played them since tracking started.</p>';
 box.innerHTML=`<button class="btn" id="brwback">Back to all brawlers</button><h3>${esc(n)}</h3><p class="note" style="margin:2px 0 0">${esc(CN[b.c]||"")}</p><div class="kv">${kv.join("")}</div>
 <h4>Best in the current rotation</h4>${rot}${rk?`<h4>Best Ranked maps</h4>${rk}`:""}${mu}<h4>Your record</h4>${you}
 <details class="more" id="brwld"${LDO?" open":""}><summary>Loadout and trend</summary>${load}${trendSvg(n)}</details>

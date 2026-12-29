@@ -244,12 +244,12 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    221,815 possible trios never appear, and 7,414 of the 22,100 he can build from Power 11s.
    - The model holds for them (players it never saw): unseen trios said 24.9 / 45.0 / 54.9 / 72.6%, won 24.6 / 44.7 / 56.2 / 72.5%. Best 3% by brawlers: said 71.2, won 71.6 (1,071 games). An "unseen" term is worth 0.0.
    - Covering the field adds nothing over the sum of strengths and matchups ("best answer to each enemy" z -0.5, "cover field" z -0.1); avoiding one big hole barely shows (z 2.8, overstated because games repeat across folds). Use it as a tie-break only.
-   - Given to him (chance against real players, his levels and record): Hank/Pearl/Vince 75%, Angelo/Charlie/Pearl 76%, Charlie/Griff/Pearl 73%, Gus/Tara/Vince 70%, Janet/Rey/Sirius 72%. Not better than the best known trio (Angelo/Gale/Pearl 76%). Check how they did.
+   - Given to him (chance against real players, his levels and record): Hank/Pearl/Vince 75%, Angelo/Charlie/Pearl 76%, Charlie/Griff/Pearl 73%, Gus/Tara/Vince 70%, Janet/Rey/Sirius 72%. Not better than the best known trio (Angelo/Gale/Pearl 76%). First check (Dec 29): Hank/Pearl/Vince went 6-1; he hasn't tried the others.
 
 45. **What Duels pays** (Dec 28, 689,924 sides with trophy changes; `pay` in `duels.json`, `dzPay`, `dzFast`). All three brawlers together: about +14 for a win and -2 to -7 for a loss up to 1,000 trophies, +13/-8 at 1,000-1,400, +8/-9 from 2,000.
    - Per match for Wyatt, best trio: about +12 with two brawlers under 250, +10 to +11 at 500-1,000, +7.7 at 1,000-1,400, +3.5 above. His real 3v3 games paid 6.1-6.5 at 500-1,000 (319 games). Both take about 2.4 minutes start to start.
    - Only fresh low-level brawlers and long win streaks beat it, so "Most trophies" still leads with those and shows the Duels trio on its own line. It adds only 4-5 a win to one brawler, so it's slow for prestige goals.
-   - `brawl_sync.py` keeps his own Duels trophy changes (`chg`) from Dec 28 on. Check the numbers above against them.
+   - `brawl_sync.py` keeps his own Duels trophy changes (`chg`) from Dec 28 on. First 40 (Dec 28-29): 28-12, +7.65 a match, so the +10 to +11 above is too high for him so far.
    - Autopilot kept its first target for good, even when another brawler had become much closer (Hank with 123 games left while Najia had 34). It now switches when another needs under 60% of the games, unless he picked the target himself (`m_p2`).
 
 46. **How few brawlers he needs in Ranked** (Dec 28, `research/main_pool*.py`: 120 simulated drafts on each of the 24 maps, scored by the page's own `recList`, half to choose, half to test). Best pick from all 52 Power 11s 59.1% a round;
@@ -259,6 +259,10 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 47. **"My six" switch** (Dec 28, Wyatt said yes; `SIX0`, `roster`, `sixBar`, `PICKC` in Draft, on by default, off in mock drafts). Picks, the map sheet and bans use the six from lesson 46; `CAND` stays the full list (grid, grading, "all my brawlers").
    A brawler outside the six shows only when it's 3+ points better (`SIXGAP`): 1 draft in 40 in 1,440 simulated ones. Win a round there: all Power 11s 59.5%, six only 59.2%, six plus that line 59.4%. He can edit the six (`S.six.l`).
    The six belong to Season 52's maps (`SIXM`): when the pool changes, the page says so. Then rerun `research/main_pool.py` and update both constants.
+
+48. **Checking the six on real matches** (Dec 28 evening to Dec 29): 14-8 overall, Rank Score 6,000 to 6,790 (Legendary II). With the six 8-3, with others 6-5 (Vince 0-2). Too few to prove anything; keep counting.
+   "Your record" on a brawler's page used to read only the games the phone happened to import and said "no games" for brawlers he had played. It now reads the full history (`RK`).
+   Not in the Push chance yet: a Power 11 with no star power or gears (Draco, Dec 29). His number there is a bit high.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

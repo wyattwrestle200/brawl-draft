@@ -314,6 +314,7 @@ def main():
                               1 if g.get("result") == "victory" else 0, g.get("bt"),
                               # against bots? 1 / 0, or None when that game wasn't checked (before Dec 23)
                               None if g.get("xb") is None else int(g["xb"] == g["xn"])] for g in LAD[-600:]]
+            D["rk"]["upg"] = [[t, m(n), w] for t, n, w in RK.get("upg", [])][-60:]
             if isinstance(D.get("me"), dict) and D["me"].get("ranked"):
                 D["rk"]["acct"] = D["me"]["ranked"]
         except (OSError, ValueError):
@@ -380,6 +381,14 @@ def main():
             if MF.get("ok") and MF.get("v") == 1 and (datetime.now(timezone.utc) - datetime.fromisoformat(MF["at"])).days <= 3:
                 D["maps"] = MF
         except (OSError, ValueError, KeyError):
+            pass
+        # What each upgrade is worth, measured (kit_model.py; run by hand, kept in the repo)
+        try:
+            with open(os.path.join(ROOT, "kit.json"), encoding="utf-8") as f:
+                KT = json.load(f)
+            if KT.get("v") == 1:
+                D["kit"] = KT
+        except (OSError, ValueError):
             pass
         # How much cheating there is, day by day (hacker_watch.py, on the hacker-data branch)
         try:

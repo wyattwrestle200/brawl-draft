@@ -144,6 +144,50 @@ def track_ranked(ranked, battles):
         json.dump(H, f, indent=1)
 
 
+def new_upgrades(old, new, t):
+    """What got better on each brawler between two exports: [time, brawler, what]."""
+    O, out = {b["name"]: b for b in old}, []
+    bf = lambda b: {k for k, v in b["buffies"].items() if v} if isinstance(b.get("buffies"), dict) else set()
+    for b in new:
+        o = O.get(b["name"])
+        if not o:
+            out.append([t, b["name"], "Unlocked"])
+            continue
+        if b["power"] > o["power"]:
+            out.append([t, b["name"], f"Power {b['power']}"])
+        for f, w in (("gadgetNames", "gadget"), ("starPowerNames", "star power"), ("hyperChargeNames", "hypercharge"), ("gears", "gear")):
+            for x in b.get(f) or []:
+                if x not in (o.get(f) or []) and len(b[f]) > len(o.get(f) or []):
+                    out.append([t, b["name"], f"{x.split(' (')[0]} {w}"])
+        for k in sorted(bf(b) - bf(o)):
+            out.append([t, b["name"], {"gadget": "Gadget", "starPower": "Star power", "hyperCharge": "Hypercharge"}[k] + " Buffie"])
+    return out
+
+
+# found by comparing older exports by hand, before this log existed (Dec 30)
+UPG_SEED = [["2026-12-29T19:23:52+00:00", "DRACO", "Power 11"], ["2026-12-29T19:23:52+00:00", "GALE", "Star power Buffie"],
+            ["2026-12-30T18:07:28+00:00", "8-BIT", "Gadget Buffie"], ["2026-12-30T18:07:28+00:00", "8-BIT", "Hypercharge Buffie"],
+            ["2026-12-30T18:07:28+00:00", "DRACO", "Shredding star power"], ["2026-12-30T18:07:28+00:00", "DRACO", "Damage gear"]]
+
+
+def log_upgrades(brawlers):
+    """Compare with the last export and keep the last 200 upgrades in ranked_history.json."""
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            old = json.load(f)["brawlers"]
+        with open(RANKED_LOG, encoding="utf-8") as f:
+            H = json.load(f)
+    except (OSError, ValueError, KeyError):
+        return
+    got = new_upgrades(old, brawlers, datetime.now(timezone.utc).isoformat(timespec="seconds")) if brawlers and old else []
+    if got or "upg" not in H:
+        H["upg"] = (H.get("upg", UPG_SEED) + got)[-200:]
+        with open(RANKED_LOG, "w", encoding="utf-8") as f:
+            json.dump(H, f, indent=1)
+    if got:
+        print("New upgrades:", ", ".join(f"{n} {w}" for _, n, w in got))
+
+
 CTX = ssl.create_default_context()
 
 
@@ -278,6 +322,7 @@ def main():
     for b in battles:
         b.pop("_e", None)                           # other players' tags are never saved
     track_ranked(ranked, battles)
+    log_upgrades(brawlers)                          # before the old export is replaced
 
     out = {
         "source": "brawl_sync.py",

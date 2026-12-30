@@ -4,7 +4,7 @@
 Two calls a player: the battle log (up to 25 games, on several brawlers) and the account (which gadgets, star powers, hypercharge, gears and
 Buffies each of those brawlers has). The same person playing one brawler with a full kit and another without is the comparison that counts.
 
-Writes kit_big.json: {"p": {player: {"a": [trophies, 3v3 wins, level, Ranked rating, best ever], "k": {brawler: [power, gadgets, star powers, hypercharge, gears, buffies as bits g1 s2 h4]},
+Writes kit_big.json: {"p": {player: {"a": [trophies, 3v3 wins, level, Ranked rating, best ever], "k": {brawler: [power, gadgets, star powers, hypercharge, gears, buffies as bits g1 s2 h4, trophies, best trophies]},
                                      "g": [[time, "R" Ranked / "L" ladder, mode, map, brawler, power, brawler trophies or rank, won, teammates, enemies, enemy trophies, enemy powers, team trophies]]}},
                       "one": {brawler: {"s"/"g": {name: how many own only this one}, "gear": {name: count}, "n": owners at Power 11, "full": [2 gadgets, 2 star powers, hyper, 2+ gears], "bf": [g, s, h]}}}
 Players are hashed. Names and tags are never saved.
@@ -41,7 +41,7 @@ def bits(b):
 
 
 def kit(b):
-    return [b.get("power") or 0, len(b.get("gadgets") or []), len(b.get("starPowers") or []), int(bool(b.get("hyperCharges"))), len(b.get("gears") or []), bits(b)]
+    return [b.get("power") or 0, len(b.get("gadgets") or []), len(b.get("starPowers") or []), int(bool(b.get("hyperCharges"))), len(b.get("gears") or []), bits(b), b.get("trophies") or 0, b.get("highestTrophies") or 0]
 
 
 def games(tag, log, keep):

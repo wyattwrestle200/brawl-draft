@@ -8,6 +8,9 @@ Three daily numbers, all from public battle logs. Only totals are saved: no tags
   quiet  Share of players seen that day who then didn't play at all for two full days. A ban wave makes it jump. Read three days later.
   dodge  How much more accounts under level 150 win than the draft predicts for each straight-shooting enemy they face. It doesn't depend on which
          brawler cheaters like this month, so it still works if they switch. Noisy: used over seven days.
+  qf     Of the players checked for "quiet": how many had those four brawlers in 30%+ of their Ranked rounds, among those who stopped and those who kept playing.
+         In the December wave the ones who vanished used them several times as often. On Dec 27 "quiet" doubled over the holidays with nothing else moving, so a
+         jump alone is no longer called a ban wave.
 
 hackers.json: {"v": 1, "at": time, "days": {"20261221": {"look": {rank: [players, with the look]}, "quiet": {rank: [players, quiet]},
               "dodge": {"lo"/"hi": 4 x [rounds, won, expected, variance] for 0-3 straight shooters}}}, "view": what the page shows}
@@ -47,6 +50,20 @@ def has_look(rounds, level):
     if len(rounds) < 8:
         return None
     return bool(level and level < 150 and sum(b in FOUR for b in rounds) >= .3 * len(rounds))
+
+
+def four_heavy(rounds):
+    """Any account level: is this somebody who mostly plays the four? None = too few rounds."""
+    return None if len(rounds) < 8 else sum(b in FOUR for b in rounds) >= .3 * len(rounds)
+
+
+def wave_like(qf):
+    """Did the players who stopped use the four clearly more often than the ones who kept playing? qf = {"q": [n, k], "a": [n, k]}"""
+    (n, k), (m, j) = qf["q"], qf["a"]
+    if n < 60 or m < 500:
+        return False
+    a, b = (k + .5) / (n + 1), (j + .5) / (m + 1)
+    return a > 2 * b and math.log(a / b) > 2.5 * math.sqrt(1 / (k + .5) + 1 / (j + .5))
 
 
 def is_quiet(days, d, lag=2):
@@ -148,7 +165,7 @@ def view(H):
     waves = set(KNOWN_WAVES)
     for d, (s, e) in q.items():
         near = sorted(q[x][0] for x in q if x != d and x not in KNOWN_WAVES and add(d, -10) <= x <= add(d, 10))
-        if len(near) >= 4 and s > 1.5 * near[len(near) // 2] and s - near[len(near) // 2] > 4 * e:
+        if len(near) >= 4 and s > 1.5 * near[len(near) // 2] and s - near[len(near) // 2] > 4 * e and wave_like(D[d].get("qf") or {"q": [0, 0], "a": [0, 0]}):
             waves.add(d)
     out = []
     for d in ds:
@@ -239,12 +256,18 @@ def main():
                 gone, fail = gone + (log is False), fail + (log is not False)
                 continue
             gd, rk = read_log(tag, log)
-            o = N.setdefault((kind, d), {"c": {}, "dodge": new_dodge()})
+            o = N.setdefault((kind, d), {"c": {}, "dodge": new_dodge(), "qf": {"q": [0, 0], "a": [0, 0]}})
             c = o["c"].setdefault(str(r), [0, 0])
             if kind == "quiet":
                 if gd:
                     c[0] += 1
-                    c[1] += is_quiet(gd, d)
+                    z = is_quiet(gd, d)
+                    c[1] += z
+                    y = four_heavy([x[4][0] for x in rk])
+                    if y is not None:
+                        f = o["qf"]["q" if z else "a"]
+                        f[0] += 1
+                        f[1] += y
                 continue
             lv = pr.get("expLevel") or 0
             y = has_look([x[4][0] for x in rk], lv)
@@ -260,6 +283,9 @@ def main():
             continue
         x = days.setdefault(d, {})
         x[kind] = o["c"]
+        if kind == "quiet":
+            x["qf"] = o["qf"]
+            print("the four among those who stopped / kept playing:", o["qf"], "ban wave" if wave_like(o["qf"]) else "no sign of a ban wave")
         if kind == "look":
             x["dodge"] = {k: [[c[0], c[1], round(c[2], 1), round(c[3], 1)] for c in v] for k, v in o["dodge"].items()}
     H["at"] = datetime.now(timezone.utc).isoformat(timespec="seconds")

@@ -262,7 +262,21 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
 
 48. **Checking the six on real matches** (Dec 28 evening to Dec 29): 14-8 overall, Rank Score 6,000 to 6,790 (Legendary II). With the six 8-3, with others 6-5 (Vince 0-2). Too few to prove anything; keep counting.
    "Your record" on a brawler's page used to read only the games the phone happened to import and said "no games" for brawlers he had played. It now reads the full history (`RK`).
-   Not in the Push chance yet: a Power 11 with no star power or gears (Draco, Dec 29). His number there is a bit high.
+
+49. **What upgrades are worth** (Dec 30: `kit_scrape.py`, workflow "Kit scrape", by hand, 30 min, `kit-data` branch; then `python3 kit_model.py kit_big.json.gz lw.json` writes `kit.json`, which is committed).
+   213,428 Ranked rounds, 12,322 players, each compared with themselves on other brawlers (draft strength and best trophies on the brawler taken out). Points a round:
+   - Second gear +2.9 +-0.7, two instead of none +3.7 +-0.7. Full Buffie set +2.9 +-0.8, but one or two Buffies nothing clear (third one against two: +3.3 +-0.8). Hypercharge +0.8 +-0.8, second star power +0.5 +-0.7,
+     second gadget 0.1 +-0.7. Placebo: a third owned gear, which does nothing in a match, +0.4 +-0.4, so it isn't just "people invest in what they're good at".
+   - Knowing the brawler: +1.0 +-0.15 per doubling of its best trophies. The old draft score counted about 0.4.
+   - On players not used to fit it: kit slope 0.84 and 0.58 (+-0.15), mastery 1.36 and 0.84. Kit effects are shrunk to 71%.
+   - Buffies can't be told apart per brawler (split halves r = -0.5), so the old S-to-D Buffie ratings are no longer used. About 88% of the people who bring a Buffie brawler to Ranked have the full set.
+   - Don't measure this on the ladder: under-geared brawlers just sit at lower trophies, and the numbers come out as nonsense. Above 1,000 trophies the ladder does agree roughly (Buffies ~+3, second gear ~+2.5).
+   - Now in the draft score (`kitK`, `kitM`, relative to what the average user of that brawler has: `KWT.av`), in Push (`kitZ`) and in the upgrade guide. The six stayed the same.
+50. **Upgrade guide** (Dec 30; `upList`, `rkShare`, `upChk` in Brawlers > Upgrades). Ranked list = share of drafts where it's his best pick x points. `rkShare` is a softmax over the 24 maps (`UPT`), checked against 2,880 simulated drafts
+   (Mr. P 27.1 vs 27.8%, Lou 14.9 vs 15.8, Najia 14.8 vs 12.9, Hank 12.8 vs 19.8). Trophies list also counts what he brings to Duels. Levels, first gadgets and first star powers are estimates (nobody in Ranked lacks them).
+   `brawl_sync.py` logs every upgrade (`upg` in `ranked_history.json`). `KT` was already a variable on the page: hence `KWT`.
+51. **False ban wave** (Dec 30): the Hackers page called Dec 27 a ban wave because 5.4% stopped playing. It was the holidays: the ones who stopped played the four hacker brawlers no more than the rest (2.3% vs 1.9%), and the four's pick
+   rates didn't move. A jump now needs that check too (`wave_like`, `qf`).
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

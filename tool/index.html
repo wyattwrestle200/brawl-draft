@@ -421,7 +421,7 @@ i.spark{display:none}
 .vbar{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:30;max-width:600px;margin-inline:auto;display:flex;gap:12px;align-items:center;padding:8px 14px 8px 8px;border-radius:14px;background:var(--paper);border:1px solid var(--line2);box-shadow:0 10px 30px rgba(0,0,0,.14)}
 .vmic{flex:none;width:44px;height:44px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center}
 .vmic svg{width:22px;height:22px}
-.vmic[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 25%,transparent)}
+.vmic[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:0 0 0 calc(3px + 9px*var(--lv,0)) color-mix(in srgb,var(--red) 28%,transparent);transition:box-shadow .08s linear}
 .vbar{flex-wrap:wrap}.vtxt{flex:1 1 0}.vkb{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line2);background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}
 .vpan{flex:1 0 100%;padding-left:6px}.vpan[hidden],.vsug[hidden],#vqw[hidden]{display:none}.vpan>input{width:100%;min-height:44px;font-size:16px;padding:0 12px;border:1px solid var(--line2);border-radius:10px;background:var(--bg);color:var(--ink)}.vpan label{display:flex;gap:8px;align-items:center;font-size:13px;min-height:36px}
 .vsug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.vsug button{font:600 14px/1 Inter,sans-serif;min-height:38px;padding:0 12px;border-radius:9px;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
@@ -1530,7 +1530,7 @@ if(r==="ban"){if(S.bans.length<6){S.bans.push(n);out.push("Ban: "+n)}else skip.p
 const my=ctx().my,i=r==="me"?my:r==="al"?ORDER.findIndex((s,k)=>s===S.side&&k!==my&&!S.picks[k]):r==="en"?ORDER.findIndex((s,k)=>s!==S.side&&!S.picks[k]):nextSlot();
 if(fill(i,n))out.push((i===my?"You":ORDER[i]===S.side?"Teammate":"Enemy")+": "+n);else skip.push(n+" (no open "+(r==="en"?"enemy":r==="al"?"teammate":"")+" slot)")}}
 if(out.length){save();all()}
-vsay((out.length?out.join(" · "):"Nothing to change")+(skip.length?" — skipped "+skip.join(", "):"")+(text?`  (“${text}”)`:""),!!out.length);return out.join(", ")}
+vsay((out.length?out.join(" · "):"Nothing to change")+(skip.length?" — skipped "+skip.join(", "):"")+(text&&!(DCT&&DCT.own&&VON)?`  (“${text}”)`:""),!!out.length);return out.join(", ")}
 const vsay=(t,ok)=>{const el=$("vlog");$("vbar").classList.add("open");clearTimeout(vsay.t);vsay.t=setTimeout(()=>{if(!VON&&$("vpan").hidden&&$("vsug").hidden)$("vbar").classList.remove("open")},9000);el.textContent=t;el.classList.toggle("ok",!!ok)};
 let DCT=null,VON=false;
 /* Hearing in progress. The phone keeps revising a sentence while you talk, so names fill in as soon as the words hold still for
@@ -1553,8 +1553,8 @@ else if(VU)said=VU.said;
 if(final){if(!acts.length)vsay(unk.length?`Heard “${text}”.`:text.trim()?`Didn’t catch a brawler or map in “${text}”.`:"",false);vsug(unk);VU=null}
 return said||""}
 /* "Did you mean": up to two words it couldn't place, with the closest names. Tapping one fills it in and remembers it. */
-function vsug(unk){const box=$("vsug"),cx=ctx(),R=(unk||[]).map(u=>({u,g:vguess(u.w).filter(n=>!cx.used.has(n))})).filter(x=>x.g.length).slice(-2);box.hidden=!R.length;
-box.innerHTML=R.map(x=>`<span>“${esc(x.u.w)}”:</span>${x.g.map(n=>`<button data-w="${esc(x.u.w)}" data-r="${x.u.r||""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}`).join("");
+function vsug(unk){const box=$("vsug"),cx=ctx(),R=(unk||[]).map(u=>({u,g:(u.g||vguess(u.w)).filter(n=>!cx.used.has(n))})).filter(x=>x.g.length).slice(-2);box.hidden=!R.length;
+box.innerHTML=R.map(x=>`<span>${x.u.w?`“${esc(x.u.w)}”:`:"Did you say"}</span>${x.g.map(n=>`<button data-w="${esc(x.u.w)}" data-s="${esc(x.u.s||"")}" data-r="${x.u.r||""}" data-n="${esc(n)}">${esc(n)}</button>`).join("")}`).join("");
 if(R.length){$("vbar").classList.add("open");clearTimeout(vsay.t)}}
 function vtoggle(){if(!DCT){vkeys(true);return}if(VON){DCT.stop().catch(()=>{});return}DCT.start().catch(e=>{const c=e&&(e.code||e.reason||e.message);vsay(c==="not_granted"?"The mic is blocked for this page. Use the tiles instead, or allow the mic in your browser settings.":"Couldn’t start the mic"+(c?` (${c})`:"")+". Tap to try again.",false)})}
 function vkeys(on){const p=$("vpan");p.hidden=on==null?!p.hidden:!on;$("vkb").setAttribute("aria-expanded",!p.hidden);if(!p.hidden){if($("vbar").parentNode!==document.body)document.body.appendChild($("vbar"));$("vbar").classList.add("open");$("vin").value="";VU=null;$("vin").focus()}else vsay($("vlog").textContent,false)}
@@ -1824,7 +1824,7 @@ document.addEventListener("keydown",e=>{if((e.key==="m"||e.key==="M")&&!e.metaKe
 $("vkb").addEventListener("click",()=>vkeys());
 $("vin").addEventListener("input",e=>{const t=e.target.value;if(t.trim())vhear(t,false)});
 $("vin").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();const t=e.target.value;if(t.trim())vhear(t,true);e.target.value=""}});
-$("vsug").addEventListener("click",e=>{const d=e.target.dataset;if(!d.n)return;S.vl=S.vl||{};S.vl[d.w]=d.n;VPH=null;VU=null;save();$("vsug").hidden=true;voiceApply("",(d.r?[{t:"role",r:d.r}]:[]).concat({t:"br",n:d.n}))});
+$("vsug").addEventListener("click",e=>{const d=e.target.dataset;if(!d.n)return;if(d.w){S.vl=S.vl||{};S.vl[d.w]=d.n;VPH=null}if(d.s){S.ve=S.ve||{};S.ve[d.s]=d.n;const k=Object.keys(S.ve);if(k.length>150)delete S.ve[k[0]];if(EAR&&!EAR.dead)EAR.w.postMessage({t:"own",own:S.ve})}VU=null;save();$("vsug").hidden=true;voiceApply("",(d.r?[{t:"role",r:d.r}]:[]).concat({t:"br",n:d.n}))});
 /* The browser's own speech recognition.
    iPhones: a WebKit bug (321436, reported on iOS 27) leaves the mic deaf after the first listen, without an error. What people
    there found to work: speak a short phrase, start listening when it ends, one sentence at a time, and never stop or abort a
@@ -1847,9 +1847,55 @@ if(VIOS){clearInterval(wd);wd=setInterval(()=>{if(live&&Date.now()-ev>20000){cle
 const again=()=>{if(!VIOS){setTimeout(open,fast?500:80);return}const t=next||(S.vq?"ok":"go on");next="";speak(S.vq&&t!=="ok"?"ok":t,open)};
 return{start(){want=true;idle=fast=0;next="";St({state:"listening"});if(!live){if(VIOS)speak("Ready",open);else open()}return Promise.resolve()},
 stop(){want=false;clearTimeout(VT);VU=null;St({state:"idle"});return Promise.resolve()},onPartial(f){P=f},onFinal(f){F=f},onState(f){St=f}}}
+/* The app's own listener (Dec 30). iPhones go deaf after one use of the browser's speech recognition (above), so the page records the mic itself and
+   ear-worker.js turns the sound into brawlers, maps and draft words on the phone. Nothing is sent anywhere. A stretch of talking is
+   read every EARP ms while it's going on and once more after EARQ ms of quiet. */
+const EARV="4a345b90",EARP=450,EARQ=420,EARWORD={"#ban":"ban","#enemy":"enemy","#ally":"teammate","#me":"me","#p1":"im first pick","#p2":"im second pick","#p3":"im third pick","#p4":"im fourth pick","#p5":"im fifth pick","#p6":"im sixth pick","#undo":"undo","#new":"new draft","#lock":"lock in","#picks":"start picks"};
+/* words -> the sentence the draft parser already understands; unsure ones become "did you mean" */
+function earText(R,final){const o=[],ask=[];let role="";R.forEach(x=>{const nm=x.alt.filter(a=>BB[a[0]]);if(x.w&&x.w[0]==="#"){if(x.w==="#unk"||x.p<.5)return;if(/^#(ban|enemy|ally|me)$/.test(x.w))role={"#ban":"ban","#enemy":"en","#ally":"al","#me":"me"}[x.w];o.push(EARWORD[x.w]);return}
+if(x.w&&x.p>=(final?.5:.7)){o.push(x.w);return}if(final&&nm.length&&x.said)ask.push({w:"",r:role,s:x.said,g:nm.slice(0,3).map(a=>a[0])})});return{text:o.join(" "),ask}}
+let EAR=null;function earPrep(say){if(EAR&&!EAR.dead){EAR.say=say||EAR.say;return EAR.ok}
+const w=new Worker("ear-worker.js?v="+EARV);EAR={w,say,dead:false,busy:false,on:null};EAR.ok=new Promise((res,rej)=>{w.onmessage=e=>{const m=e.data;if(m.t==="load"){if(EAR.say)EAR.say(m.p)}else if(m.t==="ready")res();else if(m.t==="heard"){EAR.busy=false;if(EAR.on)EAR.on(m)}else if(m.t==="error"){EAR.busy=false;if(m.at==="load"){EAR.dead=true;rej(new Error(m.msg))}else if(EAR.on)EAR.on({t:"heard",id:m.id,final:true,r:[]})}};w.onerror=e=>{EAR.dead=true;rej(new Error(e.message||"worker"))}});w.postMessage({t:"load",v:EARV,own:S.ve||{}});return EAR.ok}
+function earDictation(){if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.Worker&&window.WebAssembly&&(window.AudioContext||window.webkitAudioContext)))return null;
+let P=()=>{},F=()=>{},St=()=>{},want=false,ac=null,ms=null,node=null,src=null,gen=0,wd=0,last=0,loud=0,tries=0,wl=null;
+const RB=new Float32Array(16000*6);let total=0,fl=.003,seg=-1,quiet=0,hot=0,nextP=0,id=0,segId=0,q=[],rate=48000,frac=0,hist=new Float32Array(0),taps=null;
+const fir=r=>{const n=2*Math.ceil(12*Math.max(1,r))+1,c=(n-1)/2,f=.46/Math.max(1,r),t=new Float32Array(n);let s=0;for(let i=0;i<n;i++){const x=i-c;t[i]=(x?Math.sin(2*Math.PI*f*x)/(Math.PI*x):2*f)*(.5+.5*Math.cos(Math.PI*x/(c+1)));s+=t[i]}return t.map(v=>v/s)};
+/* any sample rate -> 16 kHz */
+const down=b=>{const r=rate/16000,h=(taps.length-1)/2,x=new Float32Array(hist.length+b.length);x.set(hist);x.set(b,hist.length);const o=[];let p=frac;for(;p+h+1<x.length;p+=r){const i=Math.floor(p),a=p-i;let s0=0,s1=0;for(let k=0;k<taps.length;k++){const j=i+k-h;if(j>=0)s0+=x[j]*taps[k];if(j+1>=0)s1+=x[j+1]*taps[k]}o.push(s0+(s1-s0)*a)}
+const keep=Math.max(0,Math.floor(p)-h-1);frac=p-keep;hist=x.slice(keep);return o};
+const cut=(a,b)=>{const n=b-a,o=new Float32Array(n);for(let i=0;i<n;i++)o[i]=RB[(a+i)%RB.length];return o};
+const pump=()=>{if(EAR.busy||!q.length)return;const m=q.shift();EAR.busy=true;EAR.w.postMessage({t:"run",id:m.id,final:m.final,pcm:m.pcm},[m.pcm.buffer])};
+const ask=(final,end)=>{const a=Math.max(seg,end-65600);if(end-a<3200)return;q=q.filter(m=>m.final);if(!final&&EAR.busy)return;q.push({id:segId,final,pcm:cut(a,end)});pump()};
+const close=end=>{ask(true,end);seg=-1;hot=quiet=0};
+/* 20 ms at a time: is somebody talking? */
+const step=()=>{let e=0;for(let i=total-320;i<total;i++){const v=RB[i%RB.length];e+=v*v}e=Math.sqrt(e/320);const on=e>Math.max(.0012,fl*2.6);if(!on||e<fl)fl+=(e-fl)*(e<fl?.2:.02);else fl+=(e-fl)*.0008;fl=Math.max(2e-4,Math.min(.05,fl));$("vmic").style.setProperty("--lv",Math.min(1,e*9).toFixed(2));
+if(seg<0){hot=on?hot+1:Math.max(0,hot-1);if(hot>=3){seg=Math.max(0,total-320*3-4000);segId=++id;quiet=0;nextP=total+EARP*16}return}
+quiet=on?0:quiet+20;if(quiet>=EARQ){close(total-Math.max(0,(quiet-300)*16));return}
+if(total-seg>64000){close(total);seg=Math.max(0,total-8000);segId=++id;nextP=total+EARP*16;return}
+if(total>=nextP){nextP=total+EARP*16;ask(false,total)}};
+const feed=b=>{if(!want)return;last=Date.now();let z=0;for(let i=0;i<b.length;i+=16)z=Math.max(z,Math.abs(b[i]));if(z>1e-6)loud=last;for(const v of down(b)){RB[total%RB.length]=v;total++;if(total%320===0)step()}};
+const shut=()=>{gen++;clearInterval(wd);try{node&&node.disconnect();src&&src.disconnect()}catch(e){}node=src=null;if(ms)ms.getTracks().forEach(t=>{t.onended=null;t.stop()});ms=null;const a=ac;ac=null;if(a){a.onstatechange=null;a.close&&a.close().catch(()=>{})}q=[];seg=-1;$("vmic").style.removeProperty("--lv");if(wl){wl.release&&wl.release().catch(()=>{});wl=null}try{if(navigator.audioSession)navigator.audioSession.type="auto"}catch(e){}};
+const fail=t=>{want=false;shut();St({state:"idle"});vsay(t,false)};
+const why=e=>{const n=e&&e.name||"";return n==="NotAllowedError"||n==="SecurityError"?(VIOS?"The mic is blocked. On your iPhone, open Settings, then Apps, Safari, Microphone, and set it to Ask or Allow. Then close this app and open it again.":"The mic is blocked for this page. Allow it in your browser\u2019s settings."):n==="NotFoundError"?"No microphone found.":"Couldn\u2019t open the mic ("+(n||e&&e.message||"unknown")+"). Close other apps that use it and tap again."};
+const reopen=()=>{if(!want)return;if(++tries>3){fail("The mic keeps cutting out. Tap it to try again, or tap the keyboard and dictate there.");return}shut();open().catch(e=>{if(want)fail(why(e))})};
+async function open(){const g=++gen,A=window.AudioContext||window.webkitAudioContext;try{if(navigator.audioSession)navigator.audioSession.type="play-and-record"}catch(e){}
+const a=ac=new A();const res=a.resume?a.resume().catch(()=>{}):0;            /* inside the tap, or iPhones keep it silent */
+const m=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:true,autoGainControl:true}});if(g!==gen||!want){m.getTracks().forEach(t=>t.stop());return}
+ms=m;await res;if(a.state!=="running"&&a.resume)await Promise.race([a.resume().catch(()=>{}),new Promise(r=>setTimeout(r,800))]);if(g!==gen||!want)return;
+rate=a.sampleRate;taps=fir(rate/16000);hist=new Float32Array(0);frac=0;src=a.createMediaStreamSource(m);
+let ok=false;if(a.audioWorklet)try{await a.audioWorklet.addModule("ear-mic.js?v="+EARV);if(g!==gen)return;node=new AudioWorkletNode(a,"ear-mic");node.port.onmessage=e=>{if(g===gen)feed(e.data)};ok=true}catch(e){}
+if(!ok){node=a.createScriptProcessor(2048,1,1);node.onaudioprocess=e=>{if(g===gen)feed(new Float32Array(e.inputBuffer.getChannelData(0)))}}
+const mute=a.createGain();mute.gain.value=0;src.connect(node);node.connect(mute);mute.connect(a.destination);
+last=loud=Date.now();if(navigator.wakeLock)navigator.wakeLock.request("screen").then(l=>{if(g===gen)wl=l;else l.release()}).catch(()=>{});m.getTracks().forEach(t=>t.onended=()=>{if(g===gen)reopen()});a.onstatechange=()=>{if(g===gen&&want&&a.state!=="running"&&!document.hidden)a.resume&&a.resume().catch(()=>{})};
+clearInterval(wd);wd=setInterval(()=>{if(g!==gen||!want||document.hidden)return;const n=Date.now();if(n-last>2500||n-loud>6000)reopen();else if(n-last<500&&n-loud<500)tries=0},1000)}
+document.addEventListener("visibilitychange",()=>{if(!want)return;if(document.hidden)shut();else{tries=0;setTimeout(reopen,250)}});
+return{own:true,async start(){want=true;tries=0;St({state:"listening"});let pct=-1;const ready=earPrep(p=>{pct=p;if(want)vsay(`Getting the listener ready: ${p}%. Only the first time.`,false)});
+EAR.on=m=>{const x=earText(m.r,m.final);pump();if(!want&&!m.final)return;if(m.final){if(x.text)F({text:x.text});else P({text:""});if(x.ask.length)vsug(x.ask)}else if(x.text)P({text:x.text})};
+try{await Promise.all([open(),ready])}catch(e){if(want)fail(EAR.dead?"The listener didn\u2019t load. Check your internet and tap again, or tap the keyboard and dictate there.":why(e));return}if(want&&pct>=0)St({state:"listening"})},
+stop(){want=false;if(seg>=0&&EAR&&!EAR.dead)close(total);const keep=q;clearTimeout(VT);shut();q=keep;pump();St({state:"idle"});return Promise.resolve()},onPartial(f){P=f},onFinal(f){F=f},onState(f){St=f}}}
 (async()=>{$("vbar").hidden=false;document.body.classList.add("hasv");$("vq").checked=!S.vq;$("vqw").hidden=!VIOS;$("vq").addEventListener("change",e=>{S.vq=!e.target.checked;save()});
-try{DCT=window.claude&&window.claude.use?await window.claude.use("dictation"):null}catch(e){DCT=null}if(!DCT)DCT=webDictation();if(!DCT){$("vlog").textContent="This browser has no speech recognition. Tap the keyboard to type or dictate instead.";return}
-DCT.onPartial(({text})=>{if(text){vsay("… "+text,false);vhear(text,false)}});DCT.onFinal(({text,alts})=>text&&text.trim()?vhear(text,true,alts):"");
+try{DCT=window.claude&&window.claude.use?await window.claude.use("dictation"):null}catch(e){DCT=null}if(!DCT)DCT=earDictation()||webDictation();$("vqw").hidden=!VIOS||!!(DCT&&DCT.own);if(DCT&&DCT.own&&window.caches)setTimeout(()=>caches.open("ear").then(c=>c.match("ear.bin?v="+EARV)).then(h=>{if(h)earPrep()}).catch(()=>{}),1500);if(!DCT){$("vlog").textContent="This browser has no speech recognition. Tap the keyboard to type or dictate instead.";return}
+DCT.onPartial(({text})=>{if(!text)return;if(DCT.own){clearTimeout(VT);vcommit(text,false)}else{vsay("… "+text,false);vhear(text,false)}});DCT.onFinal(({text,alts})=>text&&text.trim()?vhear(text,true,alts):"");
 DCT.onState(({state,reason})=>{VON=state==="listening";$("vmic").setAttribute("aria-pressed",VON);if(VON)vsay("Just say names as they come up: \u201cban Brock, Mandy\u201d, \u201cenemy Piper\u201d, \u201cI\u2019m third pick\u201d.",false);$("vst").textContent=VON?"Listening":"Voice"})})();
 $("qmaps").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;S.md=b.dataset.md;S.map=b.dataset.m;QOPEN=false;autoStyle();save();all();window.scrollTo({top:0})});
 $("qsheet").addEventListener("click",e=>{if(sixTap(e))return;if(e.target.id==="qchg"){QOPEN=true;all();window.scrollTo({top:0})}});

@@ -18,3 +18,7 @@ Collected games are kept on the `state` branch, replaced each run.
 The Brawl Stars API only accepts keys from fixed IP addresses, so requests go through the RoyaleAPI proxy (`bsproxy.royaleapi.dev`). The key is the repository secret `BS_KEY`, made at developer.brawlstars.com with the IP `45.79.218.79`. It is never stored in the code.
 
 To run an update by hand: Actions → Update data → Run workflow (tick "full" for the full collection).
+
+## Voice
+
+The mic in the Draft tab is recognized on the device (`ear/`, `tool/pwa/ear*`); no sound leaves the phone. It contains part of NVIDIA's [stt_en_conformer_ctc_small](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/nemo/models/stt_en_conformer_ctc_small), licensed CC BY 4.0, cut to 12 layers, converted to 8 bits and given a new output layer.

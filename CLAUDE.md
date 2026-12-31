@@ -128,7 +128,7 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - Play order again nothing (slots worth 0.88, 0.94, 0.80 +- 0.04). Map terms nothing measurable (90% of games are one map).
    - Duels pays about +4.7 per brawler for a win and -1.6 for a loss at 500-1000, median 83 seconds a match.
 
-30. **Voice** (Dec 23; he prefers the mic over screen sharing). `vhear`/`vcommit` fill names in while he talks and replay the sentence when the
+30. (Replaced by lesson 52 for the mic itself; the name matching here still handles typed and dictated text.) **Voice** (Dec 23; he prefers the mic over screen sharing). `vhear`/`vcommit` fill names in while he talks and replay the sentence when the
    phone revises it; taps in between are kept. iPhone (his: 14 Plus): WebKit bug 321436 leaves the mic deaf after the first listen, so
    `webDictation` speaks first, listens one sentence at a time and never calls stop/abort. That workaround comes from reports on the bug, not
    from a test on his phone. Names: `VAL` by hand, `VSN` from a pronunciation dictionary, `S.vl` learned from his taps, `VCOM` everyday
@@ -277,6 +277,17 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    `brawl_sync.py` logs every upgrade (`upg` in `ranked_history.json`). `KT` was already a variable on the page: hence `KWT`.
 51. **False ban wave** (Dec 30): the Hackers page called Dec 27 a ban wave because 5.4% stopped playing. It was the holidays: the ones who stopped played the four hacker brawlers no more than the rest (2.3% vs 1.9%), and the four's pick
    rates didn't move. A jump now needs that check too (`wave_like`, `qf`).
+
+52. **The app's own listener** (Dec 30; Wyatt: "the mic is very buggy ... it just didn't work"). The speak-first workaround for WebKit bug 321436 was never tested on his phone and failed. The page no longer uses the browser's speech recognition
+   unless there is no `getUserMedia`: `earDictation` in the page records, `tool/pwa/ear-worker.js` + `ear.wasm` (67 KB, `ear/ear.c`) + `ear.bin` (11.6 MB) turn sound into words on the phone.
+   - `ear.bin` = first 12 layers of NVIDIA stt_en_conformer_ctc_small (CC BY 4.0) + a head trained on ~13,000 clips of synthetic speech (1,000 voices, noise, echo) to hear 40 sounds. Names, maps and draft words are spelled in those sounds in `ear.json`.
+     Learning whole names instead of sounds needed far more data (14% right after 12 passes): don't go back to that.
+   - Scores on voices from a speech program it never trained on (US accents only): single names 92% right + 3.5% one tap away, untouched test set with noise 85% + 3%, wrong name 3-4%, everyday sentences 0 false names in 75. Whole spoken draft in
+     Safari's engine (Playwright WebKit) right three times out of three. Not tested: a real iPhone, a real person, the game's sound.
+   - Taps on "Did you say" are kept in `S.ve` (sounds → name), so it learns how he says a name.
+   - New brawler or map pool: add spellings in `ear/train/vocab.py` / `lex.py`, run `lex.py` (needs piper-tts for espeak), then `python3 ear/pack.py lex.json`. No retraining. `pack.py` also stamps `EARV`; run it after any change to ear files or phones keep the old ones.
+   - `ear/build_ear.sh` rebuilds the wasm (pip install ziglang); `ear/export.py` packs weights. `ear/train/e2e*.py` play a spoken draft into the real page.
+   - Only 64,000 samples (4 s) are read at a time; background talk of 9+ sounds with no "ban"/"enemy" is ignored on purpose.
 
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big

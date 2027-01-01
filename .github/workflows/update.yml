@@ -130,7 +130,7 @@ jobs:
             gh workflow run duels-scrape.yml --repo "${{ github.repository }}" --ref main -f minutes=12 -f players=18000 && echo "$NOW" > last_scrape.json || echo "::warning::Could not start the Duels scrape"
           fi
           TIP=$(git ls-remote origin refs/heads/duels-data | cut -c1-40)
-          if [ "${{ inputs.train }}" != "true" ] && [ -f duels.json ] && [ "\"$TIP\"" = "$(cat duels_tip.json 2>/dev/null)" ] && [ $(( NOW - $(cat last_duels.json 2>/dev/null || echo 0) )) -lt 84600 ]; then exit 0; fi
+          if [ "${{ inputs.train }}" != "true" ] && [ -f duels.json ] && grep -q '"ov"' duels.json && [ "\"$TIP\"" = "$(cat duels_tip.json 2>/dev/null)" ] && [ $(( NOW - $(cat last_duels.json 2>/dev/null || echo 0) )) -lt 84600 ]; then exit 0; fi
           echo "$NOW" > last_duels.json; echo "\"$TIP\"" > duels_tip.json      # stamped on the attempt, like the training above
           pip install --quiet numpy scipy scikit-learn
           if [ -n "$TIP" ] && git fetch --depth 1 origin duels-data; then mkdir -p /tmp/duels && git archive FETCH_HEAD | tar -x -C /tmp/duels && for f in duels_big duels_who; do gunzip -c "/tmp/duels/$f.json.gz" > "$f.json"; done; fi

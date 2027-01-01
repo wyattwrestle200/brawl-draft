@@ -308,7 +308,9 @@ def main():
             D["rk"]["du"] = {"b": du, "n": sum(1 for g in RK.get("ladder", []) if g.get("lineup")),
                              # every match, for the Duels tab: time, map, your three, theirs, won, your trophies
                              "g": [[g.get("time", ""), g.get("map", ""), [m(x) for x in g["lineup"]], [m(x) for x in g.get("enemies") or []],
-                                    1 if g.get("result") == "victory" else 0, g.get("bt") or []]
+                                    1 if g.get("result") == "victory" else 0, g.get("bt") or [],
+                                    # was it a bot? 1 / 0, or None when that game wasn't checked
+                                    None if g.get("xb") is None else int(g["xb"] == g["xn"])]
                                    for g in RK.get("ladder", []) if g.get("lineup")][-500:]}
             D["rk"]["lg"] = [[g.get("time", ""), g.get("mode", ""), g.get("map", ""), m(g.get("me", "")),
                               1 if g.get("result") == "victory" else 0, g.get("bt"),

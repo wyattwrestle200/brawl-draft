@@ -128,13 +128,31 @@ def within(A, y, u, n):
 
 
 # ---------- The big scrape (duels_scrape.py, duels-data branch) ----------
-def big_model(out_path):
-    """Preferred when the scrape is fresh: only games where BOTH players really exist.
+TOPS = [0, 500, 750, 1000, 1250, 1500, 1750, 2000, 99999]      # the lobby goes by the trio's HIGHEST brawler (Jan 1)
 
-    A quarter to a half of low-trophy opponents have no account behind them (the API answers 404): real players beat those
-    89% of the time and each other exactly 50%, so they behave like bots. Leaving them in makes whatever bots carry look bad.
-    With both players known, skill is fitted on both sides, and power levels and trophies are controlled for.
-    Dec 23, 42,101 real games, unseen players: brawlers' slope 0.83 +- 0.04 (20 standard errors; the old way got 6.5)."""
+
+def lookalike(top, foe):
+    """Bots carry three brawlers within a few trophies of your highest one (R2 0.996 on 122,000 of them); 5% of real opponents do too."""
+    return max(abs(x - top) for x in foe) < 0.2 * (top + 50) and max(foe) - min(foe) < 0.2 * (max(foe) + 50)
+
+
+def newton(X, y, C):
+    def f(t):
+        z = X @ t
+        e = 1 / (1 + np.exp(-z)) - y
+        return C * np.logaddexp(0, -z * (2 * y - 1)).sum() + 0.5 * t @ t, C * (X.T @ e) + t
+    return so.minimize(f, np.zeros(X.shape[1]), jac=True, method="L-BFGS-B", options={"maxiter": 400}).x
+
+
+def big_model(out_path):
+    """Preferred when the scrape is fresh: only games where BOTH players really exist (a bot has no battle log: the API answers 404).
+
+    Two different questions, two sets of numbers (Jan 1, 133,198 real games):
+      b   how tough a brawler is to face: one fit over everybody, both players' skill, power and trophies included.
+      ov  what a brawler is worth to the person BRINGING it: everybody compared with themselves on their other trios. b alone overstates
+          that 2.5 times (good players pick good brawlers): 8 points a log-odd against 19 for the other side. ov adds a part learned only from
+          those comparisons, 6.9 standard errors on players it never saw.
+    Map fit (8 errors) and brawler against brawler (16) hold up the same way. Pairs on one team and strength by trophies don't, so they're out."""
     try:
         with open(os.path.join(HERE, "duels_who.json"), encoding="utf-8") as f:
             who = json.load(f)
@@ -150,73 +168,109 @@ def big_model(out_path):
             continue
         g["w"], g["l"] = [nm(x) for x in g["w"]], [nm(x) for x in g["l"]]
         A.append(g)
+    del G
     A.sort(key=lambda g: g["t"])
     real = [g for g in A if g["wo"] in read and g["lo"] in read]
     if len(real) < 15000:
         return False
-    ix, rr, cc, vv = {}, [], [], []
-    for i, g in enumerate(real):
-        f = {}
-
-        def add(k, v):
-            f[k] = f.get(k, 0) + v
-        for c, s in (("w", 1), ("l", -1)):
-            m = sum(g[c + "t"]) / 3
-            add(("U", g[c + "o"]), 2 * s)
-            add(("c", "mean"), s * m / 500)
-            add(("c", "low"), s * min(m, 600) / 300)
-            add(("c", "top"), s * min(900, max(g[c + "t"]) - m) / 300)
-            add(("c", "samp"), s * ((g["s"] == c) - (len(g["s"]) == 1 and g["s"] != c)) * 0.5)
-            for x, p in zip(g[c], g[c + "p"]):
-                add(("c", "pw"), s * (p - 9) / 2)
-                add(("c", "p11"), s * (p >= 11) * 0.5)
-                add(("B", x), s)
-                if x in chg and g["t"] >= chg[x]:
-                    add(("X", x), s)
-        for x in g["w"]:
-            for z in g["l"]:
-                if x != z:
-                    add(("H",) + tuple(sorted((x, z))), 0.25 * (1 if x < z else -1))
-        for k, v in f.items():
-            if v:
-                rr.append(i)
-                cc.append(ix.setdefault(k, len(ix)))
-                vv.append(v)
-    X = sp.csr_matrix((vv, (rr, cc)), shape=(len(real), len(ix)))
-
-    def fit1(X):       # one row a game, written from the winner's side; every other row is flipped so both labels exist
-        k = np.arange(X.shape[0]) % 2 == 1
-        return LogisticRegression(C=0.16, fit_intercept=False, max_iter=3000).fit(sp.diags(np.where(k, -1.0, 1.0)) @ X, np.where(k, 0, 1)).coef_[0]
-    # Test: hide a sixth of the players, then see how much the brawler part is worth on their games.
-    ppl = sorted({o for g in real for o in (g["wo"], g["lo"])})
-    random.Random(0).shuffle(ppl)
-    hold = set(ppl[:len(ppl) // 6])
-    te = np.array([g["wo"] in hold or g["lo"] in hold for g in real])
-    w = fit1(X[~te])
-    br = np.zeros(len(ix))
-    for k, i in ix.items():
-        if k[0] in "BXH":
-            br[i] = w[i]
-    z1 = X[te] @ br
-    D = np.c_[X[te] @ w - z1, z1]
-    k = np.arange(len(D)) % 2 == 1
-    m = LogisticRegression(C=1e6, fit_intercept=False).fit(np.where(k, -1, 1)[:, None] * D, np.where(k, 0, 1)).coef_[0]
-    p = 1 / (1 + np.exp(-(D @ m)))
-    se = float(np.sqrt(np.diag(np.linalg.pinv((D * (p * (1 - p))[:, None]).T @ D)))[1])
-    sl = float(m[1])
-    rep = {"duels": "big scrape", "n": len(A), "real": len(real), "players": len(ppl), "slope": [round(sl, 2), round(se, 2)]}
-    if sl < 8 * se or sl < 0.4:
-        print(json.dumps({**rep, "duels": "big scrape failed its test; using the regular games"}))
-        return False
-    w, sl = fit1(X), min(1.0, sl)
-    W = {k: float(w[i]) for k, i in ix.items() if k[0] != "U"}
+    n = len(real)
     use = {}
     for g in real:
         for x in g["w"] + g["l"]:
             use[x] = use.get(x, 0) + 1
-    B = {x: sl * (W.get(("B", x), 0) + W.get(("X", x), 0)) for x in use}
-    mid = sum(B[x] * use[x] for x in B) / sum(use.values())
-    lvl = {str(p): round(W[("c", "pw")] * (11 - p) / 2 + W[("c", "p11")] * 0.5, 3) if p < 11 else 0 for p in range(1, 12)}
+    NM, MP = sorted(use), sorted({g["map"] for g in real})
+    K, ni, mi = len(NM), {x: i for i, x in enumerate(NM)}, {m: i for i, m in enumerate(MP)}
+    w, l = (np.array([[ni[x] for x in g[c]] for g in real]) for c in "wl")
+    (wt, lt), (wp, lp) = ((np.array([g[c + k] for g in real], float) for c in "wl") for k in "tp")
+    mp = np.array([[mi[g["map"]]] for g in real])
+    late = [np.array([[x in chg and g["t"] >= chg[x] for x in g[c]] for g in real]) for c in "wl"]
+    pl, u = np.unique([[g["wo"], g["lo"]] for g in real], return_inverse=True)
+    u = u.reshape(-1, 2)
+
+    def oh(ix, v, m):
+        return sp.csr_matrix((np.broadcast_to(np.asarray(v, float), ix.shape).ravel(), (np.repeat(np.arange(n), ix.shape[1]), ix.ravel())), (n, m))
+
+    def cov(t, p):
+        m = t.mean(1)
+        return np.c_[m / 500, np.minimum(m, 600) / 300, np.minimum(900, t.max(1) - m) / 300, ((p - 9) / 2).sum(1), (p >= 11).sum(1) * 0.5,
+                     (t.max(1) >= 2000) * 0.5, np.minimum(t.max(1), 2000) / 500]
+    U = oh(u, [[2.0, -2.0]], len(pl))
+    CW, CL = cov(wt, wp), cov(lt, lp)
+    samp = np.array([(g["s"] == "w") - (g["s"] == "l") for g in real], float)[:, None] * 0.5
+    BW, BL, XW, XL = oh(w, 1, K), oh(l, 1, K), oh(w, late[0], K), oh(l, late[1], K)
+    a, b = np.repeat(w, 3, 1), np.tile(l, (1, 3))
+    H = 0.25 * oh(np.minimum(a, b) * K + np.maximum(a, b), np.where(a == b, 0, np.where(a < b, 1, -1)), K * K)
+    MW, ML = 0.3 * oh(w + K * mp, 1, K * len(MP)), 0.3 * oh(l + K * mp, 1, K * len(MP))
+    X = sp.hstack([U, sp.csr_matrix(np.c_[CW - CL, samp]), BW - BL, XW - XL, H, MW - ML]).tocsr()
+    cut = np.cumsum([0, len(pl), CW.shape[1] + 1, K, K, K * K, K * len(MP)])
+    y2, p2 = np.r_[np.ones(n), np.zeros(n)], np.r_[u[:, 0], u[:, 1]]
+    own1 = sp.vstack([BW, BL]).tocsr()
+
+    def fit1(rows):       # one row a game, written from the winner's side; every other row is flipped so both labels exist
+        k = np.arange(len(rows)) % 2 == 1
+        t = newton(sp.diags(np.where(k, -1.0, 1.0)) @ X[rows], np.where(k, 0.0, 1.0), 0.16)
+        return [t[i:j] for i, j in zip(cut, cut[1:])]
+
+    def sides(t):
+        """Both sides of every game: my covariates, my brawlers, my map fit, matchups, everything theirs."""
+        c, B, Xc, h, m = t[1][:-1], t[2], t[3], t[4], t[5]
+        cv, br, mf = (CW @ c, CL @ c), (BW @ B + XW @ Xc, BL @ B + XL @ Xc), (MW @ m, ML @ m)
+        hh = H @ h
+        return np.r_[np.c_[cv[0], br[0], mf[0], hh, -(cv[1] + br[1] + mf[1])], np.c_[cv[1], br[1], mf[1], -hh, -(cv[0] + br[0] + mf[0])]]
+
+    def self_(mask, cols):
+        """Keep players with 3+ games and take each player's own average out."""
+        i = np.where(mask)[0]
+        q = np.unique(p2[i], return_inverse=True)[1]
+        i = i[np.bincount(q)[q] >= 3]
+        q = np.unique(p2[i], return_inverse=True)[1]
+        k = np.bincount(q)
+        d = lambda v: v - (np.bincount(q, v) / k)[q]
+        return i, q, np.column_stack([d(cols[i, j]) for j in range(cols.shape[1])]), d(y2[i])
+
+    def slopes(q, Z, Y):
+        G_ = np.linalg.inv(Z.T @ Z)
+        t = G_ @ (Z.T @ Y)
+        r = Y - Z @ t
+        S_ = np.column_stack([np.bincount(q, Z[:, j] * r) for j in range(Z.shape[1])])
+        return t, np.sqrt(np.diag(G_ @ (S_.T @ S_) @ G_))
+
+    def direct(mask, S2):
+        i, q, Z, Y = self_(mask, S2)
+        R = Y - Z @ np.linalg.lstsq(Z, Y, rcond=None)[0]
+        E, k = own1[i], np.bincount(q)
+        A_ = sp.csr_matrix((np.ones(len(q)), (q, np.arange(len(q))))) @ E
+        return np.linalg.solve((E.T @ E - A_.T @ sp.diags(1 / k) @ A_).toarray() + 300 * np.eye(K), E.T @ R - A_.T @ (np.bincount(q, R) / k))
+    # Test on players the numbers have never seen, each compared with themselves.
+    fold, res = np.random.default_rng(0).permutation(len(pl)) % 4, []
+    for f in range(4):
+        hold = fold[u] == f
+        tr = ~hold.any(1)
+        S2 = sides(fit1(np.where(tr)[0]))
+        e = direct(np.r_[tr, tr], S2)
+        i, q, Z, Y = self_(np.r_[hold[:, 0], hold[:, 1]], np.c_[S2, own1 @ e])
+        res.append(slopes(q, Z, Y))
+    W_ = 1 / np.array([r[1] for r in res]) ** 2
+    sl, se = (np.array([r[0] for r in res]) * W_).sum(0) / W_.sum(0), W_.sum(0) ** -0.5
+    keys = ("levels and trophies", "brawlers", "map", "matchups", "theirs", "direct")
+    rep = {"duels": "big scrape", "n": len(A), "real": n, "players": len(pl), "points": {k: [round(100 * x, 1), round(100 * s_, 1)] for k, x, s_ in zip(keys, sl, se)}}
+    if sl[4] < 20 * se[4] or sl[1] < 3 * se[1]:
+        print(json.dumps({**rep, "duels": "big scrape failed its test; using the regular games"}))
+        return False
+    full = sl[4]                                        # points that one log-odd is worth when nothing is overstated
+    keep = lambda i, top=1.0: float(min(top, sl[i] / full)) if sl[i] > 2.5 * se[i] else 0.0
+    t = fit1(np.arange(n))
+    e = direct(np.ones(2 * n, bool), sides(t))
+    cnt = np.array([use[x] for x in NM], float)
+    B = t[2] + np.where([x in chg for x in NM], t[3], 0)
+    B = B - (B * cnt).sum() / cnt.sum()
+    OV = keep(1) * B + (sl[5] / full if sl[5] > 2.5 * se[5] else 0) * e
+    OV = OV - (OV * cnt).sum() / cnt.sum()
+    M = 0.3 * t[5].reshape(len(MP), K)
+    M = M - M.mean(1, keepdims=True)
+    hs, cf = keep(3), t[1][:-1]
+    lvl = {str(p): round(float(cf[3] * (11 - p) / 2 + cf[4] * 0.5), 3) if p < 11 else 0 for p in range(1, 12)}
+    zero = float(cov(np.full((1, 3), 800.0), np.full((1, 3), 11.0))[0] @ cf)
     maps, face, bot = {}, {}, [0, 0]
     # Trophies one brawler gets for a win and a loss, by that brawler's own trophies (Duels pays all three at once).
     pay = [[[0, 0], [0, 0]] for _ in PAY]
@@ -224,39 +278,41 @@ def big_model(out_path):
         for c, s in (("w", 0), ("l", 1)):
             v = g.get(c + "c") or []
             if len(v) == 3 and all(isinstance(x, int) for x in v):
-                for t, x in zip(g[c + "t"], v):
-                    q = pay[max(i for i, e in enumerate(PAY) if t >= e)][s]
+                for tt, x in zip(g[c + "t"], v):
+                    q = pay[max(i for i, x0 in enumerate(PAY) if tt >= x0)][s]
                     q[0] += 1
                     q[1] += x
     for g in A:
         for c, o in (("w", "l"), ("l", "w")):          # c = the player whose log was read, o = who they met
-            if g[c + "o"] not in read or not (g[o + "o"] in read or g[o + "o"] in gone):
+            if c not in g["s"]:
                 continue
-            band = next(i for i in range(len(BANDS) - 1) if sum(g[c + "t"]) / 3 < BANDS[i + 1])
-            f = face.setdefault(band, {"n": 0, "b": {}, "ot": 0, "bots": 0, "all": 0, "lv": 0})
+            top = max(g[c + "t"])
+            f = face.setdefault(next(i for i in range(len(TOPS) - 1) if top < TOPS[i + 1]), {"n": 0, "b": {}, "ot": 0, "bots": 0, "all": 0, "lv": 0})
             f["all"] += 1
+            f["bots"] += 1 if g[o + "o"] in gone else 0 if g[o + "o"] in read else 0.72 if lookalike(top, g[o + "t"]) else 0
             if g[o + "o"] in gone:
-                f["bots"] += 1
                 bot[0] += 1
                 bot[1] += c == "w"
+            if g[o + "o"] not in read:
                 continue
             f["n"] += 1
-            f["ot"] += sum(g[o + "t"]) / 3
-            f["lv"] += sum(lvl[str(p)] for p in g[o + "p"])
-            M = maps.setdefault(g["map"], {"n": 0, "b": {}})
-            M["n"] += 1
+            f["ot"] += max(g[o + "t"])
+            f["lv"] += zero - float(cov(np.array([g[o + "t"]], float), np.array([g[o + "p"]], float))[0] @ cf)
+            M_ = maps.setdefault(g["map"], {"n": 0, "b": {}})
+            M_["n"] += 1
             for x in g[o]:
                 f["b"][x] = f["b"].get(x, 0) + 1
-                M["b"][x] = M["b"].get(x, 0) + 1
+                M_["b"][x] = M_["b"].get(x, 0) + 1
     for f in face.values():
-        f["ot"], f["lv"], f["bots"] = round(f["ot"] / f["n"]), round(f["lv"] / f["n"], 3), round(f["bots"] / f["all"], 3)
+        f["ot"], f["lv"], f["bots"] = round(f["ot"] / max(1, f["n"])), round(f["lv"] / max(1, f["n"]), 3), round(f["bots"] / f["all"], 3)
     save_json(out_path, {
-        "v": 2, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(A), "real": len(real), "players": len(ppl),
-        "check": rep["slope"], "own": 1, "opp": 1, "top": 0, "lv": lvl, "botwin": round(bot[1] / bot[0], 3) if bot[0] else 0.9,
-        "b": {x: round(B[x] - mid, 4) for x in B if use[x] >= 300}, "c": use, "m": {},
-        "h": {f"{k[1]}|{k[2]}": round(v * 0.25 * sl, 4) for k, v in W.items() if k[0] == "H" and abs(v * 0.25 * sl) >= 0.01},
+        "v": 3, "at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "n": len(A), "real": n, "players": len(pl),
+        "check": rep["points"], "own": 1, "opp": 1, "top": 0, "lv": lvl, "botwin": round(bot[1] / bot[0], 3) if bot[0] else 0.9,
+        "b": {x: round(float(B[i]), 4) for i, x in enumerate(NM) if use[x] >= 300}, "ov": {x: round(float(OV[i]), 4) for i, x in enumerate(NM) if use[x] >= 300}, "c": use,
+        "lo": round(keep(0), 3), "m": {f"{x}|{m}": round(float(M[j, i]), 4) for j, m in enumerate(MP) for i, x in enumerate(NM) if abs(M[j, i]) >= 0.01}, "mo": round(keep(2), 3),
+        "h": {f"{NM[i // K]}|{NM[i % K]}": round(float(t[4][i] * 0.25 * hs), 4) for i in np.where(np.abs(t[4] * 0.25 * hs) >= 0.01)[0]},
         "pay": {"e": PAY, "v": [[round(q[1] / q[0], 2) for q in p] for p in pay]} if all(q[0] >= 200 for p in pay for q in p) else None,
-        "maps": {m: v for m, v in maps.items() if v["n"] >= 100}, "bands": BANDS, "face": face})
+        "maps": {m: v for m, v in maps.items() if v["n"] >= 100}, "bands": TOPS, "face": face})
     print(json.dumps({**rep, "bytes": os.path.getsize(out_path), "level_9_cost": lvl["9"]}))
     return True
 

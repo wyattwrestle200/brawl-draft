@@ -289,6 +289,18 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - `ear/build_ear.sh` rebuilds the wasm (pip install ziglang); `ear/export.py` packs weights. `ear/train/e2e*.py` play a spoken draft into the real page.
    - Only 64,000 samples (4 s) are read at a time; background talk of 9+ sounds with no "ban"/"enemy" is ignored on purpose.
 
+53. **Duels lobbies and who to bring** (Jan 1; `seq_scrape.py`, workflow "Duels sequences", by hand, `seq-data` branch: 17,871 players' last games in order, 443,576 games; page: `DZQ`, `dzState`, `dzNowBox`, `dzNew`). Replaces parts of 28, 29 and 45.
+   - **Only the trio's HIGHEST brawler matters for who you meet.** Bots carry three brawlers within ~20% of it (R2 0.996), which also spots them without a lookup (99% caught, ~5% false; always take that 5% out). Bands in `duels.json` now go by the highest brawler.
+   - **Bot share by the last trophy game** (Duels or 3v3; Ranked doesn't count), 500-999: after 1 loss 47%, 2 losses ~80%, after beating a bot 46%, after beating a real player 2.5%, after a day off 48%. Lasts for hours. 2,000+ in the trio: ~2% always.
+     Under 250: ~80% whatever happened, so Power 1-6 brawlers win 82% there, 95% under 100 trophies.
+   - Same player against real opponents: highest brawler 1,250-1,500 -2 points, 1,750-2,000 -8, 2,000+ -12. Nothing from map, weekday, switching trio or winning a lot. "Requeue fast after a loss" looked good and was an artifact (bot lobbies fill faster).
+   - Simulation: high brawlers (1,000-1,999) only right after a loss earn ~40-60% more per match with them than at random moments. Losing on purpose earns ~30% less. Don't suggest it, and no glitches.
+   - **Own side was overstated 2.5x.** `b` says how tough a brawler is to face; the same people compared on different trios gain only 8 points a log-odd from it, against 20 for the enemy side. `ov` is the value of bringing it (adds a part learned only from
+     those comparisons, held-out z 5.7-6.9). Map fit keeps 68%, matchups 78%, own level cost 64% (`lo`). Pairs on a team and strength by trophies did nothing: there are no secret combos.
+   - Replay of his 153 Duels in order: log loss 0.5977 to 0.5922; by thirds said 65/74/80, won 65/73/80 (old said 69/76/83, won 69/76/73).
+   - His own checked Duels: 2 bots in 55 where 6.5 were expected, so `dzState().f` lowers his chance (0.61). Look again later.
+   - Duels results now count in Push's losing run too (`bgRun`, `bgMe`). `DZQ` and `DZN` are measured constants: rerun the sequences scrape after a matchmaking change.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

@@ -485,6 +485,9 @@ body[data-view=setup] .view-setup,body[data-view=setup] .home,body[data-view=dra
 .dzhd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.dzhd strong{font:700 19px/1.2 var(--disp)}.dzhd b{font:700 26px/1 var(--disp);font-variant-numeric:tabular-nums;white-space:nowrap}
 .dzbr{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}.dzbr li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px}.dzbr small{grid-column:1/-1;color:var(--mut);font-size:13px}.dzbr em{font-style:normal;color:var(--mut);font-variant-numeric:tabular-nums}
 .dzq{display:flex;align-items:flex-start;gap:14px;margin:0;font-size:15px;line-height:1.4}.dzq b{flex:none;font:800 40px/1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.dznx{margin:10px 0 16px}.dzd>summary{cursor:pointer;list-style:none}.dzd>summary::-webkit-details-marker{display:none}.dzfx{margin:8px 0;padding-left:18px;display:grid;gap:7px;font-size:14px;line-height:1.45}
+.msb{display:flex;align-items:flex-start;gap:14px;margin:0;font-size:15px;line-height:1.4}.msb b{flex:none;font:800 40px/1 var(--disp);letter-spacing:-.02em;font-variant-numeric:tabular-nums}.msh{margin-top:0}.ms3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mstd{display:flex;justify-content:space-between;gap:10px;margin:16px 0 6px;font-size:14px}.msr{margin:10px 0 0;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.45}.msm{margin:16px 0 6px;font:700 15px/1.2 var(--disp)}
+.msl{display:grid;gap:10px}.msl>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;padding-bottom:9px;border-bottom:1px solid var(--line)}.msl em{font-style:normal;color:var(--mut);font-size:13px}.msl span,.msl small{grid-column:1/-1}.msl small{color:var(--mut);font-size:13px}
 .dzsw{margin:10px 0 0;font-size:13px;color:var(--mut)}
 .rgl{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:14px}.rgl li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px}.rgl small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4}
 #lanes{margin-top:18px}.how{padding-left:18px;display:grid;gap:8px;font-size:15px}[hidden]{display:none!important}
@@ -569,6 +572,7 @@ body:not(.qpicked) #vSetup,body.qpicked .home{display:none!important}
 </div></section>
 <section class="band view-rk" id="vRk"><div class="in">
 <div id="rkbox"><p class="note">Loading your Ranked record…</p></div>
+<div id="msbox" data-in="rk:plan"></div>
 <div id="hwbox" data-in="rk:hack"></div>
 </div></section>
 <section class="band view-dz" id="vDz"><div class="in">
@@ -1821,8 +1825,9 @@ if(ph==="pick"){const nx=nextSlot(),my=ctx().my;if(nx>=0&&nx!==my)BT=setTimeout(
 const snap=()=>{S.hist=(S.hist||[]).slice(-29);S.hist.push(JSON.stringify({p:S.picks,b:S.bans,t:S.tgt,ph:S.phase}))};
 let TOPP="",TOPB="",LASTK="";
 /* Each tab is split into short sections. Anything marked data-in="tab:section" shows only in that section (several: "dz:best,face"). */
-const SUBS={live:[["go","Live draft"],["mock","Mock draft"],["iq","Brawl IQ"]],dz:[["best","Best trios"],["face","What you'll face"],["me","Your record"]],push:[["now","Play now"],["maps","Maps"],["goal","Prestige"],["team","Team"]],rk:[["prog","Progress"],["why","Why you lose"],["hack","Hackers"]],brw:[["list","My brawlers"],["upg","Upgrades"],["chg","Changes"]]};
+const SUBS={live:[["go","Live draft"],["mock","Mock draft"],["iq","Brawl IQ"]],dz:[["best","Best trios"],["face","What you'll face"],["me","Your record"]],push:[["now","Play now"],["maps","Maps"],["goal","Prestige"],["team","Team"]],rk:[["plan","Masters plan"],["prog","Progress"],["why","Why you lose"],["hack","Hackers"]],brw:[["list","My brawlers"],["upg","Upgrades"],["chg","Changes"]]};
 const tabNow=()=>/^(push|brw|rk|dz)$/.test(S.view)?S.view:"live";
+if(!S.msSeen){S.msSeen=1;if(S.sub)delete S.sub.rk}
 const subNow=()=>{const t=tabNow();if(t==="live")return S.view==="iq"?"iq":S.mock?"mock":"go";const v=(S.sub||{})[t];return SUBS[t].some(x=>x[0]===v)?v:SUBS[t][0][0]};
 function applySub(){const t=tabNow(),v=subNow();document.querySelectorAll("[data-in]").forEach(e=>{const[a,b]=e.dataset.in.split(":");if(a===t)e.hidden=!b.split(",").includes(v)})}
 function renderSub(){const t=tabNow(),v=subNow();$("subs").innerHTML=SUBS[t].map(([k,l])=>`<button data-u="${k}" aria-pressed="${k===v}">${l}</button>`).join("");applySub()}
@@ -2055,7 +2060,47 @@ function rkMatches(G){const M=[];G.slice().sort((a,b)=>a.time<b.time?-1:1).forEa
 let m=l&&l.k===k&&l.w<2&&l.l<2&&rkT(g.time)-rkT(l.time)<9e5?l:null;if(!m){m={k,w:0,l:0,s:g.s,me:g.me,map:g.map,mode:g.mode,allies:g.allies,enemies:g.enemies};M.push(m)}m[g.result==="victory"?"w":"l"]++;m.time=g.time});
 M.forEach(m=>m.result=m.w>m.l?"victory":m.l>m.w?"defeat":"open");return M}
 const bo3=p=>p*p*(3-2*p);
-function renderRk(){if(S.view!=="rk")return;renderHw();const box=$("rkbox");if(!box)return;const R=rkSeries();
+/* ---------- Masters plan (Jan 2) ----------
+   Season close: Ranked stops on the third Wednesday around 06:00 UTC and opens again on Thursday at 08:00. Seen in the battle logs: nothing ranked between
+   Dec 16 06:08 and Dec 17 08:04 while trophy games went on. Most sites only name the Thursday.
+   Points per result and rank: climb_scrape.py, scores read before and after with the matches in between. */
+const MSP=/*MSP*/{16:[101,95,-87,-87],17:[101,95,-87,-87],18:[101,95,-87,-87]}/*END*/;
+function msClose(t){const d=new Date(t);for(let k=0;k<3;k++){const y=d.getUTCFullYear(),m=d.getUTCMonth()+k,f=new Date(Date.UTC(y,m,1)).getUTCDay(),c=Date.UTC(y,m,1+(3-f+7)%7+14,6);if(c>t)return{close:c,open:c+26*36e5,shut:false};if(c+26*36e5>t)return{close:c,open:c+26*36e5,shut:true}}}
+/* Your win rate for the next match: this season's matches, newer ones counting more (half at 40 matches back), plus 20 matches at the Legendary III average. */
+function msRate(G){let w=.59*20,n=20,f2=0,f3=0;G.slice().reverse().forEach((g,i)=>{const k=Math.pow(.5,i/40);n+=k;if(g.result==="victory")w+=k});G.forEach(g=>{if(g.w===2&&!g.l)f2++;if(g.l===2&&!g.w)f3++});const W=G.filter(g=>g.result==="victory").length,L=G.length-W;return{p:w/n,sd:Math.sqrt(w/n*(1-w/n)/n),a:(f2+6)/(W+10),b:(f3+5)/(L+10)}}
+let MSC=null;function msSim(elo,R){const k=[elo,R.p.toFixed(3),R.a.toFixed(2),R.b.toFixed(2)].join("|");if(MSC&&MSC.k===k)return MSC;let s=20270102;const rnd=()=>{s=s*16807%2147483647;return s/2147483647},hit=[];for(let j=0;j<4000;j++){let e=elo,n=0;const p=Math.max(.35,Math.min(.8,R.p+R.sd*Math.sqrt(-2*Math.log(rnd()||1e-9))*Math.cos(6.28319*rnd())));while(e<8250&&n<400){const T=MSP[e>=7500?18:e>=6750?17:16];n++;if(rnd()<p)e+=rnd()<R.a?T[0]:T[1];else{const f=e>=6000;e+=rnd()<R.b?T[3]:T[2];if(f&&e<6000)e=6000}}hit.push(e>=8250?n:1e9)}hit.sort((a,b)=>a-b);
+return MSC={k,med:hit[2000],q:x=>hit[Math.floor(4000*x)],by:n=>{let a=0;while(a<4000&&hit[a]<=n)a++;return a/4000}}}
+const msDay=t=>{const d=new Date(t-10*36e5);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
+function msMaps(){const Z=rkZ(),P=p11(),keep=[S.map,S.md],G={};const rec={};rkMatches(((RK&&RK.games)||[])).forEach(g=>{if(g.result==="open")return;const r=rec[g.map]||(rec[g.map]=[0,0]);r[g.result==="victory"?0:1]++});
+try{Z.M.forEach(m=>{const pk=P.slice().sort((a,b)=>m.z[b]-m.z[a]).slice(0,4);S.map=m.mp;S.md=m.md;const cx={my:null,al:[],en:[],used:new Set()},bn=names().map(n=>modelBan(n,null,cx)).filter(x=>!pk.slice(0,2).includes(x.n)).sort((a,b)=>b.t-a.t).slice(0,2).map(x=>x.n);(G[m.md]=G[m.md]||[]).push({mp:m.mp,pk,bn,r:rec[m.mp]})})}finally{S.map=keep[0];S.md=keep[1]}return G}
+let MSM=null;
+function renderMs(){const box=$("msbox");if(!box||S.view!=="rk"||subNow()!=="plan")return;const Q=rkSeries();if(!Q){box.innerHTML='<p class="note">Your Ranked record is loading.</p>';return}
+const c=Q.cur,now=Date.now(),X=msClose(now),G=rkMatches(((RK.games)||[]).filter(g=>g.s===c.s)).filter(m=>m.result!=="open"),R=msRate(G),sim=msSim(c.elo,R),toM=Math.max(0,8250-c.elo),hiS=((RK.acct||{}).highestSeasonRankedElo)||c.elo,done=c.r>=19||hiS>=8250,per=(S.ms&&S.ms.per)||8;
+const lastNight=X.close-5*36e5,nights=Math.max(0,Math.round((new Date(lastNight).setHours(12,0,0,0)-new Date(now-10*36e5).setHours(12,0,0,0))/864e5)+1),n=nights*per,ch=sim.by(n),td=G.filter(g=>msDay(rkT(g.time))===msDay(now)),tw=td.filter(g=>g.result==="victory").length,pc=x=>x>.99?"99%+":Math.round(100*x)+"%",when=t=>new Date(t).toLocaleString([],{weekday:"short",month:"short",day:"numeric",hour:"numeric"});
+const np=Math.max(0,Math.round((Date.UTC(2027,0,4,17)-new Date(now-10*36e5).setHours(12,0,0,0))/864e5)+1);
+const hit=new Date(now-10*36e5+(Math.ceil(sim.med/per)-1)*864e5).toLocaleDateString([],{weekday:"long",month:"long",day:"numeric"});
+const RR=realReport()||[],up=RR.filter(r=>r.w>=.5),dn=RR.filter(r=>r.w<.5),wl=A=>`${A.filter(r=>r.win).length}\u2013${A.filter(r=>!r.win).length}`;
+const SX=sixList(),six=G.filter(g=>SX.some(n=>n.toUpperCase()===String(g.me||"").toUpperCase())),oth=G.filter(g=>!six.includes(g)),rc=A=>{const w=A.filter(g=>g.result==="victory").length;return`${w}\u2013${A.length-w}`};
+const days={};G.forEach(g=>{const k=msDay(rkT(g.time)),d=days[k]||(days[k]={t:rkT(g.time),w:0,l:0});d[g.result==="victory"?"w":"l"]++;d.e=rkT(g.time)});
+const sc=t=>{let e=null;Q.ss.forEach(x=>{if(Date.parse(x.t)<=t)e=x.elo});return e},DL=Object.values(days).slice(-7).reverse();
+MSM=MSM&&MSM.k===LW.at+G.length?MSM:{k:LW.at+G.length,G:msMaps()};
+const left_=X.close-now,dd=Math.floor(left_/864e5),hh=Math.floor(left_%864e5/36e5);
+box.innerHTML=`<div class="ap msh">${done?`<p class="msb"><b>Masters</b><span>You made it this season. Your best score is ${hiS.toLocaleString()}.</span></p>`:`<p class="msb"><b>${toM.toLocaleString()}</b><span>points to Masters. You're at ${c.elo.toLocaleString()}, and it starts at 8,250.</span></p><div class="rkbar" role="progressbar" aria-valuemin="6000" aria-valuemax="8250" aria-valuenow="${c.elo}" style="margin-top:12px"><i style="width:${Math.max(2,Math.min(100,(c.elo-6000)/22.5)).toFixed(1)}%"></i></div><div class="rkmeta"><span>Legendary I</span><span>II</span><span>III</span><span>Masters</span></div>`}
+<div class="aps ms3"><div><b>${X.shut?"Closed":dd?dd+"d "+hh+"h":hh+"h"}</b><span>${X.shut?"reopens "+when(X.open):"until Ranked closes"}</span></div><div><b>${nights}</b><span>nights left</span></div><div><b>${done?"–":"~"+sim.med}</b><span>matches needed</span></div></div>
+<p class="note" style="margin:0">Closes about ${when(X.close)}, a day before the reset most sites list. Supercell hasn't posted a date, so check the in-game timer.</p></div>
+${done?"":`<div class="prest"><div class="prh"><h3>Your pace</h3></div><div class="dzch" id="msper" style="margin-top:10px">${[4,6,8,10,12].map(k=>`<button data-k="${k}" aria-pressed="${k===per}">${k} a night</button>`).join("")}</div>
+<p style="margin:12px 0 0">At ${per} a night you get there around <b>${hit}</b>. Chance before it closes: <b>${pc(ch)}</b>.</p><p class="note" style="margin:6px 0 0">Assumes you win ${Math.round(100*R.p)}% of matches: your season so far, newest games counting most, pulled a little toward the Legendary III average. The chance allows for that being off.</p>
+<div class="mstd"><b>Today: ${td.length} of ${per}</b><span>${td.length?`${tw}\u2013${td.length-tw}`:"Nothing played yet"}</span></div><div class="rkbar"><i style="width:${Math.min(100,100*td.length/per)}%"></i></div></div>`}
+${now<Date.UTC(2027,0,6)&&!done?`<div class="prest"><div class="prh"><h3>Get matches in before the patch</h3></div><p style="margin:8px 0 0">A big balance patch is expected around Tuesday, January 5. Previews nerf three of your six: Lou, Mr. P and Edgar. ${np?`At this pace there's a ${pc(sim.by(np*per))} chance you get there in the ${np===1?"one night":np+" nights"} before it.`:""}</p></div>`:""}
+<div class="prest"><div class="prh"><h3>Rules for every match</h3></div><ol class="msr"><li><b>Pick from your six.</b> ${SX.map(esc).join(", ")}. You're <b>${rc(six)}</b> with them this season and <b>${rc(oth)}</b> with everyone else.</li>
+<li><b>Get the draft to even.</b> You're <b>${wl(up)}</b> when it was even or better and <b>${wl(dn)}</b> when it was behind. Use the Draft tab on every match, and follow its bans.</li>
+<li><b>Never give up a round.</b> A 2\u20130 win pays extra and a 1\u20132 loss costs less.</li>
+<li><b>With a lead, hold.</b> Chasing one more kill is how leads get thrown.</li>
+<li><b>Stop when you're tired or angry, not at a set number of losses.</b> Across 27,000 matches, people did no worse right after a loss.</li></ol></div>
+<details class="more"><summary>Plan for every map</summary><p class="note">Best picks from your Power 11s with nothing else on the board, then what to ban. The Draft tab adjusts as picks come in.</p>${Object.entries(MSM.G).map(([md,A])=>`<h4 class="msm">${esc(MODES[md]||md)}</h4><div class="msl">${A.map(m=>`<div><b>${esc(m.mp)}</b>${m.r?`<em>you're ${m.r[0]}\u2013${m.r[1]}</em>`:""}<span>${m.pk.map(esc).join(", ")}</span><small>Ban ${m.bn.map(esc).join(" or ")}</small></div>`).join("")}</div>`).join("")}</details>
+<details class="more"><summary>Your last ${DL.length} days</summary><div class="scroll"><table class="amt"><thead><tr><th>Day</th><th>W\u2013L</th><th class="n">Score</th></tr></thead><tbody>${DL.map(d=>{const a=sc(d.t-6e4),b=sc(d.e+31*6e4);return`<tr><td>${new Date(d.t-10*36e5).toLocaleDateString([],{weekday:"short",month:"short",day:"numeric"})}</td><td>${d.w}\u2013${d.l}</td><td class="n">${a!=null&&b!=null?`<b class="${b>=a?"pos":"neg"}">${b>=a?"+":"\u2212"}${Math.abs(b-a)}</b>`:""}</td></tr>`}).join("")}</tbody></table></div></details>`;
+const q=$("msper");if(q)q.onclick=e=>{const k=+e.target.dataset.k;if(k){S.ms={...(S.ms||{}),per:k};save();renderMs()}}}
+function renderRk(){if(S.view!=="rk")return;renderHw();renderMs();const box=$("rkbox");if(!box)return;const R=rkSeries();
 if(!R){box.innerHTML=`<p class="note">No Ranked data yet. It arrives with the next sync of your account (the auto-update, or update.command on your Mac).</p>`;return}
 const c=R.cur,r=c.r,elo=c.elo,lo=RKT[r],hi=RKT[r+1],nx=RKN[r+1];const pct=lo!=null&&hi!=null?Math.max(0,Math.min(1,(elo-lo)/(hi-lo))):null;const toM=Math.max(0,RKT[19]-elo);
 const G=rkMatches(((RK.games)||[]).filter(g=>g.s===c.s)).filter(m=>m.result!=="open"),W=G.filter(g=>g.result==="victory").length,L=G.filter(g=>g.result==="defeat").length;

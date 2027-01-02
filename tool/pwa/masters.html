@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Road to Masters</title><meta name="robots" content="noindex"><link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@87,600;87,700;87,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA a climbing profile: the season drawn as one slope with the summit marked. PICTURE that slope, real scores then a forecast. COLOUR app's own white/ink/blue, yellow only for Masters. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0c0f);--panel:light-dark(#f3f5f9,#15181e);--ink:light-dark(#0f1115,#eceef2);--mut:light-dark(#58606d,#9aa2af);--line:light-dark(#dfe2e8,#272c36);--blu:light-dark(#2463eb,#6d9bff);--yel:#ffcc1a;--good:light-dark(#11804a,#45d08a);--bad:light-dark(#c8343a,#ff7378);--disp:"Archivo",Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 64px max(16px,env(safe-area-inset-left))}
+a{color:var(--blu)}
+.back{display:inline-block;font-size:14px;font-weight:600;text-decoration:none;padding:10px 0}
+h1{font:800 clamp(38px,11vw,64px)/1 var(--disp);letter-spacing:-.025em;margin:10px 0 12px;text-wrap:balance}
+h2{font:800 clamp(25px,6.6vw,34px)/1.1 var(--disp);letter-spacing:-.015em;margin:56px 0 12px;text-wrap:balance}
+h3{font:700 18px/1.25 var(--disp);margin:0 0 4px}
+p{margin:0 0 12px;max-width:66ch}.lead{font-size:18px;line-height:1.5}
+.fig{position:relative;height:340px;margin:18px -4px 6px}.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:600 12.5px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cap{font-size:13.5px;color:var(--mut)}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 14px;margin:20px 0 0;padding:16px 0;border-block:2px solid var(--ink)}
+.nums b{display:block;font:800 clamp(26px,7.6vw,38px)/1 var(--disp);font-variant-numeric:tabular-nums}.nums span{font-size:13px;color:var(--mut);line-height:1.35;display:block;margin-top:5px}
+.keys{margin:0;padding-left:22px;display:grid;gap:12px}.keys li::marker{font-weight:700}
+.tl{list-style:none;margin:18px 0 0;padding:0}.tl li{display:grid;grid-template-columns:88px minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--line)}
+.tl time{font:800 20px/1.1 var(--disp);white-space:nowrap}.tl time small{display:block;font:500 13px/1.4 Inter;color:var(--mut)}.tl p{margin:2px 0 0}.tl .big time{color:var(--blu)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:16px 0 8px}@media(max-width:520px){.cmp{grid-template-columns:minmax(0,1fr)}}
+.bars{display:grid;gap:7px;margin-top:10px}.bars div{display:grid;grid-template-columns:96px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:14px}.bars i{display:block;height:16px;border-radius:0 4px 4px 0;background:color-mix(in srgb,var(--blu) 38%,var(--panel))}.bars .m i{background:var(--yel)}.bars .y i{background:var(--blu)}.bars b{font-variant-numeric:tabular-nums;text-align:right}
+.rec{display:grid;gap:0;margin:16px 0}.rec div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-top:1px solid var(--line)}.rec b{font:800 22px/1.1 var(--disp);font-variant-numeric:tabular-nums}.rec span{font-size:14px;color:var(--mut);grid-column:1/-1}.g{color:var(--good)}.b{color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 0}th{text-align:left;font-size:12.5px;font-weight:600;color:var(--mut);padding:6px 6px 6px 0;border-bottom:1px solid var(--line)}td{padding:9px 6px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child,th:last-child{padding-right:0}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.mode th:last-child{text-align:right}
+.mode{margin-top:26px}.how{font-size:15px;color:var(--mut);margin-bottom:4px}
+.box{background:var(--panel);border-radius:12px;padding:16px 18px;margin:16px 0}.box p:last-child,.box ul:last-child{margin-bottom:0}
+ul.d{margin:0 0 12px;padding-left:20px;display:grid;gap:8px}
+details{border-top:1px solid var(--line);padding:14px 0}summary{font:700 17px/1.3 var(--disp);cursor:pointer}details>*:not(summary){margin-top:10px}
+.src{font-size:14px;color:var(--mut);padding-left:18px;margin:0}.src li{margin-bottom:4px}
+</style></head><body><main>
+<a class="back" href="./">Back to Draft Helper</a>
+<h1>Road to Masters</h1>
+<p class="lead">You're at 7,532 and Masters starts at 8,250. That's 718 points, or about 25 matches at the rate you've been winning. You have 18 nights.</p>
+<div class="fig" role="img" aria-label="Your Rank Score this season, from 5,500 on December 17 to 7,532, with a forecast to January 19 and the Masters line at 8,250"><svg id="c"></svg></div>
+<p class="cap">Blue line: your real score. Shaded: where 8 matches a night takes you in 8 out of 10 simulations, if you keep winning at the same rate. Written January 2; the <a href="./">Masters plan</a> in the app keeps the live numbers.</p>
+<div class="nums"><div><b>Jan 19</b><span>your last night. Ranked closes around 1 AM on the 20th</span></div><div><b>95%</b><span>chance you make it at 8 matches a night</span></div><div><b>46%</b><span>chance you're there before the patch</span></div></div>
+
+<h2>The short version</h2>
+<ol class="keys">
+<li><b>Play a lot before Tuesday.</b> A patch expected around January 5 nerfs three of your best Ranked brawlers.</li>
+<li><b>Pick from your six.</b> You're 29–16 with Hank, Lou, Mr. P, Bibi, Edgar and Najia, and 21–22 with everyone else.</li>
+<li><b>Use the Draft tab every match.</b> You win 68% when the draft is even or better and 40% when it's behind.</li>
+<li><b>Fix one thing per night in gameplay.</b> That's what separates Masters players from Legendary III, more than drafting.</li>
+</ol>
+
+<h2>Your calendar</h2>
+<ul class="tl">
+<li class="big"><time>Jan 2–4<small>Sat to Mon</small></time><div><h3>Your best window</h3><p>Your six are as strong as they'll be this season. Play 8 to 12 Ranked matches a night. At 8 that's 46% to be in Masters before the patch, at 12 it's 67%.</p></div></li>
+<li><time>Jan 2<small>11 AM</small></time><div><h3>Brawl Talk</h3><p>Supercell shows the next update. I'll check what it does to your six.</p></div></li>
+<li><time>~Jan 5<small>expected</small></time><div><h3>Balance patch</h3><p>Previews show 93 changes to 36 brawlers. Lou, Mr. P, Edgar, Vince and Surge get weaker. Skip Ranked that night and try your picks in trophy games instead. The app needs about a day of games to learn what changed.</p></div></li>
+<li><time>Jan 7<small>about 3 AM</small></time><div><h3>New Brawl Pass season</h3><p>This is not the Ranked reset. Your Ranked score stays.</p></div></li>
+<li class="big"><time>Jan 7–17<small>the climb</small></time><div><h3>Finish it with the new six</h3><p>If you aren't in yet, 6 to 8 matches a night is plenty. Check the Masters plan for the updated picks.</p></div></li>
+<li><time>Jan 18–19<small>Mon, Tue</small></time><div><h3>Last two nights</h3><p>Don't leave it for these. If you're within 200 points, play; that's two or three wins.</p></div></li>
+<li class="big"><time>Jan 20<small>about 1 AM</small></time><div><h3>Ranked closes</h3><p>Most sites only give January 21. In the battle logs, last season's Ranked games stopped at 1:08 AM on Wednesday, December 16, and started again at 3:04 AM on Thursday. Supercell hasn't posted a date, so trust the in-game timer over me.</p></div></li>
+<li><time>Jan 21<small>about 3 AM</small></time><div><h3>Next season</h3><p>Everyone drops two ranks. From Masters I you'd start at Legendary II.</p></div></li>
+</ul>
+
+<h2>You already pick like a Masters player</h2>
+<p>I compared 26,973 matches from players at each rank. Their picks were worth almost the same at every rank. What changes is how often they win a match they should lose.</p>
+<div class="cmp"><div><h3>Points a round gained from the pick</h3><div class="bars"><div class=""><span>Legendary I</span><i style="width:70%"></i><b>+2.4</b></div><div class=""><span>Legendary II</span><i style="width:81%"></i><b>+2.7</b></div><div class=""><span>Legendary III</span><i style="width:84%"></i><b>+2.9</b></div><div class="m"><span>Masters</span><i style="width:87%"></i><b>+3.0</b></div><div class="y"><span>You</span><i style="width:92%"></i><b>+3.1</b></div></div></div><div><h3>Matches won from a losing draft</h3><div class="bars"><div class=""><span>Legendary I</span><i style="width:57%"></i><b>36%</b></div><div class=""><span>Legendary II</span><i style="width:71%"></i><b>44%</b></div><div class=""><span>Legendary III</span><i style="width:81%"></i><b>50%</b></div><div class="m"><span>Masters</span><i style="width:88%"></i><b>54%</b></div><div class="y"><span>You, this season</span><i style="width:65%"></i><b>40%</b></div><div class="y"><span>You, recently</span><i style="width:81%"></i><b>50%</b></div></div></div></div>
+<p>Two things follow. Gameplay is what gets people into Masters. And nobody at your rank drafts close to perfectly, so drafting even better is free points: the average Legendary III player leaves about 7 points a round on the table, judged after the fact.</p>
+<p>Your results say the same. Since December 28 you've won 33 of 53 matches, 62%. Players sitting in Masters I won 62% of theirs.</p>
+
+<h2>Where your points come from</h2>
+<div class="rec">
+<div><h3>Your six</h3><b class="g">29–16</b><span>Since December 28: 19–8.</span></div>
+<div><h3>Everyone else</h3><b class="b">21–22</b><span>Vince 6–5, Gale 2–3, Griff 1–2, Surge 1–2. Break-even at best.</span></div>
+<div><h3>Draft even or better</h3><b class="g">36–17</b><span>Six out of ten of your drafts.</span></div>
+<div><h3>Draft behind</h3><b class="b">14–21</b><span>In 7 of your 20 losses since December 28, another brawler you own would have turned the draft around.</span></div>
+<div><h3>Hideout</h3><b class="g">9–0</b><span>Najia's best map. Always take her there, and ban Edgar or Brock.</span></div>
+<div><h3>Hot Potato and Parallel Plays</h3><b class="b">4–4</b><span>Four of your nine good-draft losses came on these two. Watch those replays first.</span></div>
+</div>
+<p class="cap">Small samples. A 3-match record means very little, so lean on the big rows.</p>
+
+<h2>What to work on</h2>
+<p>One focus per night, in this order. Write down yes or no after each match.</p>
+<div class="box"><h3>Night 1: don't die first</h3><p>In Bounty and Knockout the first death usually decides the round, and in respawn modes it gives up the map. If a teammate falls, back up until they return instead of fighting two against three.</p></div>
+<div class="box"><h3>Night 2: keep one shot</h3><p>Never empty your ammo unless it's a kill. The last shot is what stops someone jumping on you. Count theirs too, and step up right after they've fired.</p></div>
+<div class="box"><h3>Night 3: hold the lead</h3><p>Ahead in gems, stars, percent or safe health? Make them come to you. Most throws are one player chasing.</p></div>
+<div class="box"><h3>Night 4: Super with a purpose</h3><p>Before you use it, name what it's for: taking the zone, saving a teammate, finishing a kill. Using it because it's ready is a wasted one.</p></div>
+<div class="box"><h3>Night 5: small peeks</h3><p>Step out just far enough to shoot and step back. Wide peeks get you hit by two people. Shoot where they'll be once they've started a dodge.</p></div>
+<h3 style="margin-top:22px">After every session: one replay, 5 minutes</h3>
+<p>Pick a loss where the draft was fine (Ranked, then Why you lose, shows which). Answer three questions: who died first, what did I spend my Super on, and where was I standing when we lost control?</p>
+
+<h2>A night that works</h2>
+<ul class="d"><li><b>10 minutes:</b> two trophy games with a brawler from your six. Hank and Bibi need it most: you've played Hank three times in Ranked and Bibi never, and the app rates both near the top for you.</li>
+<li><b>Ranked:</b> 8 matches, about 70 minutes. Draft tab open on every one.</li>
+<li><b>If you lose two or three:</b> you can keep going. A losing run didn't make the next match worse. Stop when you're tired or annoyed.</li>
+<li><b>5 minutes:</b> one replay.</li></ul>
+
+<h2>Your six</h2>
+<table><thead><tr><th>Brawler</th><th>Run this</th><th>Job</th></tr></thead><tbody><tr><td><b>Najia</b></td><td>Poison Puddles, Poisonous Protector</td><td>Range and poison in Bounty and Knockout. Stay at the edge of your range; she's easy to jump on.</td></tr><tr><td><b>Lou</b></td><td>Avalanche, Hypothermia</td><td>Owns zones and goals. Freeze the spot they need, not the player.</td></tr><tr><td><b>Mr. P</b></td><td>Porter Reinforcements, Handle With Care</td><td>Porters soak shots and give you free information. Stand behind a wall and bounce suitcases.</td></tr><tr><td><b>Hank</b></td><td>Barricade, It's Gonna Blow</td><td>Charge behind a wall, step out, pop. Barricade before you walk in.</td></tr><tr><td><b>Edgar</b></td><td>Let's Fly, Fisticuffs</td><td>Last pick only, when they have no stun or knockback. Jump after they've fired.</td></tr><tr><td><b>Bibi</b></td><td>Vitamin Booster, Home Run</td><td>Heist and tight maps. Keep the third swing charged for the knockback.</td></tr></tbody></table>
+<p class="cap" style="margin-top:10px">"Run this" is what players with only one gadget or star power chose to buy, from 19,000 accounts. You own all of it. For Najia's, Mr. P's and Edgar's star power it was close to even.</p>
+<div class="box"><p><b>Save your coins and gems until the patch is out.</b> The next upgrade for Ranked was Bibi's last two Buffies at 378 gems. Don't buy them before you know whether she changes.</p></div>
+
+<h2>Every Ranked map</h2>
+<p>Best picks from your Power 11s with an empty board, in order, and what to ban. Good until the patch. The app updates its own copy.</p>
+<section class="mode"><h3>Gem Grab</h3><p class="how">Win mid and keep it. Once you have 10 gems, the carrier walks back, never forward.</p><table><thead><tr><th>Map</th><th>Pick</th><th>Ban</th><th>You</th></tr></thead><tbody><tr><td><b>Hard Rock Mine</b></td><td>Mr. P, Lou, Rico</td><td>Surge, Edgar</td><td class="n">–</td></tr><tr><td><b>Double Swoosh</b></td><td>Janet, Mr. P, Lou</td><td>Edgar, Mortis</td><td class="n">3–1</td></tr><tr><td><b>Gem Fort</b></td><td>Lou, Mr. P, Janet</td><td>Surge, Janet</td><td class="n">1–2</td></tr><tr><td><b>Undermine</b></td><td>Mr. P, Janet, Najia</td><td>Surge, Edgar</td><td class="n">1–1</td></tr></tbody></table></section><section class="mode"><h3>Brawl Ball</h3><p class="how">Win two lanes before you carry. Pass or shoot before you die, so you never hand over the ball.</p><table><thead><tr><th>Map</th><th>Pick</th><th>Ban</th><th>You</th></tr></thead><tbody><tr><td><b>Pinball Dreams</b></td><td>Lou, Hank, Najia</td><td>Rico, Surge</td><td class="n">3–1</td></tr><tr><td><b>Triple Dribble</b></td><td>Lou, Hank, Najia</td><td>Rico, Willow</td><td class="n">3–2</td></tr><tr><td><b>Center Stage</b></td><td>Lou, Rico, Hank</td><td>Surge, Griff</td><td class="n">1–0</td></tr><tr><td><b>Sneaky Fields</b></td><td>Lou, Rico, El Primo</td><td>Surge, Spike</td><td class="n">–</td></tr></tbody></table></section><section class="mode"><h3>Heist</h3><p class="how">Count safe damage, not kills. Hit theirs whenever your lane is clear, and always leave someone who can stop a dive on yours.</p><table><thead><tr><th>Map</th><th>Pick</th><th>Ban</th><th>You</th></tr></thead><tbody><tr><td><b>Kaboom Canyon</b></td><td>Melodie, Bibi, Hank</td><td>Colette, Colt</td><td class="n">2–2</td></tr><tr><td><b>Safe Zone</b></td><td>Edgar, Melodie, Bibi</td><td>Colette, 8‑Bit</td><td class="n">2–3</td></tr><tr><td><b>Hot Potato</b></td><td>Melodie, Bibi, Hank</td><td>Colette, Nori</td><td class="n">2–2</td></tr><tr><td><b>Bridge Too Far</b></td><td>Angelo, 8‑Bit, Mr. P</td><td>Colt, Melodie</td><td class="n">2–3</td></tr></tbody></table></section><section class="mode"><h3>Bounty</h3><p class="how">Stars are lost by dying, so don't. With a lead, sit back and make them walk into range.</p><table><thead><tr><th>Map</th><th>Pick</th><th>Ban</th><th>You</th></tr></thead><tbody><tr><td><b>Hideout</b></td><td>Najia, Mr. P, Vince</td><td>Edgar, Brock</td><td class="n">9–0</td></tr><tr><td><b>Dry Season</b></td><td>Mr. P, Najia, Lou</td><td>Brock, Edgar</td><td class="n">3–2</td></tr><tr><td><b>Layer Cake</b></td><td>Mr. P, Lou, Edgar</td><td>Brock, Surge</td><td class="n">3–4</td></tr><tr><td><b>Shooting Star</b></td><td>Najia, Mr. P, Angelo</td><td>Brock, Mandy</td><td class="n">0–3</td></tr></tbody></table></section><section class="mode"><h3>Hot Zone</h3><p class="how">Time on the zone wins, kills only buy it. Clear first, then stand in it with full health.</p><table><thead><tr><th>Map</th><th>Pick</th><th>Ban</th><th>You</th></tr></thead><tbody><tr><td><b>Ring of Fire</b></td><td>Mr. P, Hank, Lou</td><td>Bo, Chuck</td><td class="n">2–1</td></tr><tr><td><b>Open Business</b></td><td>Hank, Lou, Mr. P</td><td>Emz, Surge</td><td class="n">2–1</td></tr><tr><td><b>Dueling Beetles</b></td><td>Lou, Mr. P, Hank</td><td>Bo, Surge</td><td class="n">5–5</td></tr><tr><td><b>Parallel Plays</b></td><td>Lou, Hank, Mr. P</td><td>Juju, Surge</td><td class="n">2–2</td></tr></tbody></table></section><section class="mode"><h3>Knockout</h3><p class="how">Stay alive and spread out for the first 20 seconds. Two against three is a retreat.</p><table><thead><tr><th>Map</th><th>Pick</th><th>Ban</th><th>You</th></tr></thead><tbody><tr><td><b>Out in the Open</b></td><td>Najia, Mr. P, Pearl</td><td>Brock, Edgar</td><td class="n">1–0</td></tr><tr><td><b>Belle's Rock</b></td><td>Mr. P, Najia, Edgar</td><td>Brock, Mandy</td><td class="n">1–2</td></tr><tr><td><b>New Horizons</b></td><td>Mr. P, Najia, Hank</td><td>Brock, Mandy</td><td class="n">2–1</td></tr><tr><td><b>Flaring Phoenix</b></td><td>Najia, Edgar, Mr. P</td><td>Brock, Doug</td><td class="n">–</td></tr></tbody></table></section>
+
+<h2>Advice I tested that doesn't hold up</h2>
+<details><summary>"Stop after two losses"</summary><p>After a loss, players won their next match within a point of their usual rate (27,000 matches). Your own results say the same: 6–4 after two straight losses.</p></details>
+<details><summary>"Hit Play Again with good randoms"</summary><p>I checked 172,000 matches. The same players won no more often with the same teammates again than with new ones. People who nearly always queue with the same teammates do win more, 60% against 52%, but they may just be better players. If you have a friend at your level, it's worth trying. You can't team up once you're in Masters.</p></details>
+<details><summary>"Play at the right time of day"</summary><p>Every 3-hour block was within a point of the others for Legendary II and III players.</p></details>
+<details><summary>"Masters players one-trick"</summary><p>They use about 8 different brawlers in 10 matches, the same as Legendary players.</p></details>
+<details><summary>"The game forces losses"</summary><p>Win streaks and losing streaks look like normal luck in 312,000 Ranked matches.</p></details>
+
+<h2>What I'm not sure about</h2>
+<ul class="d"><li>Your true win rate. 88 matches can't pin it down, so the odds above allow for it being about 6 points higher or lower.</li>
+<li>The patch. I only have previews, and I couldn't get the full list. I don't know yet whether Najia, Hank or Bibi change.</li>
+<li>Bans and pick order. The battle log doesn't show them, so "a better pick was there" sometimes means it was banned.</li></ul>
+
+<h2>Sources</h2>
+<ul class="src"><li>Your 88 Ranked matches this season, and the app's collected Ranked games and player accounts</li>
+<li><a href="https://supercell.com/brawlstars/en/blog/game-updates/release-notes-november-2026/">Supercell's November 2026 release notes</a>: points by rounds won, two-rank reset, no teams in Masters</li>
+<li><a href="https://brawlstars.fandom.com/wiki/Ranked">Brawl Stars Wiki, Ranked</a>: seasons end on the third Wednesday</li>
+<li><a href="https://timesaver.gg/blog/brawl-stars-next-brawl-talk">Timesaver</a> and <a href="https://apkpure.com/news/brawl-stars-brawl-talk-january-2-2027">APKPure</a>: Brawl Talk, patch and season dates</li>
+<li><a href="https://trophycoach.com/brawl-stars/guides/how-to-get-better-brawl-stars">Trophy Coach</a>, <a href="https://boostroom.com/blog/aim-better-in-brawl-stars-movement-peeking-and-shot-timing">BoostRoom</a> and <a href="https://brawlest.com/guides/brawl-stars-ranked-mode-objectives-and-win-conditions">Brawlest</a>: gameplay advice</li></ul>
+</main>
+<script>
+const D={"hist": [[0.537, 5500], [1.042, 5443], [1.063, 5513], [1.084, 5367], [1.105, 5580], [1.126, 5422], [1.147, 5603], [1.168, 5750], [1.189, 5764], [1.21, 6056], [2.724, 5931], [2.745, 6017], [6.719, 6000], [11.671, 6023], [11.692, 6131], [11.965, 6363], [11.986, 6288], [12.007, 6534], [12.028, 6455], [12.049, 6563], [12.07, 6790], [13.757, 6889], [13.778, 6723], [13.799, 6659], [13.82, 6878], [13.841, 6689], [13.862, 7065], [13.883, 7247], [14.66, 7361], [14.682, 7437], [14.702, 7343], [14.723, 7532]], "fan": [[7388, 7576, 7758, 7946, 8128], [7432, 7626, 7984, 8184, 8378], [7476, 7834, 8058, 8422, 8780], [7520, 7896, 8278, 8788, 9164], [7570, 7958, 8498, 9026, 9426], [7626, 8160, 8718, 9282, 9688], [7670, 8228, 8938, 9520, 10066], [7726, 8430, 9030, 9758, 10346], [7782, 8498, 9244, 9990, 10718], [7960, 8682, 9464, 10228, 10974], [8016, 8768, 9684, 10466, 11358], [8072, 8836, 9806, 10704, 11608], [8128, 9044, 10002, 10966, 11858], [8178, 9112, 10210, 11314, 12236], [8234, 9302, 10424, 11534, 12486], [8290, 9394, 10608, 11784, 12742], [8462, 9590, 10730, 12016, 13114], [8518, 9664, 10956, 12260, 13376]], "start": 7532},s=document.getElementById("c"),css=v=>`var(--${v})`;
+function draw(){const W=s.clientWidth,H=s.clientHeight,l=4,r=W<520?58:72,t=18,b=30,x0=0,x1=34,y0=5200,y1=9400,X=d=>l+(d-x0)/(x1-x0)*(W-l-r),Y=e=>H-b-(Math.min(y1,e)-y0)/(y1-y0)*(H-t-b);
+let o="";[[6000,"Leg. I"],[7500,"Leg. III"]].forEach(([e,n])=>{o+=`<line x1="${l}" x2="${W-r}" y1="${Y(e)}" y2="${Y(e)}" stroke="${css("line")}"/><text x="${W-r+6}" y="${Y(e)+4}">${n}</text>`});
+const d0=16,F=D.fan.map((f,i)=>[d0+i,f]),p0=`${X(D.hist.at(-1)[0])},${Y(D.start)}`,band=(a,z)=>`M${p0} L${F.map(([d,f])=>X(d+.0)+","+Y(f[z])).join(" L")} L${F.slice().reverse().map(([d,f])=>X(d)+","+Y(f[a])).join(" L")} Z`;
+o+=`<path d="${band(0,4)}" fill="${css("blu")}" opacity=".13"/><path d="${band(1,3)}" fill="${css("blu")}" opacity=".16"/>`;
+o+=`<rect x="${l}" y="${Y(8250)-2}" width="${W-l-r}" height="4" fill="${css("yel")}"/><text x="${W-r+6}" y="${Y(8250)+1}" style="fill:${css("ink")};font-weight:700">Masters</text><text x="${W-r+6}" y="${Y(8250)+15}">8,250</text>`;
+o+=`<polyline points="${D.hist.map(([d,e])=>X(d)+","+Y(e)).join(" ")} " fill="none" stroke="${css("blu")}" stroke-width="3" stroke-linejoin="round"/>`;
+o+=`<path d="M${p0} L${F.map(([d,f])=>X(d)+","+Y(f[2])).join(" L")}" fill="none" stroke="${css("blu")}" stroke-width="2" stroke-dasharray="3 5"/>`;
+const c=D.hist.at(-1);o+=`<circle cx="${X(c[0])}" cy="${Y(c[1])}" r="6" fill="${css("blu")}" stroke="${css("bg")}" stroke-width="2"/><text x="${X(c[0])-10}" y="${Y(c[1])-12}" text-anchor="end" style="fill:${css("ink")};font-weight:700;font-size:15px">${c[1].toLocaleString()}</text>`;
+const pt=X(19.4);o+=`<line x1="${pt}" x2="${pt}" y1="${Y(7000)}" y2="${H-b}" stroke="${css("ink")}" stroke-dasharray="2 3"/><text x="${pt+5}" y="${Y(5650)}" style="fill:${css("ink")}">Patch, ~Jan 5</text>`;
+[[0,"Dec 17"],[15,"Jan 1"],[33,"Jan 19"]].forEach(([d,n],i)=>o+=`<text x="${X(d)}" y="${H-8}" text-anchor="${i?i>1?"end":"middle":"start"}">${n}</text>`);s.innerHTML=o}
+new ResizeObserver(draw).observe(s);
+</script></body></html>

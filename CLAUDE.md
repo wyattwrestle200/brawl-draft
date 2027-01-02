@@ -301,6 +301,18 @@ Wyatt's Brawl Stars tool: a Ranked draft helper plus ladder push tools, served f
    - His own checked Duels: 2 bots in 55 where 6.5 were expected, so `dzState().f` lowers his chance (0.61). Look again later.
    - Duels results now count in Push's losing run too (`bgRun`, `bgMe`). `DZQ` and `DZN` are measured constants: rerun the sequences scrape after a matchmaking change.
 
+54. **Masters plan** (Jan 2; Ranked > Masters plan: `renderMs`, `msSim`, `msRate`, `msMaps`, `MSP`, `msClose`; guide page `tool/pwa/masters.html`, written once, built outside the repo). His goal: Masters (8,250) for the first time, from 7,532.
+   - **Season close.** Ranked stops on the third WEDNESDAY about 06:00 UTC and reopens Thursday 08:00. Seen in the logs: nothing ranked from Dec 16 06:08 to Dec 17 08:04 while trophy games went on. Sites say Jan 21; expect Jan 20, 1 AM ET. Supercell posts no date.
+   - **Points** (`climb_scrape.py`, by hand, `climb-data`: 6,950 players, scores read every 25 min for 3 h). 2-0 / 2-1 / 1-2 / 0-2 at Legendary I +101/+91/-85/-96, II +98/+91/-96/-102, III +97/+88/-91/-105, Masters +93/+88/-95/-100. Break-even about 52%.
+     8,250 and 6,000 catch you once (many sit exactly there), but you can fall out after that; 7,500 and 6,750 don't.
+   - **Recent win rate predicts nothing at a given score.** 447 players at 7,400-7,700: next matches 53/51/51/49% after winning <45 / 45-60 / 60-75 / >75% of their last nine (slope -0.06). "Win rate by rank" from battle logs is inflated (L3 59%, Masters 62%): people are read at a peak; forward
+     it is 51-52% everywhere. The first version of this plan said 95% and was wrong. So `msRate` = 150 matches at 51% plus his season. Same trap for "wins from losing drafts by rank". Of 111 near his score who never had Masters, 10 made it in three days.
+   - **Pick quality is the same at every rank** (+2.4 to +3.0 points a round over the average pick; his +3.1 +-0.6). What the ranks differ in is play. Teammates half a rank above the enemy win 64%, half a rank or more below 42%.
+   - **Premades** (`party_scrape.py`, `party-data`, 172,443 matches, hashed teammates): same player, same previous result: with a teammate again -1.7 +-1.0 after a win, -0.5 +-1.3 after a loss. People who always queue together win 60% vs 52%, maybe just better players.
+   - No effect: hour of day (under 1 point), playing on after a loss (-0.7 +-0.6), number of brawlers used (about 8 per 10 matches at every rank).
+   - His season to Jan 2: 50-38; the six 29-16, others 21-22; drafts at 50%+ 36-17, under 14-21; Hideout 9-0.
+   - January patch (expected Jan 5): previews nerf Lou, Mr. P, Edgar, Vince, Surge. After it: check patch watch, rerun `research/main_pool.py`, update `SIX0`, the patch box in `renderMs` (hidden after Jan 6 UTC) and the guide's map tables and calendar.
+
 ## Guardrails
 - `build.py` writes red-flag checks to the build log and `data.json` (`checks`): extreme Ranked win rates on big
   samples, odd trophy curves, a broken map pool, model accuracy out of range, stale Ranked data. Serious ones show in

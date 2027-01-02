@@ -1,0 +1,43 @@
+# Follows Legendary and Masters players for a few hours: points per result, and who gets to Masters (climb_scrape.py). By hand; data on "climb-data".
+name: Climb scrape
+
+on:
+  workflow_dispatch:
+    inputs:
+      hours:
+        description: "How long to follow them"
+        default: "3"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: climb-scrape
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      BS_API_KEY: ${{ secrets.BS_KEY }}
+      BS_API_BASE: https://bsproxy.royaleapi.dev/v1
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore saved games
+        run: |
+          mkdir -p /tmp/state /tmp/seq
+          git fetch --depth 1 origin state && git archive FETCH_HEAD | tar -x -C /tmp/state
+          for f in peer_ladder peer_ranked; do gunzip -c "/tmp/state/$f.json.gz" > "$f.json"; done; cp /tmp/state/brawl_export.json .
+          git fetch --depth 1 origin kit-data && git archive FETCH_HEAD | tar -x -C /tmp/seq && gunzip -c /tmp/seq/kit_big.json.gz > kit_big.json
+      - name: Collect
+        env:
+          HOURS: ${{ inputs.hours }}
+        run: python3 climb_scrape.py --hours "$HOURS"
+      - name: Save
+        run: |
+          rm -rf /tmp/out && mkdir -p /tmp/out && for f in climb_big; do gzip -c "$f.json" > "/tmp/out/$f.json.gz"; done && ls -la /tmp/out
+          cd /tmp/out && git init -q -b climb-data && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Climb data"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" climb-data
